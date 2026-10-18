@@ -10,11 +10,9 @@ import type { Config } from './config.js'
 import { requireAuth } from './auth/requireAuth.js'
 import { authRoutes } from './routes/auth.js'
 import { syncRoutes } from './routes/sync.js'
-import { agentRoutes } from './routes/agent.js'
-import type { ClaudeCall } from './agent/claude.js'
+import { contentRoutes } from './routes/content.js'
 
-/** `claude` is null when no API key is set; the agent endpoints then answer 503. */
-export function createApp(db: Kysely<Database>, config: Config, claude: ClaudeCall | null = null) {
+export function createApp(db: Kysely<Database>, config: Config) {
   const app = express()
   app.set('trust proxy', 1) // Render sits behind one proxy; needed for correct client IPs
   app.use(helmet())
@@ -28,7 +26,7 @@ export function createApp(db: Kysely<Database>, config: Config, claude: ClaudeCa
   const authLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: config.authRateLimit, standardHeaders: 'draft-8', legacyHeaders: false })
   app.use('/auth', authLimit, authRoutes(db, config))
   app.use('/sync', requireAuth(db, config.jwtSecret), syncRoutes(db))
-  app.use('/agent', requireAuth(db, config.jwtSecret), agentRoutes(db, claude, { model: config.claudeModel, dailyLimit: config.agentDailyLimit }))
+  app.use('/content', contentRoutes(db))
 
   app.use((_req, res) => {
     res.status(404).json({ error: 'not_found' })

@@ -1,5 +1,6 @@
 // TypeScript shapes of the database tables, used by Kysely for type-safe queries.
 // Times are milliseconds since 1970. Booleans are stored as 0/1 so SQLite and Postgres match.
+// Days are local dates as text, YYYY-MM-DD.
 
 export interface UsersTable {
   id: string
@@ -7,79 +8,99 @@ export interface UsersTable {
   password_hash: string
   /** Bump this to log out every device of this user. */
   token_version: number
-  /** JSON text: wake_time, unlock_time, require_todos_done, timezone, allowed_apps. */
+  /** JSON text: wake_time, min_unlock_time, qr_value, alarm days, … (owned by the apps). */
   settings: string
   created_at: number
 }
 
-export interface TodoItemsTable {
+/** Columns every synced table has. */
+interface Synced {
   id: string
   user_id: string
-  /** Local day, YYYY-MM-DD. */
-  date: string
-  kind: 'water' | 'german' | 'vocab' | 'custom'
-  title: string
-  done: number
-  done_at: number | null
-  sort_order: number
   /** Set by the device that made the change. Used for last-write-wins. */
   updated_at: number
   deleted: number
-  /** Set by the server on every write. Clients pull "everything after seq N". */
+  /** Set by the server on every write. Devices pull "everything after seq N". */
   server_seq: number
 }
 
-export interface VocabularyItemsTable {
-  id: string
-  user_id: string
+export interface MissionDaysTable extends Synced {
+  date: string
+  productive_kind: string | null
+  completed_at: number | null
+}
+
+export interface TaskCompletionsTable extends Synced {
+  date: string
+  kind: 'qr' | 'water' | 'german' | 'vocab' | 'productive' | 'custom'
+  title: string
+  required: number
+  done: number
+  done_at: number | null
+  sort_order: number
+}
+
+export interface ScenarioProgressTable extends Synced {
+  scenario_id: string
+  pack_version: number
+  date: string
+  started_at: number
+  finished_at: number | null
+  correct: number
+  total: number
+}
+
+export interface VocabularyItemsTable extends Synced {
   german: string
   english: string
   example: string
-  /** 0..3 = index into the review intervals [1, 3, 7, 14] days. */
+  /** Index into the review intervals [1, 3, 7, 14] days. */
   stage: number
-  /** Local day the word is next due, YYYY-MM-DD. */
   due_date: string
   last_reviewed_at: number | null
-  source_conversation_id: string | null
+  source_scenario_id: string | null
   created_at: number
-  updated_at: number
-  deleted: number
-  server_seq: number
 }
 
-export interface ConversationsTable {
-  id: string
-  user_id: string
-  /** Local day the session started, YYYY-MM-DD. */
+export interface ReviewLogsTable extends Synced {
+  vocab_id: string
   date: string
-  topic_id: string
-  /** Real learner messages answered so far. The German task ticks at 8. */
-  exchange_count: number
-  ended: number
-  /** JSON: { new_words: string[], mistakes: string[] } once the session ends. */
-  summary: string | null
-  /** Server only, never synced: the exact Claude message history (append-only). */
-  api_history: string
-  created_at: number
-  updated_at: number
-  deleted: number
-  server_seq: number
+  reviewed_at: number
+  correct: number
 }
 
-export interface MessagesTable {
+export interface LockEventsTable extends Synced {
+  date: string
+  type: 'lock_on' | 'alarm_stopped' | 'unlocked' | 'emergency_exit'
+  at: number
+  /** Extra info, e.g. the unlock reason or the typed sentence. */
+  detail: string
+}
+
+export interface XpEventsTable extends Synced {
+  date: string
+  /** "task:<kind>" or "mission_bonus". */
+  reason: string
+  xp: number
+}
+
+export interface AppVersionsTable {
   id: string
-  user_id: string
-  conversation_id: string
-  role: 'user' | 'assistant'
-  text: string
-  /** JSON array of { wrong, right, why } (assistant messages only). */
-  corrections: string
-  /** JSON array of German words saved during this reply. */
-  new_words: string
+  platform: 'android' | 'windows'
+  version: string
+  min_version: string
+  changelog: string
+  download_url: string
+  released_at: number
+}
+
+export interface ContentPacksTable {
+  version: number
   created_at: number
-  updated_at: number
-  deleted: number
-  server_seq: number
+  /** Hash of the scenarios JSON, so an unchanged pack is not published twice. */
+  sha256: string
+  /** JSON array of scenarios. */
+  scenarios: string
 }
 
 /** One row (id = 1) holding the global sync counter. */
@@ -90,9 +111,14 @@ export interface SyncStateTable {
 
 export interface Database {
   users: UsersTable
-  todo_items: TodoItemsTable
+  mission_days: MissionDaysTable
+  task_completions: TaskCompletionsTable
+  scenario_progress: ScenarioProgressTable
   vocabulary_items: VocabularyItemsTable
-  conversations: ConversationsTable
-  messages: MessagesTable
+  review_logs: ReviewLogsTable
+  lock_events: LockEventsTable
+  xp_events: XpEventsTable
+  app_versions: AppVersionsTable
+  content_packs: ContentPacksTable
   sync_state: SyncStateTable
 }

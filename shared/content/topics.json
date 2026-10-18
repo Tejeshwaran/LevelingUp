@@ -1,0 +1,15 @@
+{
+  "_about": "Scenario topics. Every scenario's \"topic\" must be one of these ids.",
+  "topics": [
+    { "id": "bewerbungsgespraech", "de": "Bewerbungsgespräch", "en": "Job interview" },
+    { "id": "personalerin", "de": "Telefonat mit einer Personalerin", "en": "Recruiter call" },
+    { "id": "arzttermin", "de": "Arzttermin", "en": "Doctor appointment" },
+    { "id": "buergeramt", "de": "Bürgeramt", "en": "Citizens' office" },
+    { "id": "wohnungsbesichtigung", "de": "Wohnungsbesichtigung", "en": "Flat viewing" },
+    { "id": "supermarkt", "de": "Supermarkt", "en": "Supermarket" },
+    { "id": "baeckerei", "de": "Bäckerei", "en": "Bakery" },
+    { "id": "smalltalk-buero", "de": "Smalltalk im Büro", "en": "Small talk at work" },
+    { "id": "beschwerde-restaurant", "de": "Beschwerde im Restaurant", "en": "Complaint at a restaurant" },
+    { "id": "handwerker", "de": "Handwerker bestellen", "en": "Booking a tradesperson" }
+  ]
+}

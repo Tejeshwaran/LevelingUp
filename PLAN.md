@@ -1,218 +1,300 @@
-# PLAN — GrowUp (German practice + Morning Routine)
+# PLAN — Leveling Up
 
-Status: **approved 2026-10-18.** App name: **GrowUp**.
+Status: **approved 2026-10-18.** Replaces the GrowUp plan (GrowUp milestones a–c stay in git history).
+
+Leveling Up is a morning discipline app. The phone stays locked from wake-up until the morning mission is done and it is at least 07:00. No AI, no ads, no feeds, nothing to buy.
 
 ---
 
-## 0. What already exists on this PC (and what I reuse)
+## 0. What I reuse
 
-I found two older projects next to this folder.
-
-### `PROJECTS/GermanTeach` — the old "Unterwegs" app
-- It is a **Tauri** app (React + TypeScript + Rust), not Electron. There is no Electron app on this PC.
-- Content is A1–B2 **grammar lessons** in TypeScript files. You said "no grammar drills", so I do not copy the lessons.
-
-| I reuse | Where it goes |
+### From this repo (GrowUp milestones a–c)
+| Reused | Changes |
 |---|---|
-| German voice picker (`lib/speech.ts`: picks the best `de-DE` system voice) | desktop app, for text-to-speech later |
-| Design tokens (`design/tokens.css`: dusk colours, fonts, motion timings) | Tailwind theme in desktop app, colours in Android theme |
-| "Deutsch — English" example format | vocabulary JSON in `/shared` |
-| The helper character "Funke" | agent persona name (the app itself is called **GrowUp**) |
+| Server: Express + Kysely (SQLite locally, Postgres on Render), register/login with bcrypt + JWT, rate limit | none |
+| Sync engine: UUIDs, `updated_at`, `deleted`, last write wins, `server_seq` cursor, paging, far-future clock guard | runs over the new tables |
+| Fixed IDs from UUID v5 (so phone and PC create the same record offline) + shared test vectors | used for mission days, tasks, words, XP |
+| Android: Gradle setup, Hilt, Room cache, encrypted token, offline-first sync (WorkManager), login screen, tick animation, Settings | package becomes `com.example.levelingup` |
+| Android: German text-to-speech helper (`GermanVoice`) | used by the scenario player |
+| `/shared` JSON + test vectors read by server and app tests | more files |
 
-### `PROJECTS/MorningRoutine` — the "Morning Discipline" Android app
-- Kotlin + Compose + Hilt + Room. It already builds on this PC (JDK 21, AGP 9.4, Kotlin 2.2.10).
-- It already has an AccessibilityService, a foreground service, AlarmManager scheduling, boot receiver, onboarding and permission screens.
+**Removed:** the Claude agent (server `agent/` folder, `/agent/*` routes, `@anthropic-ai/sdk`, `ANTHROPIC_*` settings), the Talk tab, the conversations/messages tables, `shared/agent-prompt.md`, `shared/topics.json`.
 
-| I reuse | Where it goes |
+### From `PROJECTS/MorningRoutine` (Android)
+| Reused | For |
 |---|---|
-| Gradle setup + `libs.versions.toml` (known to build here) | `/android` |
-| `FocusAccessibilityService` (narrow config: one event type, no screen reading) | lock detection |
-| `FocusMonitorService` foreground-service pattern | keeps lock alive |
-| `SessionScheduler` (exact alarm with fallback) + `BootCompletedReceiver` | lock start/end timing |
-| `OnboardingScreen` / `PermissionsScreen` / `PermissionChecker` | permission onboarding |
-| Clean architecture layout (data / domain / presentation), `TimeProvider` + `FakeTimeProvider` for tests | whole Android app |
+| `FocusAccessibilityService` (narrow: one event type, reads no screen content) | detecting the app in front |
+| `FocusMonitorService` foreground-service pattern | keeping the lock alive |
+| `BootCompletedReceiver`, `SessionScheduler` (AlarmManager) | restart after reboot, exact alarm times |
+| `QrScannerScreen` / `QrScannerViewModel` (CameraX + ML Kit, on-device, free) | scanning the wake-up QR code |
+| `QrBitmapFactory` + `QrSetupScreen` | making a QR code you can print |
+| `OnboardingScreen` / `PermissionsScreen` / `PermissionChecker` | explaining each permission before asking |
 
-Not reused: QR codes, statistics, the overlay window (`SYSTEM_ALERT_WINDOW`). You asked for a full-screen lock **screen** (an Activity), which needs one permission less.
+### From `PROJECTS/GermanTeach` (old Unterwegs)
+| Reused | For |
+|---|---|
+| Dialogue idea of `content/challenge/scenes` (partner line / my line, German + English) | the scenario format below |
+| `lib/speechMatch.ts` (forgiving word-by-word match: case, ß/ss, punctuation, numbers as words) | ported to Kotlin to check spoken answers |
+| `lib/speech.ts` (picks the best German system voice) | text-to-speech in the Windows app |
+| `design/tokens.css` (dusk colours, fonts, motion timings) | both apps' look |
+
+The old grammar lessons are not reused: you asked for real-life dialogues.
 
 ---
 
 ## 1. Architecture
 
 ```
- Android app (Kotlin)        Windows app (Electron)
-   Room cache                   SQLite cache
-        \                         /
-         \---- HTTPS + JWT ------/
-                     |
-            Server (Node 20 + TS, Render)
-              |                \
-        PostgreSQL          Anthropic API
-     (SQLite locally)     (key only on server)
+ Android (Kotlin, Compose)           Windows (Electron, React)
+ alarm · lock · mission · player     mission · player · words · XP
+ Room cache = the truth offline      SQLite cache
+            \                          /
+             \---- HTTPS + JWT -------/
+                        |
+             Server (Node 20 + TS, Render free)
+             auth · sync · content packs · versions
+                        |
+                    PostgreSQL
 ```
 
-- Both apps work **offline first**. They read and write their local cache. A sync runs on launch, every 5 minutes while open, after each change (debounced), and when the network comes back.
-- Only the server talks to Claude. The apps never see the API key.
-
-### Monorepo layout
-```
-/server    Node 20 + TypeScript + Express + Kysely (one query builder for SQLite and Postgres)
-/android   Kotlin + Jetpack Compose, package com.tejesh.growup (separate from Morning Discipline)
-/desktop   Electron + Vite + React + TypeScript + Tailwind + better-sqlite3
-/shared    JSON: topics, starter vocabulary, default to-dos, SRS intervals, test vectors
-PLAN.md  README.md  .gitignore (.env, node_modules, build folders)
-```
+- **The phone never waits for the server.** Alarm, lock, QR, mission and scenarios all run from the phone's own database and its cached content.
+- Sync runs on launch, after changes, every 5 minutes while open, and every 15 minutes in the background.
+- Monorepo: `/server`, `/android`, `/desktop`, `/shared`. The folder stays named `GrowUp` (rename it any time).
 
 ---
 
 ## 2. Data model
 
-Every synced table has: `id` (UUID), `user_id`, `updated_at` (ms since 1970, set by the device that made the change), `deleted` (0/1), `server_seq` (set by the server, see Sync).
+Every synced table has `id` (UUID), `user_id`, `updated_at` (ms), `deleted`, `server_seq`.
+Multi-user ready: every row has `user_id`. Sign-up is on/off with `ALLOW_REGISTRATION`.
 
-| Table | Fields |
-|---|---|
-| `users` | id, email (unique), password_hash (bcrypt), token_version, settings (JSON: wake_time, unlock_time, require_todos_done, timezone, allowed_apps), created_at |
-| `todo_items` | + date (`YYYY-MM-DD`, local day), kind (`water` / `german` / `vocab` / `custom`), title, done, done_at, sort_order |
-| `vocabulary_items` | + german, english, example, stage (0–4), due_date, last_reviewed_at, source_conversation_id |
-| `conversations` | + date, topic_id, exchange_count, ended, summary (JSON: new words, mistakes) |
-| `messages` | + conversation_id, role (`user` / `assistant`), text, corrections (JSON) |
-| `app_versions` | id, platform (`android` / `windows`), version, min_version, changelog, download_url, released_at (not synced; read-only for apps) |
+| Table | Fields | ID |
+|---|---|---|
+| `users` | email, password_hash, token_version, settings (JSON, see §4) | random |
+| `mission_days` | date, productive_kind (`job_application` / `portfolio` / `project` / `freelance` / null), completed_at | v5(user, date) |
+| `task_completions` | date, kind (`qr` / `water` / `german` / `vocab` / `productive` / `custom`), title, required, done, done_at, sort_order | fixed tasks: v5(user, date, kind); custom: random |
+| `scenario_progress` | scenario_id, pack_version, date, started_at, finished_at, correct, total | random |
+| `vocabulary_items` | german, english, example, stage (0–3), due_date, last_reviewed_at, source_scenario_id | v5(user, normalized German) → no duplicates across devices |
+| `review_logs` | vocab_id, reviewed_at, correct (append-only) | random |
+| `lock_events` | date, type (`lock_on` / `alarm_stopped` / `unlocked` / `emergency_exit`), at, detail | random |
+| `xp_events` | date, reason (`task:<kind>` / `mission_bonus`), xp | v5(user, date, reason) → XP never counted twice |
+| `app_versions` | platform, version, min_version, changelog, download_url, released_at | server only |
+| `content_packs` | version, created_at, sha256, scenarios (JSON) | server only |
 
-Multi-user ready: every row has `user_id`. Registration is controlled by `ALLOW_REGISTRATION` in `.env`. I turn it off after your account exists.
-
-### Default to-dos without duplicates
-Each morning a device creates the 3 default tasks. Their IDs are made from `user + date + kind` (UUID v5). If phone and laptop both create them offline, they get the **same IDs**. So sync merges them. No duplicates.
-
----
-
-## 3. Sync
-
-- `POST /sync` body: `{ since: <last server_seq>, changes: [records] }`.
-  Reply: `{ changes: [records changed since], cursor: <new server_seq> }`.
-- `GET /sync?since=N` does the same with no upload.
-- **Last write wins** on `updated_at`. Older incoming record → ignored. Newer → saved.
-- The "since" cursor is a server counter (`server_seq`), not a clock. Reason: if the phone clock is wrong, a clock-based cursor can skip changes. The counter can not.
-- Deletes are soft (`deleted = 1`) so they sync too.
-- Tests: newer wins, older loses, equal time is stable, delete beats older edit, offline edits on two devices merge, cursor never skips.
+New default tasks get the oldest timestamp (1 ms after 1970), so a device that makes the day's list late never undoes a tick from the other device. (Already built and tested.)
 
 ---
 
-## 4. Server endpoints
+## 3. Morning mission
 
-| Endpoint | What it does |
+| # | Task | Ticks | Required |
+|---|---|---|---|
+| 1 | Scan the wake-up QR code | automatic (scan) | yes |
+| 2 | Drink a glass of water | manual | yes |
+| 3 | German practice: one Unterwegs scenario | automatic (scenario finished) | yes |
+| 4 | Review due vocabulary | automatic (review finished) | yes |
+| 5 | One productive task: pick job application / portfolio / project / freelance | manual, after picking | yes |
+| 6+ | Your own tasks | manual | no, never block unlock |
+
+**Mission complete = tasks 1–5 ticked.**
+
+My defaults (tell me if you want different):
+- **Task 4 when no words are due** (for example on day 1): it ticks itself. Otherwise the mission could be impossible.
+- **Task 1 without the alarm** (for example, alarm off that day): you can scan the QR code from the mission screen.
+- **Task 4 with more than 10 due words:** one session of 10 ticks the task. The rest stay due.
+- The PC can tick tasks 2–6 too. Only the phone can do task 1 (camera).
+
+---
+
+## 4. Alarm and QR (Android)
+
+- Settings: wake time (default **06:00**), days it rings, minimum unlock time (default **07:00**), the expected QR value, alarm sound.
+- Settings also makes a QR code to print (reused `QrSetupScreen`). You stick it away from the bed.
+- `AlarmManager.setAlarmClock` for exact timing. Because the app is sideloaded (no Play Store), it can use `USE_EXACT_ALARM`, so no extra permission screen.
+- At wake time: a full-screen alarm screen and the alarm sound (alarm volume channel). It rings until the camera sees the expected QR value. Then task 1 ticks.
+- No snooze button.
+- The expected QR value can't be changed while the alarm rings or the lock is on.
+- Emulator testing: **debug builds only** get a "Simulate scan" button. Release builds don't have it.
+
+---
+
+## 5. Lock rules (Android) — please check this section carefully
+
+**Starts:** at wake time.
+**Ends:** only when BOTH are true:
+1. the time is at least the minimum unlock time (default 07:00), **and**
+2. the morning mission is complete (tasks 1–5).
+
+**While locked, these can open:** WhatsApp (`com.whatsapp`), the default phone app, emergency calls, the clock/alarm app, the camera app, Leveling Up.
+**Everything else**, including **Settings**, the Play Store and the uninstall screen, shows the full-screen lock screen: the unlock time, the mission list, and buttons for Mission, Emergency call and Emergency exit.
+
+**Things the phone needs to keep working.** These are not "apps" you open, but blocking them would break the phone, so the lock ignores them:
+- the notification shade and power menu (System UI)
+- the keyboard
+- the incoming-call screen
+- Android's own "Allow camera?" permission dialog, which the QR scan needs
+- the home screen: pressing Home just shows the lock screen again
+
+**Emergency exit:**
+- 1 per day (setting, default 1).
+- You type a German sentence shown from an offline list (`/shared/content/emergency-sentences.json`). Pasting is turned off. Spaces and capital letters must match.
+- Every use is saved as a `lock_event` and shows in the Windows app ("Emergency exits this week").
+
+**Decided with you (2026-10-18):**
+- **Mission never finished:** each day's lock ends at **midnight** at the latest. The next lock starts at the next wake time.
+- **Emergency exit:** ends the lock **for the rest of the day** and stops the alarm if it is ringing.
+
+**Honest limits (Android allows these; I can't block them):**
+- Restarting in **Safe Mode** turns off all downloaded apps' services, including this lock. It is your real escape if the app ever has a bug.
+- A computer with ADB can always turn it off.
+- That's fine for a self-discipline tool, and it means you can never be truly locked out.
+
+**How it works:**
+- An AccessibilityService sees which app comes to the front (reused; it reads no screen content).
+- A foreground service keeps the lock alive and shows "Locked until 07:00 + mission".
+- A boot receiver restarts the lock and the alarm after a reboot.
+- All decisions use the phone's clock and database. No network needed.
+- Onboarding explains each permission before asking: Accessibility, notifications, full-screen alarm (Android 14+), battery optimization exemption, camera.
+
+---
+
+## 6. Unterwegs scenarios (offline German practice)
+
+Files: `/shared/content/scenarios/<id>.json`, one scenario per file.
+
+```json
+{
+  "id": "bewerbung-01",
+  "status": "draft",
+  "topic": "bewerbungsgespraech",
+  "title": "Erzählen Sie etwas über sich",
+  "level": "B2",
+  "goal_en": "Introduce yourself and your data experience in a job interview.",
+  "partner": { "name": "Frau Keller", "role": "Personalerin" },
+  "vocabulary": [
+    { "de": "die Berufserfahrung", "en": "work experience", "example": "Ich habe drei Jahre Berufserfahrung in der Datenanalyse." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Erzählen Sie doch mal etwas über sich.", "en": "Tell me a bit about yourself." },
+    {
+      "type": "user",
+      "correct": "Gern. Ich bin Datenanalyst und habe drei Jahre Berufserfahrung.",
+      "wrong": ["Gern. Ich bin Datenanalyst und habe drei Jahre Berufserfahrungen gemacht.", "Gern. Ich arbeite seit drei Jahren als Daten."],
+      "note_en": "\"Berufserfahrung\" is usually singular, and you \"have\" it; you don't \"make\" it."
+    }
+  ]
+}
+```
+
+- **Topics (10):** Bewerbungsgespräch, Telefonat mit einer Personalerin, Arzttermin, Bürgeramt, Wohnungsbesichtigung, Supermarkt, Bäckerei, Smalltalk im Büro, Beschwerde im Restaurant, Handwerker bestellen.
+- **30 drafts:** 3 per topic, a mix of B2 and C1. Each has 8–12 turns and 5–8 words. All marked `"status": "draft"` for your review. Interview and recruiter scenarios use data-role examples.
+- **Validator** (`npm run validate-content` in `/server`, Node, no Python needed). It checks the schema, unique ids, 8–12 turns, 5–8 words, 1 correct + exactly 2 different wrong options, no empty notes, a known topic and level, and the file name = id. It runs in the tests too.
+- **Player:**
+  - Partner lines are shown and read aloud (German text-to-speech).
+  - User turns show 3 options in a shuffled order.
+  - On Android you can also tap the mic and say the answer. On-device speech recognition checks it with the matcher ported from Unterwegs. If it says "no match", you can tap "I said it right".
+  - After each answer: the correct line and the English note.
+  - When all turns are done: task 3 ticks and the scenario's words go into your deck.
+  - It suggests scenarios you haven't done yet, at your chosen level.
+
+---
+
+## 7. Vocabulary and spaced repetition
+
+- Words from finished scenarios join your deck, due the next day.
+- Intervals in `/shared/rules.json`: **1, 3, 7, 14 days**.
+- Correct → next interval (stays at 14 at the end). Miss → back to 1 day.
+- A review session has at most **10 words**.
+- Flashcard: German side → tap to flip → English + example → "Knew it" / "Missed it".
+- Same test vectors for the TypeScript and Kotlin code, so both apps compute the same dates.
+
+---
+
+## 8. Leveling up (XP, levels, streaks)
+
+Numbers in `/shared/rules.json`, the same on both apps:
+- **10 XP** per required task, **+50 XP** bonus for a complete mission → 100 XP for a full morning.
+- Unticking a task removes its XP.
+- **Level curve:** going from level L to L+1 costs 100 × L XP (1→2: 100, 2→3: 200, …). That's about one level per full morning at first, then slower.
+- **Streak:** days in a row with a complete mission. Today counts once it's complete; until then, the streak from yesterday still shows.
+- **Best streak** is shown too, so one missed day doesn't erase your progress.
+- Not included: coins, loot, shop, leaderboards.
+
+---
+
+## 9. Content packs and updates
+
+- `npm run publish-content` (server) validates all scenario files and stores them as a new **content pack** with the next version number.
+- `GET /content/latest?have=N` returns the newest pack, or "up to date".
+- Both apps **ship with the current pack built in**, so they work offline from the first launch.
+- When a newer pack exists, a banner says "New scenarios available". Tapping it downloads the pack.
+- The new pack is used only when no scenario is open. A scenario you are in keeps its own copy until you finish it.
+- `GET /app-version?platform=android|windows` on launch and once a day. If newer, a banner shows the version + changelog + a Download button. Nothing installs by itself.
+
+---
+
+## 10. Server endpoints
+
+| Endpoint | What |
 |---|---|
-| `POST /auth/register` | email + password → JWT (only if registration is on) |
-| `POST /auth/login` | email + password → JWT (valid 90 days; `token_version` lets me revoke all tokens) |
-| `GET/POST /sync` | see section 3 |
-| `POST /agent/start` | `{ local_date }` → opens today's session; Funke greets you |
-| `POST /agent/message` | `{ local_date, text }` → agent reply + corrections + saved words |
-| `POST /agent/end` | `{ local_date }` → Funke says goodbye and saves the session summary |
+| `POST /auth/register`, `POST /auth/login` | email + password → JWT (90 days) |
+| `GET /sync?since=N`, `POST /sync` | push/pull all synced tables (§2) |
+| `GET /content/latest?have=N` | newest content pack |
 | `GET /app-version?platform=` | latest version, min version, changelog, download URL |
 | `GET /health` | for Render |
 
-Safety: rate limit on login; daily message cap on `/agent/message` (`AGENT_DAILY_LIMIT`, default 200) so a bug can not burn API money.
+---
+
+## 11. Windows app
+
+- Electron + Vite + React + TypeScript + Tailwind, local SQLite cache (better-sqlite3), token in Windows encrypted storage.
+- Screens: Login, Mission, Scenarios (multiple choice; partner lines read aloud with Windows German voices), Vocabulary review, Progress (XP, level, streaks, emergency exits this week), Settings.
+- Tray icon shows how many required tasks are left.
+- No lock on the PC.
+- Installer: `.exe` built with electron-builder.
 
 ---
 
-## 5. The German agent ("Funke")
+## 12. Tests
 
-- System prompt (in `/shared/agent-prompt.md`): German slightly above B2, short replies (1–3 sentences), about 3 new words per session, after each user turn a short correction block **in plain English**.
-- Reply format from the server: `{ reply_de, corrections: [{wrong, right, why_en}], new_words: [...] }`.
-- Tools (the server runs them in a loop until Claude answers):
-  - `save_word(german, english, example)` → new `vocabulary_items` row, due tomorrow
-  - `get_due_words()` → words with `due_date <= today` so the agent can reuse them in chat
-  - `complete_german_task()` → ticks today's `german` to-do. **Server checks `exchange_count >= 8`.** If not, the tool says "not yet".
-  - `end_session(summary)` → saves summary, marks conversation ended, then completes the German task (same rule)
-- Topic rotates daily: `/shared/topics.json` (work, shopping, doctor appointment, Berlin life, travel, Behörde, housing, restaurant, small talk, news …). Topic = day number mod list length.
-- Model: `CLAUDE_MODEL` in `.env`. Default `claude-sonnet-5-5` (good German, lower cost than Opus). System prompt is cached to cut cost.
-- The German task also ticks **automatically** on the 8th exchange, even if Funke forgets to call the tool.
-- If Claude declines a message, the server retries it on a fallback model (`fallbacks: "default"`). If that also declines, nothing is saved and the app shows a short note.
-- The exact Claude history is kept on the server only (`conversations.api_history`) and is only ever appended to. The apps get the visible messages through sync.
-
----
-
-## 6. Spaced repetition
-
-- Intervals in `/shared/srs.json`: `[1, 3, 7, 14]` days.
-- New word: stage 0, due tomorrow.
-- "Knew it" → next stage, due in that many days. At the last stage it stays at 14 days.
-- "Didn't know" → back to stage 0, due tomorrow.
-- The vocab to-do ticks when no words are due today (or when the review of today's due words is finished).
-- Same test vectors file (`/shared/test-vectors/srs.json`) is used by the TypeScript tests **and** the Kotlin tests. So both apps compute the same dates.
-
----
-
-## 7. To-do rules
-
-| Task | Ticks when |
+| Area | Where |
 |---|---|
-| Drink a glass of water | you tick it |
-| Ten-minute German conversation | agent session has ≥ 8 exchanges and ends (or you tick it by hand) |
-| Review today's due vocabulary | all due words reviewed, or none due |
-| Your own tasks | you tick them |
-
-Tests cover each rule, plus "new day creates fresh defaults" and "custom tasks stay on their own day".
-
----
-
-## 8. Android app
-
-- Screens: Login, Home (today's list, checkbox + small tick animation), Conversation (chat, text-to-speech with Android `TextToSpeech` de-DE, voice input after milestone d), Vocabulary (flashcards), Settings, Onboarding, Lock screen.
-- Room cache + WorkManager sync job. Retrofit + kotlinx.serialization. Token in encrypted storage.
-- Emulator: the existing AVD `MorningTest`. It reaches the local server at `http://10.0.2.2:3000`.
-
-### Morning lock (how it works — please check this part)
-1. AlarmManager fires at **wake time** → lock turns on. It fires again at **unlock time** (default **07:00**) → lock turns off (unless "Require to-do list complete" is on and tasks are open).
-2. A foreground service keeps running during the lock window. It shows a notification "Morning lock until 07:00".
-3. The AccessibilityService only watches "which app came to the front". If that app is not allowed, the app opens a full-screen Lock screen: unlock time + today's to-do list + buttons to Home tasks and Emergency call.
-4. Always allowed: this app, WhatsApp (`com.whatsapp`), the default phone dialer, emergency dialer, home screen (launcher), system UI, keyboard, Android Settings.
-5. Allowing Settings means you can always turn the lock off. No tricks against that, as you asked.
-6. Onboarding explains each permission first, then asks: Accessibility, Notifications, Battery optimization exemption, **and Alarms & reminders** (Android 14+ needs this for exact timing; I add it as a 4th screen).
-7. Boot receiver re-books the alarms after a restart.
-8. Default wake time: **05:00** (you only gave the unlock time; change it in Settings).
+| Sync (existing 20+ tests, adapted to new tables) | server |
+| Lock release logic (time × mission × midnight × emergency exit) | Android, pure Kotlin |
+| Mission completion (required vs custom, auto-ticks, no due words) | server + Android + desktop via shared vectors |
+| Emergency exit limit (1/day, resets next day, typed sentence check) | Android |
+| Spaced repetition intervals | shared vectors → TS + Kotlin |
+| XP, levels, streaks, best streak | shared vectors → TS + Kotlin |
+| Scenario validator (good file passes, each kind of bad file fails) | server |
+| Offline: mission + lock + scenario + review work with the server unreachable; changes sync later | Android + desktop |
+| Speech matcher (ported cases from Unterwegs) | Android |
 
 ---
 
-## 9. Windows desktop app
-
-- Electron + Vite + React + TypeScript + Tailwind. Same screens (no lock, typed chat only).
-- Local cache: better-sqlite3 in the main process. The React side talks to it through a small, safe preload bridge (no Node in the window).
-- Tray icon: shows tasks left today (a small number badge icon, plus tooltip "3 tasks left").
-- At unlock time: a Windows notification if tasks are still open.
-- Token stored with Electron `safeStorage` (Windows encrypted storage).
-- Installer: electron-builder NSIS `.exe` (the GermanTeach app already uses an installer flow, so you know the pattern).
-
----
-
-## 10. Updates (both apps)
-
-- On launch and once a day: `GET /app-version?platform=…`.
-- If newer: banner with version, changelog, **Download** button (opens the URL in the browser). Nothing installs on its own.
-- If below `min_version`: banner says "This version is too old to sync. Please update." Sync pauses. You still choose when.
-
----
-
-## 11. Milestones (I stop after each one for you to test)
+## 13. Milestones (I stop after each one for you to test)
 
 | # | What | Done when |
 |---|---|---|
-| a | Server skeleton, auth, sync for to-dos | tests pass; you can register/login and sync with `curl` |
-| b | Android: login, to-do list, sync | app runs in emulator `MorningTest`, ticks sync to server |
-| c | Agent chat on server + Android | you can chat; German task ticks after 8 exchanges |
-| d | Vocabulary + spaced repetition | words saved by agent show as flashcards; dates follow 1/3/7/14 |
-| e | Windows app, same features | installer `.exe`, tray count, unlock notification |
-| f | Android morning lock | lock works in emulator from wake to unlock time |
-| g | Update banners | banner shows when I add a newer row to `app_versions` |
-| h | Deploy to Render + debug APK | server live; APK file you can copy to your phone |
+| a | Server: remove agent, new tables, auth, sync, mission data, content endpoint | tests pass; curl shows a mission day and a content pack |
+| b | Android: rename, mission screen, QR alarm, sync, emulator | alarm rings in the emulator, "Simulate scan" stops it, task 1 ticks, syncs |
+| c | Android lock: allowlist, Settings blocked, emergency exit, boot restart | lock screen appears over blocked apps; unlock rules work; survives reboot |
+| d | Scenario schema, validator, 30 drafts, Android player + TTS + speech check | validator passes; finishing a scenario ticks task 3 |
+| e | Vocabulary + spaced repetition (Android) | words from scenarios review on 1/3/7/14 days; task 4 ticks |
+| f | Windows app (mission, scenarios, review, tray) | installer runs; same data as the phone |
+| g | XP, levels, streaks (both apps) | numbers match on phone and PC |
+| h | Update banners (app + content) | banners show when I publish a newer version or pack |
+| i | Deploy to Render + debug APK | server live; APK to sideload |
 
-After each one: run tests, commit with a clear message, update README.md in plain English.
+After each: run the tests, commit with a clear message, update README.md in plain English.
 
 ---
 
-## 12. Things you need to know / do
+## 14. Things you need to know / decide
 
-- **Anthropic API key**: you put it in `/server/.env` as `ANTHROPIC_API_KEY=…`. I never write it into code.
-- **GitHub**: `gh` (GitHub CLI) is not installed. I will `git init` locally and commit. To push, you create an empty repo on github.com and give me the URL (or install `gh`).
-- **Render cost** (decide at milestone h, I will ask again): the free web service sleeps after 15 minutes idle (first request then takes ~1 minute). The free Postgres database expires after a time limit. A paid Postgres is a few dollars a month. I will not add anything paid without your yes.
-- **Python**: nothing needs Python so far. If a script needs it, I use a venv in `/scripts/.venv`.
-- **OneDrive**: this folder is synced by OneDrive. `node_modules` and Gradle build folders can make OneDrive slow or lock files. If builds fail with "EPERM" or "file in use", pause OneDrive sync while building.
-- Node: you have Node 20.18.0 active via nvm. Good. Android build uses JDK 21 at `C:\Users\tejes\AppData\Local\Programs\jdk21` (your default `java` is Java 8; the build scripts point at JDK 21).
+- Wake-time default is 06:00 (change it in Settings).
+- **Free only:** Render's free web service sleeps after 15 minutes (the phone doesn't care: it never waits). For the database, Render's free Postgres expires after a while. I'd use Neon's free Postgres instead, which doesn't expire. I'll ask again at milestone i.
+- **Speech check on Android:** your phone needs the German offline speech pack (Android settings → speech recognition languages). If it is missing, the mic button hides; tapping options always works.
+- **Your local test database will be reset** in milestone a (new tables). You register again; it takes 10 seconds.
+- **Package name:** `com.example.levelingup` until you give me a real one.
+- **GitHub:** `gh` isn't installed. Create an empty repo on github.com and send me the URL when you want to push.
+- **Play Store:** not prepared, as asked. The APK is for sideloading only.

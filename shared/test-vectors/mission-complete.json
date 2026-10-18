@@ -1,0 +1,12 @@
+{
+  "_about": "Is the morning mission complete? Required tasks 1-5 (qr, water, german, vocab, productive) must be ticked. Custom tasks never count. Every app checks these cases. Each task is [kind, required, done, deleted (optional, default false)].",
+  "cases": [
+    { "name": "all five required ticked", "tasks": [["qr", true, true], ["water", true, true], ["german", true, true], ["vocab", true, true], ["productive", true, true]], "complete": true, "missing": [] },
+    { "name": "nothing ticked", "tasks": [["qr", true, false], ["water", true, false], ["german", true, false], ["vocab", true, false], ["productive", true, false]], "complete": false, "missing": ["qr", "water", "german", "vocab", "productive"] },
+    { "name": "one required missing", "tasks": [["qr", true, true], ["water", true, true], ["german", true, true], ["vocab", true, false], ["productive", true, true]], "complete": false, "missing": ["vocab"] },
+    { "name": "open custom task does not block", "tasks": [["qr", true, true], ["water", true, true], ["german", true, true], ["vocab", true, true], ["productive", true, true], ["custom", false, false]], "complete": true, "missing": [] },
+    { "name": "ticked custom task cannot replace a required one", "tasks": [["qr", true, true], ["water", true, true], ["german", true, true], ["vocab", true, true], ["custom", false, true]], "complete": false, "missing": ["productive"] },
+    { "name": "missing rows count as not done", "tasks": [["qr", true, true], ["water", true, true]], "complete": false, "missing": ["german", "vocab", "productive"] },
+    { "name": "deleted rows count as not done", "tasks": [["qr", true, true], ["water", true, true], ["german", true, true], ["vocab", true, true], ["productive", true, true, true]], "complete": false, "missing": ["productive"] }
+  ]
+}

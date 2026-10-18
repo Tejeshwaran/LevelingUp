@@ -1,0 +1,54 @@
+{
+  "id": "bewerbung-01",
+  "status": "draft",
+  "topic": "bewerbungsgespraech",
+  "title": "Erzählen Sie etwas über sich",
+  "level": "B2",
+  "goal_en": "Introduce yourself and your data experience at the start of a job interview.",
+  "partner": { "name": "Frau Keller", "role": "Personalerin" },
+  "vocabulary": [
+    { "de": "die Berufserfahrung", "en": "work experience", "example": "Ich habe drei Jahre Berufserfahrung in der Datenanalyse." },
+    { "de": "sich bewerben um (+ Akk.)", "en": "to apply for", "example": "Ich bewerbe mich um die Stelle als Data Analyst." },
+    { "de": "auswerten", "en": "to analyse, to evaluate (data)", "example": "In meinem letzten Job habe ich Verkaufsdaten ausgewertet." },
+    { "de": "die Kenntnisse (Pl.)", "en": "knowledge, skills", "example": "Ich habe gute SQL-Kenntnisse." },
+    { "de": "der Schwerpunkt", "en": "focus, main area", "example": "Mein Schwerpunkt liegt auf Datenvisualisierung." },
+    { "de": "zur Verfügung stehen", "en": "to be available", "example": "Ich stehe ab dem ersten Dezember zur Verfügung." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Guten Tag, schön, dass Sie da sind. Haben Sie gut hergefunden?", "en": "Hello, nice that you're here. Did you find us easily?" },
+    {
+      "type": "user",
+      "correct": "Ja, danke, das war ganz einfach. Ich bin mit der U-Bahn gekommen.",
+      "wrong": ["Ja, danke, das war ganz einfach. Ich bin mit der U-Bahn gefahren gekommen.", "Ja, danke, es hat mich einfach gefunden."],
+      "note_en": "Keep the small talk short and friendly. \"mit der U-Bahn kommen\" is the natural phrase."
+    },
+    { "type": "partner", "de": "Sehr gut. Dann erzählen Sie doch mal etwas über sich.", "en": "Very good. Then tell me a bit about yourself." },
+    {
+      "type": "user",
+      "correct": "Gern. Ich bin Datenanalyst und habe drei Jahre Berufserfahrung im E-Commerce.",
+      "wrong": ["Gern. Ich bin Datenanalyst und habe drei Jahre Berufserfahrungen gemacht.", "Gern. Ich bin seit drei Jahren ein Daten im E-Commerce."],
+      "note_en": "\"Berufserfahrung\" is usually singular, and you \"have\" it: \"Ich habe … Berufserfahrung\"."
+    },
+    { "type": "partner", "de": "Und was haben Sie dort genau gemacht?", "en": "And what exactly did you do there?" },
+    {
+      "type": "user",
+      "correct": "Ich habe vor allem Verkaufsdaten ausgewertet und Dashboards gebaut.",
+      "wrong": ["Ich habe vor allem Verkaufsdaten ausgewertet und Dashboards gebaut haben.", "Ich habe vor allem Verkaufsdaten ausgewerten und Dashboards gebaut."],
+      "note_en": "Perfect tense: one \"habe\" and the participles at the end. The participle of \"auswerten\" is \"ausgewertet\"."
+    },
+    { "type": "partner", "de": "Warum bewerben Sie sich gerade bei uns?", "en": "Why are you applying to us in particular?" },
+    {
+      "type": "user",
+      "correct": "Mich interessiert besonders Ihr Schwerpunkt auf datenbasierten Entscheidungen.",
+      "wrong": ["Ich interessiere besonders Ihren Schwerpunkt auf datenbasierten Entscheidungen.", "Mich interessiert besonders Ihr Schwerpunkt für datenbasierte Entscheidungen machen."],
+      "note_en": "\"Mich interessiert X\" (X is the subject) or \"Ich interessiere mich für X\". \"Schwerpunkt auf\" + dative."
+    },
+    { "type": "partner", "de": "Wann könnten Sie bei uns anfangen?", "en": "When could you start with us?" },
+    {
+      "type": "user",
+      "correct": "Ich stehe ab dem ersten Dezember zur Verfügung.",
+      "wrong": ["Ich stehe ab den ersten Dezember zur Verfügung.", "Ich bin ab dem ersten Dezember zur Verfügung."],
+      "note_en": "The fixed phrase is \"zur Verfügung stehen\". \"ab\" takes the dative: \"ab dem ersten Dezember\"."
+    }
+  ]
+}

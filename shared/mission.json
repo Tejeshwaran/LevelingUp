@@ -1,0 +1,17 @@
+{
+  "_about": "The morning mission every device creates for each new day. Fixed tasks get UUID v5 ids: '<user_id>/<date>/<kind>' in the namespace below; the mission day itself is '<user_id>/<date>/day'. All devices make the same ids, so sync merges them.",
+  "id_namespace": "baf52c1c-fc27-41ce-bc28-0d78f7a1ec9c",
+  "tasks": [
+    { "kind": "qr", "title": "Scan the wake-up QR code", "required": true, "sort_order": 0 },
+    { "kind": "water", "title": "Drink a glass of water", "required": true, "sort_order": 1 },
+    { "kind": "german", "title": "German practice: one Unterwegs scenario", "required": true, "sort_order": 2 },
+    { "kind": "vocab", "title": "Review due vocabulary", "required": true, "sort_order": 3 },
+    { "kind": "productive", "title": "One productive task", "required": true, "sort_order": 4 }
+  ],
+  "productive_kinds": [
+    { "kind": "job_application", "title": "Send a job application" },
+    { "kind": "portfolio", "title": "Work on my portfolio" },
+    { "kind": "project", "title": "Work on a project" },
+    { "kind": "freelance", "title": "Freelance work" }
+  ]
+}
