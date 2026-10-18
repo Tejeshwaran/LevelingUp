@@ -1,0 +1,29 @@
+{
+  "_about": "Expected default to-do IDs. The server, Android and desktop tests all check these.",
+  "cases": [
+    {
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "date": "2026-10-18",
+      "kind": "water",
+      "id": "f6415163-065c-5897-badb-7a5dc6b00193"
+    },
+    {
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "date": "2026-10-18",
+      "kind": "german",
+      "id": "2eb505e9-2502-5a93-869e-97b51dc8cf41"
+    },
+    {
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "date": "2026-10-18",
+      "kind": "vocab",
+      "id": "d1a9b9d5-34c0-50fd-8cf2-c4be10ec62db"
+    },
+    {
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "date": "2026-10-19",
+      "kind": "water",
+      "id": "3b137971-1793-5d35-a5bc-515a2ac556ae"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "_about": "The morning to-do list every device creates for each new day. IDs are UUID v5 of '<user_id>/<date>/<kind>' in the namespace below, so all devices make the same IDs and sync merges them.",
+  "id_namespace": "baf52c1c-fc27-41ce-bc28-0d78f7a1ec9c",
+  "items": [
+    { "kind": "water", "title": "Drink a glass of water", "sort_order": 0 },
+    { "kind": "german", "title": "Ten-minute German conversation", "sort_order": 1 },
+    { "kind": "vocab", "title": "Review today's due vocabulary", "sort_order": 2 }
+  ]
+}

@@ -1,0 +1,38 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+out/
+release/
+*.log
+coverage/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/.kotlin/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Python
+.venv/
+__pycache__/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
