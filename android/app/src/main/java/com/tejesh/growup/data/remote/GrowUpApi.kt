@@ -14,4 +14,13 @@ interface GrowUpApi {
 
     @POST("sync")
     suspend fun sync(@Header("Authorization") bearer: String, @Body body: SyncRequest): SyncResponse
+
+    @POST("agent/start")
+    suspend fun agentStart(@Header("Authorization") bearer: String, @Body body: AgentRequest): AgentResponse
+
+    @POST("agent/message")
+    suspend fun agentMessage(@Header("Authorization") bearer: String, @Body body: AgentRequest): AgentResponse
+
+    @POST("agent/end")
+    suspend fun agentEnd(@Header("Authorization") bearer: String, @Body body: AgentRequest): AgentResponse
 }

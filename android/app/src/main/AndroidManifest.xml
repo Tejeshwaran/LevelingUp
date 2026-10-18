@@ -8,6 +8,13 @@
     <!-- Know when the network comes back, so offline changes sync. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- Find the phone's text-to-speech engine (Android 11+ hides other apps by default). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".GrowUpApp"
         android:allowBackup="false"

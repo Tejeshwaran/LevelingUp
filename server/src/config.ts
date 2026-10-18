@@ -9,6 +9,11 @@ export interface Config {
   allowRegistration: boolean
   /** Max login/register attempts per IP per 15 minutes. */
   authRateLimit: number
+  /** True when ANTHROPIC_API_KEY is set. The key itself stays in the environment. */
+  agentEnabled: boolean
+  claudeModel: string
+  /** Max learner messages per user per 24 hours, so a bug can't burn API money. */
+  agentDailyLimit: number
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -23,5 +28,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     jwtSecret,
     allowRegistration: env.ALLOW_REGISTRATION === 'true',
     authRateLimit: Number(env.AUTH_RATE_LIMIT ?? 20),
+    agentEnabled: Boolean(env.ANTHROPIC_API_KEY),
+    claudeModel: env.CLAUDE_MODEL || 'claude-sonnet-5-5',
+    agentDailyLimit: Number(env.AGENT_DAILY_LIMIT ?? 200),
   }
 }

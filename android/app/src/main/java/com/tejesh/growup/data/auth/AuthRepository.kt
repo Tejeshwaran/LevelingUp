@@ -26,13 +26,13 @@ class AuthRepository @Inject constructor(
 
     suspend fun logout() {
         store.clear()
-        db.todos().clear()
+        db.clearAll()
     }
 
     private suspend fun call(block: suspend () -> com.tejesh.growup.data.remote.AuthResponse): Result<Unit> = try {
         val res = block()
         // A different account than before? Start with an empty cache.
-        if (store.currentSession()?.userId != res.user.id) db.todos().clear()
+        if (store.lastUserId() != res.user.id) db.clearAll()
         store.saveLogin(res.token, res.user.id, res.user.email)
         Result.success(Unit)
     } catch (e: HttpException) {

@@ -7,6 +7,7 @@ import com.tejesh.growup.BuildConfig
 import com.tejesh.growup.data.local.GrowUpDatabase
 import com.tejesh.growup.data.remote.GrowUpApi
 import com.tejesh.growup.domain.DefaultTodos
+import com.tejesh.growup.domain.Topics
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -53,6 +54,10 @@ object AppModule {
     @Provides @Singleton
     fun defaultTodos(@ApplicationContext context: Context): DefaultTodos =
         DefaultTodos(context.assets.open("default-todos.json").bufferedReader().use { it.readText() })
+
+    @Provides @Singleton
+    fun topics(@ApplicationContext context: Context): Topics =
+        Topics(context.assets.open("topics.json").bufferedReader().use { it.readText() })
 
     @Provides @Singleton
     fun clock(): Clock = Clock { System.currentTimeMillis() }

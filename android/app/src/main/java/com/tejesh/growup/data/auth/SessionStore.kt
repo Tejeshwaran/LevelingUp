@@ -47,12 +47,13 @@ class SessionStore @Inject constructor(
 
     suspend fun cursor(): Long = prefs.first()[Keys.cursor] ?: 0L
 
+    /** Same user as before keeps the sync cursor; a different user starts from 0. */
     suspend fun saveLogin(token: String, userId: String, email: String) {
         context.sessionStore.edit {
+            if (it[Keys.userId] != userId) it[Keys.cursor] = 0L
             it[Keys.token] = cipher.encrypt(token)
             it[Keys.userId] = userId
             it[Keys.email] = email
-            it[Keys.cursor] = 0L
         }
     }
 
@@ -63,6 +64,15 @@ class SessionStore @Inject constructor(
         }
     }
 
+    /** The user of the last login, even after the token expired. */
+    suspend fun lastUserId(): String? = prefs.first()[Keys.userId]
+
+    /** Token rejected by the server: forget only the token. Cache and cursor stay for the next login. */
+    suspend fun expireToken() {
+        context.sessionStore.edit { it.remove(Keys.token) }
+    }
+
+    /** Log out: forget everything. */
     suspend fun clear() {
         context.sessionStore.edit { it.clear() }
     }

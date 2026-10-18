@@ -3,14 +3,19 @@ import { Router } from 'express'
 import type { Kysely } from 'kysely'
 import { z } from 'zod'
 import type { Database } from '../db/schema.js'
-import { TodoRecord } from '../sync/records.js'
+import { TodoRecord, VocabRecord } from '../sync/records.js'
 import { sync } from '../sync/service.js'
 
 const Since = z.coerce.number().int().min(0).default(0)
 
 const SyncBody = z.object({
   since: Since,
-  changes: z.object({ todo_items: z.array(TodoRecord).max(2000).default([]) }).default({ todo_items: [] }),
+  changes: z
+    .object({
+      todo_items: z.array(TodoRecord).max(2000).default([]),
+      vocabulary_items: z.array(VocabRecord).max(2000).default([]),
+    })
+    .default({ todo_items: [], vocabulary_items: [] }),
 })
 
 export function syncRoutes(db: Kysely<Database>): Router {
@@ -22,7 +27,7 @@ export function syncRoutes(db: Kysely<Database>): Router {
       res.status(400).json({ error: 'invalid_since' })
       return
     }
-    res.json(await sync(db, req.userId!, { since: since.data, changes: { todo_items: [] } }))
+    res.json(await sync(db, req.userId!, { since: since.data, changes: {} }))
   })
 
   r.post('/', async (req, res) => {

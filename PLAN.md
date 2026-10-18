@@ -103,7 +103,9 @@ Each morning a device creates the 3 default tasks. Their IDs are made from `user
 | `POST /auth/register` | email + password → JWT (only if registration is on) |
 | `POST /auth/login` | email + password → JWT (valid 90 days; `token_version` lets me revoke all tokens) |
 | `GET/POST /sync` | see section 3 |
-| `POST /agent/message` | `{ conversation_id?, text }` → agent reply + corrections + any tool results |
+| `POST /agent/start` | `{ local_date }` → opens today's session; Funke greets you |
+| `POST /agent/message` | `{ local_date, text }` → agent reply + corrections + saved words |
+| `POST /agent/end` | `{ local_date }` → Funke says goodbye and saves the session summary |
 | `GET /app-version?platform=` | latest version, min version, changelog, download URL |
 | `GET /health` | for Render |
 
@@ -122,6 +124,9 @@ Safety: rate limit on login; daily message cap on `/agent/message` (`AGENT_DAILY
   - `end_session(summary)` → saves summary, marks conversation ended, then completes the German task (same rule)
 - Topic rotates daily: `/shared/topics.json` (work, shopping, doctor appointment, Berlin life, travel, Behörde, housing, restaurant, small talk, news …). Topic = day number mod list length.
 - Model: `CLAUDE_MODEL` in `.env`. Default `claude-sonnet-5-5` (good German, lower cost than Opus). System prompt is cached to cut cost.
+- The German task also ticks **automatically** on the 8th exchange, even if Funke forgets to call the tool.
+- If Claude declines a message, the server retries it on a fallback model (`fallbacks: "default"`). If that also declines, nothing is saved and the app shows a short note.
+- The exact Claude history is kept on the server only (`conversations.api_history`) and is only ever appended to. The apps get the visible messages through sync.
 
 ---
 

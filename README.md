@@ -6,18 +6,38 @@ It runs on your Android phone and your Windows laptop. Both show the same data.
 
 The full plan is in [PLAN.md](PLAN.md).
 
-## What works now (milestones a and b)
+## What works now (milestones a, b and c)
 
 - The **server** runs on your laptop.
 - You can **create an account** and **log in**.
 - You can **sync to-dos**: send changes, get changes back.
 - If two devices change the same to-do, the **newest change wins**.
-- The **Android app** runs in the emulator. It has Login, Today's to-do list, and Settings.
+- The **Android app** runs in the emulator. It has Login, Today's to-do list, Talk, and Settings.
 - Tick a task: the circle pops and the text gets a line through it.
 - Add your own tasks. Delete your own tasks (the 3 morning tasks always stay).
 - The app works **offline**. Changes go to the server when the internet comes back.
+- **Talk with Funke**, the German conversation partner:
+  - Each day has a new topic (small talk, doctor, Berlin life, …).
+  - Funke answers in German, short, a bit above B2.
+  - Under each answer you see **Feedback** in English: what you wrote, the better German, and why.
+  - New words are shown in **bold** and saved for review later.
+  - Tap the speaker icon to hear the German answer.
+  - After **8 exchanges** the German task on your list ticks by itself.
+  - Tap **End** to finish. You see a short summary: new words and main mistakes.
 
-Not built yet: the desktop app, the German agent, vocabulary, the lock, update banners.
+Not built yet: flashcards (milestone d), the desktop app, the lock, update banners, voice input.
+
+## Turn on the German agent
+
+The agent needs an Anthropic API key. It costs a little money per message.
+
+1. Get a key at https://console.anthropic.com (API Keys).
+2. Open `server/.env`.
+3. Put the key after `ANTHROPIC_API_KEY=`. Save.
+4. Restart the server (`Ctrl+C`, then `npm run dev`). It says `German agent on`.
+
+The key stays on the server. The apps never see it.
+`AGENT_DAILY_LIMIT` (default 200) caps how many messages one user can send per day.
 
 ## Folders
 

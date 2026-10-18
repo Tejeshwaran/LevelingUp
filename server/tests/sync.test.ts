@@ -126,6 +126,19 @@ describe('sync', () => {
     expect(res.changes.todo_items[0].updated_at).toBe(now)
   })
 
+  it('syncs vocabulary with last write wins too', async () => {
+    const { post } = await loggedIn()
+    const w = {
+      id: crypto.randomUUID(), german: 'die Miete', english: 'rent', example: 'Die Miete ist hoch.',
+      stage: 0, due_date: '2026-10-19', last_reviewed_at: null, source_conversation_id: null,
+      created_at: 1_000, updated_at: 1_000, deleted: false,
+    }
+    await post({ since: 0, changes: { vocabulary_items: [w] } })
+    await post({ since: 0, changes: { vocabulary_items: [{ ...w, stage: 1, due_date: '2026-10-22', updated_at: 3_000 }] } })
+    const stale = await post({ since: 0, changes: { vocabulary_items: [{ ...w, stage: 0, updated_at: 2_000 }] } })
+    expect(stale.body.changes.vocabulary_items[0]).toMatchObject({ stage: 1, due_date: '2026-10-22' })
+  })
+
   it('rejects broken input', async () => {
     const { post } = await loggedIn()
     expect((await post({ since: 0, changes: { todo_items: [{ id: 'nope' }] } })).status).toBe(400)

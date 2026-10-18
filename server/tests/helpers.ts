@@ -5,6 +5,7 @@ import { migrate } from '../src/db/migrations.js'
 import { createApp } from '../src/app.js'
 import type { Config } from '../src/config.js'
 import type { TodoRecord } from '../src/sync/records.js'
+import type { ClaudeCall } from '../src/agent/claude.js'
 
 export const testConfig: Config = {
   port: 0,
@@ -13,13 +14,16 @@ export const testConfig: Config = {
   jwtSecret: 'test-secret-that-is-at-least-32-characters-long',
   allowRegistration: true,
   authRateLimit: 1000,
+  agentEnabled: true,
+  claudeModel: 'claude-sonnet-5-5',
+  agentDailyLimit: 200,
 }
 
-export async function setup(overrides: Partial<Config> = {}) {
+export async function setup(overrides: Partial<Config> = {}, claude: ClaudeCall | null = null) {
   const config = { ...testConfig, ...overrides }
   const db = connect(config)
   await migrate(db)
-  const app = createApp(db, config)
+  const app = createApp(db, config, claude)
   return { db, app, config }
 }
 

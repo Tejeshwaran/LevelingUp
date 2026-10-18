@@ -1,0 +1,17 @@
+{
+  "_about": "Daily conversation topics. Topic of the day = topics[dayNumber % topics.length], where dayNumber counts days since 1970-01-01 in the user's local date. Both apps and the server use this file.",
+  "topics": [
+    { "id": "work", "de": "Arbeit und Kollegen", "en": "Work and colleagues", "scene": "You chat with the learner like a colleague in the coffee kitchen on a Monday morning: projects, meetings, a difficult email." },
+    { "id": "shopping", "de": "Einkaufen", "en": "Shopping", "scene": "The learner is at a Berlin market and then a drugstore: asking for things, prices, returns, paying." },
+    { "id": "doctor", "de": "Arzttermin", "en": "Doctor appointment", "scene": "You are the receptionist, then the doctor: booking an appointment, describing symptoms, understanding advice." },
+    { "id": "berlin", "de": "Leben in Berlin", "en": "Berlin life", "scene": "You are a neighbour in the stairwell: the Kiez, the BVG, Späti, weekend plans, the weather." },
+    { "id": "travel", "de": "Reisen", "en": "Travel", "scene": "The learner plans a weekend trip by Deutsche Bahn: tickets, delays, the hotel, sightseeing." },
+    { "id": "housing", "de": "Wohnung und Vermieter", "en": "Flat and landlord", "scene": "You are the landlord or a WG mate: a broken heater, rent, Nebenkosten, house rules." },
+    { "id": "authorities", "de": "Behörden", "en": "Offices and paperwork", "scene": "You are a clerk at the Bürgeramt: Anmeldung, forms, missing documents, waiting numbers." },
+    { "id": "restaurant", "de": "Im Restaurant", "en": "At a restaurant", "scene": "You are the waiter: booking, ordering, allergies, complaining politely, splitting the bill." },
+    { "id": "smalltalk", "de": "Smalltalk und Freizeit", "en": "Small talk and free time", "scene": "You meet the learner at a friend's birthday: hobbies, sport, films, what they did last weekend." },
+    { "id": "news", "de": "Aktuelles und Meinungen", "en": "Current topics and opinions", "scene": "You discuss an everyday topic in the news (public transport, climate, housing prices) and ask for the learner's opinion." },
+    { "id": "phone", "de": "Telefonieren", "en": "Phone calls", "scene": "The learner calls a company hotline or a craftsman to arrange something; you are on the other end." },
+    { "id": "jobsearch", "de": "Bewerbung und Vorstellungsgespräch", "en": "Job applications and interviews", "scene": "You are the interviewer: experience, strengths, salary expectations, questions to ask." }
+  ]
+}
