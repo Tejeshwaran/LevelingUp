@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text shown by Android itself (launcher name). Screen text lives in the Compose code. -->
+<resources>
+    <string name="app_name">GrowUp</string>
+</resources>

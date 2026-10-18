@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Window theme before Compose draws. Real colours are in ui/theme/Theme.kt. -->
+<resources>
+    <style name="Theme.GrowUp" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+    </style>
+    <color name="night">#FF0F1020</color>
+    <color name="lantern">#FFF4B860</color>
+</resources>

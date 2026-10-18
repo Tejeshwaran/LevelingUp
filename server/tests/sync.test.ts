@@ -57,8 +57,8 @@ describe('sync', () => {
 
   it('two offline devices that both made the default list end up with one list', async () => {
     const { post, userId } = await loggedIn()
-    const phone = defaultTodos(userId, '2026-10-18', 1_000)
-    const laptop = defaultTodos(userId, '2026-10-18', 1_200)
+    const phone = defaultTodos(userId, '2026-10-18')
+    const laptop = defaultTodos(userId, '2026-10-18')
     laptop[0] = { ...laptop[0], done: true, done_at: 1_300, updated_at: 1_300 } // water ticked on laptop
 
     await post({ since: 0, changes: { todo_items: phone } })
@@ -66,6 +66,17 @@ describe('sync', () => {
     const items = res.body.changes.todo_items
     expect(items).toHaveLength(3)
     expect(items.find((x: { kind: string }) => x.kind === 'water').done).toBe(true)
+  })
+
+  it('a device that makes the default list late can not undo a tick', async () => {
+    const { post, userId } = await loggedIn()
+    const laptop = defaultTodos(userId, '2026-10-18')
+    laptop[0] = { ...laptop[0], done: true, done_at: 5_000, updated_at: 5_000 }
+    await post({ since: 0, changes: { todo_items: laptop } })
+
+    const phoneLate = defaultTodos(userId, '2026-10-18') // made hours later, still not ticked
+    const res = await post({ since: 0, changes: { todo_items: phoneLate } })
+    expect(res.body.changes.todo_items.find((x: { kind: string }) => x.kind === 'water').done).toBe(true)
   })
 
   it('a device only receives changes after its cursor', async () => {

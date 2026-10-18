@@ -18,7 +18,13 @@ export function defaultTodoId(userId: string, date: string, kind: string): strin
   return uuidv5(`${userId}/${date}/${kind}`, defaults.id_namespace)
 }
 
-export function defaultTodos(userId: string, date: string, now: number): TodoRecord[] {
+/**
+ * Default items get the oldest possible time (1 ms after 1970), not "now".
+ * So a device that makes today's list late can never overwrite a tick from another device.
+ */
+export const DEFAULT_CREATED_AT = 1
+
+export function defaultTodos(userId: string, date: string): TodoRecord[] {
   return defaults.items.map((d) => ({
     id: defaultTodoId(userId, date, d.kind),
     date,
@@ -27,7 +33,7 @@ export function defaultTodos(userId: string, date: string, now: number): TodoRec
     done: false,
     done_at: null,
     sort_order: d.sort_order,
-    updated_at: now,
+    updated_at: DEFAULT_CREATED_AT,
     deleted: false,
   }))
 }

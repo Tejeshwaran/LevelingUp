@@ -6,14 +6,18 @@ It runs on your Android phone and your Windows laptop. Both show the same data.
 
 The full plan is in [PLAN.md](PLAN.md).
 
-## What works now (milestone a)
+## What works now (milestones a and b)
 
 - The **server** runs on your laptop.
 - You can **create an account** and **log in**.
 - You can **sync to-dos**: send changes, get changes back.
 - If two devices change the same to-do, the **newest change wins**.
+- The **Android app** runs in the emulator. It has Login, Today's to-do list, and Settings.
+- Tick a task: the circle pops and the text gets a line through it.
+- Add your own tasks. Delete your own tasks (the 3 morning tasks always stay).
+- The app works **offline**. Changes go to the server when the internet comes back.
 
-Not built yet: the Android app, the desktop app, the German agent, vocabulary, the lock, update banners.
+Not built yet: the desktop app, the German agent, vocabulary, the lock, update banners.
 
 ## Folders
 
@@ -57,11 +61,35 @@ npm run dev
 It says `GrowUp server on http://localhost:3000`.
 Your data is saved in `server/growup.sqlite`.
 
+## Run the Android app in the emulator
+
+1. Start the server first (see above). Keep its window open.
+2. Double-click `android\run.bat`.
+   It starts the emulator `MorningTest`, builds the app, installs it, and opens it.
+   The first build takes a few minutes.
+3. In the app, tap **New here? Create an account**. Use your own email and password.
+
+The emulator reaches your laptop's server at `http://10.0.2.2:3000`. That address means "the PC" inside the emulator.
+
+To try offline: in the emulator, turn on airplane mode, tick a task, turn airplane mode off. Wait a few seconds. Open Settings: it says "Everything is on the server."
+
+You can also open the `android` folder in Android Studio and press the green Run button.
+
 ## Run the tests
+
+Server:
 
 ```bash
 cd server
 npm test
+```
+
+Android (needs Java 21). In a Command Prompt:
+
+```bash
+cd android
+set JAVA_HOME=C:\Users\tejes\AppData\Local\Programs\jdk21
+gradlew.bat testDebugUnitTest
 ```
 
 ## Try it by hand
@@ -87,9 +115,12 @@ After you made your account, set `ALLOW_REGISTRATION=false` in `server/.env`. Th
 - The server keeps the newest version of each to-do. It sends back everything new since that number, plus a new number (`cursor`).
 - Deleting only marks a to-do as deleted. So the delete reaches the other device too.
 - The 3 morning to-dos get fixed IDs made from your user, the day, and the task type. So if phone and laptop both make today's list offline, they still match.
+- New morning to-dos get the oldest possible "last changed" time. So a device that makes the list late can never undo a tick from the other device.
+- The phone syncs: when you open the app, a few seconds after each change, every 5 minutes while open, and every 15 minutes in the background.
 
 ## Safety
 
 - Secrets live only in `server/.env`. Git ignores this file.
 - Passwords are stored as bcrypt hashes, never as plain text.
-- Login tokens last 90 days.
+- Login tokens last 90 days. On the phone, the token is encrypted with a key in the Android Keystore.
+- Release builds of the app only use HTTPS. Only debug builds may use plain HTTP to the laptop.
