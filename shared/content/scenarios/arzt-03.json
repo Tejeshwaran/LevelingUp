@@ -1,0 +1,71 @@
+{
+  "id": "arzt-03",
+  "status": "draft",
+  "topic": "arzttermin",
+  "title": "Krankschreibung und Überweisung",
+  "level": "C1",
+  "goal_en": "Ask for a sick note, understand a referral to a specialist and ask what you may do in the meantime.",
+  "partner": { "name": "Dr. Becker", "role": "Hausärztin" },
+  "vocabulary": [
+    { "de": "sich schonen", "en": "to take it easy", "example": "Sie sollten sich ein paar Tage schonen." },
+    { "de": "krankschreiben", "en": "to sign someone off sick", "example": "Die Ärztin hat mich für drei Tage krankgeschrieben." },
+    { "de": "die Krankenkasse", "en": "health insurance company", "example": "Die Bescheinigung geht direkt an die Krankenkasse." },
+    { "de": "überweisen (zu)", "en": "to refer (to)", "example": "Ich überweise Sie zu einer Neurologin." },
+    { "de": "es eilt nicht", "en": "it is not urgent", "example": "Es eilt nicht, aber warten Sie nicht zu lange." },
+    { "de": "ausgebucht", "en": "fully booked", "example": "Alle Praxen sind wochenlang ausgebucht." },
+    { "de": "sich an etwas halten", "en": "to stick to something", "example": "Ich halte mich an Ihre Empfehlung." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Die Blutwerte sind unauffällig, aber Sie sollten sich ein paar Tage schonen.", "en": "Your blood results are normal, but you should take it easy for a few days." },
+    {
+      "type": "user",
+      "correct": "Könnten Sie mich dann bitte für den Rest der Woche krankschreiben?",
+      "wrong": [
+        "Könnten Sie mir dann bitte für den Rest der Woche krankschreiben?",
+        "Könnten Sie mich dann bitte für den Rest der Woche krankmelden?"
+      ],
+      "note_en": "The doctor 'schreibt jemanden krank' (accusative 'mich'). You 'melden sich krank' with your employer – that's a different verb."
+    },
+    { "type": "partner", "de": "Natürlich. Die Bescheinigung wird elektronisch an Ihre Krankenkasse übermittelt.", "en": "Of course. The certificate is sent electronically to your health insurance." },
+    {
+      "type": "user",
+      "correct": "Muss ich meinem Arbeitgeber trotzdem Bescheid geben?",
+      "wrong": ["Muss ich meinen Arbeitgeber trotzdem Bescheid geben?", "Muss ich meinem Arbeitgeber trotzdem Bescheid zu geben?"],
+      "note_en": "'jemandem Bescheid geben' – dative: 'meinem Arbeitgeber'. No 'zu' after 'muss'."
+    },
+    { "type": "partner", "de": "Ja, informieren Sie ihn bitte am ersten Tag. Außerdem überweise ich Sie zu einer Neurologin.", "en": "Yes, please inform them on the first day. I'm also referring you to a neurologist." },
+    {
+      "type": "user",
+      "correct": "Ist das ein dringender Termin, oder kann ich ein paar Wochen warten?",
+      "wrong": [
+        "Ist das ein dringenden Termin, oder kann ich ein paar Wochen warten?",
+        "Ist das ein dringender Termin, oder ich kann ein paar Wochen warten?"
+      ],
+      "note_en": "Nominative after 'ist': 'ein dringender Termin'. It's still a question after 'oder', so the verb comes first: 'kann ich'."
+    },
+    { "type": "partner", "de": "Es eilt nicht, aber Sie sollten innerhalb eines Monats einen Termin haben.", "en": "It's not urgent, but you should have an appointment within a month." },
+    {
+      "type": "user",
+      "correct": "Wie komme ich an einen Termin, wenn alle Praxen ausgebucht sind?",
+      "wrong": [
+        "Wie komme ich an einem Termin, wenn alle Praxen ausgebucht sind?",
+        "Wie komme ich an einen Termin, wenn alle Praxen sind ausgebucht?"
+      ],
+      "note_en": "'an etwas kommen' (to get hold of) + accusative: 'an einen Termin'. After 'wenn' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Mit der Überweisung bekommen Sie über die Terminservicestelle unter 116 117 einen Termin.", "en": "With the referral you can get an appointment through the appointment service on 116 117." },
+    {
+      "type": "user",
+      "correct": "Gut zu wissen. Darf ich in der Zwischenzeit Sport treiben?",
+      "wrong": ["Gut zu wissen. Darf ich in der Zwischenzeit Sport spielen?", "Gut zu wissen. Darf ich in den Zwischenzeit Sport treiben?"],
+      "note_en": "You 'treiben' or 'machen' Sport – never 'spielen' (that's for games: 'Fußball spielen'). 'die Zwischenzeit' → 'in der'."
+    },
+    { "type": "partner", "de": "Leichte Bewegung ja, aber nichts Anstrengendes.", "en": "Light exercise yes, but nothing strenuous." },
+    {
+      "type": "user",
+      "correct": "Alles klar, dann halte ich mich daran. Vielen Dank, Frau Doktor.",
+      "wrong": ["Alles klar, dann halte ich mich darauf. Vielen Dank, Frau Doktor.", "Alles klar, dann halte ich daran. Vielen Dank, Frau Doktor."],
+      "note_en": "'sich an etwas halten' (to stick to) is reflexive with 'an': 'ich halte mich daran'."
+    }
+  ]
+}

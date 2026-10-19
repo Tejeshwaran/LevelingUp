@@ -1,0 +1,54 @@
+{
+  "id": "restaurant-01",
+  "status": "draft",
+  "topic": "beschwerde-restaurant",
+  "title": "Das falsche Gericht",
+  "level": "B2",
+  "goal_en": "Point out politely that you got the wrong dish, order a drink while you wait and ask for the bill.",
+  "partner": { "name": "Herr Rossi", "role": "Kellner" },
+  "vocabulary": [
+    { "de": "das Gericht", "en": "dish", "example": "Das Gericht ist leider falsch." },
+    { "de": "bestellen", "en": "to order", "example": "Ich habe das vegetarische Schnitzel bestellt." },
+    { "de": "durcheinanderkommen", "en": "to get mixed up", "example": "In der Küche ist etwas durcheinandergekommen." },
+    { "de": "die Apfelschorle", "en": "apple juice with sparkling water", "example": "Eine große Apfelschorle, bitte." },
+    { "de": "aufs Haus", "en": "on the house", "example": "Das Getränk geht aufs Haus." },
+    { "de": "die Rechnung", "en": "the bill", "example": "Könnte ich bitte die Rechnung haben?" }
+  ],
+  "turns": [
+    { "type": "partner", "de": "So, einmal das Schnitzel mit Pommes. Guten Appetit!", "en": "So, one schnitzel with fries. Enjoy your meal!" },
+    {
+      "type": "user",
+      "correct": "Entschuldigung, ich habe aber das vegetarische Schnitzel bestellt.",
+      "wrong": ["Entschuldigung, ich habe aber das vegetarisches Schnitzel bestellt.", "Entschuldigung, ich habe aber das vegetarische Schnitzel gebestellt."],
+      "note_en": "After 'das' the adjective ends in -e: 'das vegetarische Schnitzel'. Verbs starting with 'be-' get no 'ge-': 'bestellt'."
+    },
+    { "type": "partner", "de": "Oh, das tut mir leid! Da ist wohl etwas durcheinandergekommen.", "en": "Oh, I'm sorry! Something must have got mixed up." },
+    {
+      "type": "user",
+      "correct": "Kein Problem, das kann passieren. Wie lange dauert es ungefähr?",
+      "wrong": ["Kein Problem, das kann passiert. Wie lange dauert es ungefähr?", "Kein Problem, das kann passieren. Wie viel dauert es ungefähr?"],
+      "note_en": "After 'kann' use the infinitive 'passieren'. For time ask 'wie lange'."
+    },
+    { "type": "partner", "de": "Etwa zehn Minuten. Möchten Sie in der Zwischenzeit noch etwas trinken?", "en": "About ten minutes. Would you like something to drink in the meantime?" },
+    {
+      "type": "user",
+      "correct": "Ja, gern, eine große Apfelschorle, bitte.",
+      "wrong": ["Ja, gern, einen großen Apfelschorle, bitte.", "Ja, gern, eine großes Apfelschorle, bitte."],
+      "note_en": "'die Apfelschorle' is feminine: 'eine große Apfelschorle'."
+    },
+    { "type": "partner", "de": "Hier ist Ihr vegetarisches Schnitzel. Und die Schorle geht natürlich aufs Haus.", "en": "Here is your vegetarian schnitzel. And the drink is on the house, of course." },
+    {
+      "type": "user",
+      "correct": "Das ist sehr nett von Ihnen, vielen Dank.",
+      "wrong": ["Das ist sehr nett für Sie, vielen Dank.", "Das ist sehr nett von Sie, vielen Dank."],
+      "note_en": "'nett von Ihnen' – 'von' + dative 'Ihnen'."
+    },
+    { "type": "partner", "de": "Hat es Ihnen geschmeckt?", "en": "Did you enjoy it?" },
+    {
+      "type": "user",
+      "correct": "Ja, sehr lecker. Könnte ich bitte die Rechnung haben?",
+      "wrong": ["Ja, sehr lecker. Könnte ich bitte den Rechnung haben?", "Ja, sehr lecker. Ich will jetzt zahlen."],
+      "note_en": "'die Rechnung' is feminine. 'Könnte ich …?' is the polite way to ask; 'Ich will' sounds blunt."
+    }
+  ]
+}

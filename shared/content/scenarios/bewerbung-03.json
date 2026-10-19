@@ -1,0 +1,80 @@
+{
+  "id": "bewerbung-03",
+  "status": "draft",
+  "topic": "bewerbungsgespraech",
+  "title": "Gehalt und Rahmenbedingungen",
+  "level": "C1",
+  "goal_en": "Talk about salary, working from home and your start date politely and clearly.",
+  "partner": { "name": "Frau Weber", "role": "Personalleiterin" },
+  "vocabulary": [
+    { "de": "die Gehaltsvorstellung", "en": "salary expectation", "example": "Meine Gehaltsvorstellung liegt bei 55.000 Euro brutto." },
+    { "de": "brutto", "en": "gross (before tax)", "example": "Das Gehalt ist brutto, also vor Steuern." },
+    { "de": "die Kündigungsfrist", "en": "notice period", "example": "Meine Kündigungsfrist beträgt einen Monat." },
+    { "de": "die Rahmenbedingungen (Pl.)", "en": "terms and conditions", "example": "Lassen Sie uns über die Rahmenbedingungen sprechen." },
+    { "de": "die Ansprechperson", "en": "contact person", "example": "Ich hätte gern eine feste Ansprechperson im Team." },
+    { "de": "die Rückmeldung", "en": "reply, feedback", "example": "Ich freue mich auf Ihre Rückmeldung." },
+    { "de": "zumal", "en": "especially since", "example": "Das passt gut, zumal ich gern im Homeoffice arbeite." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Kommen wir zu den Rahmenbedingungen. Was ist Ihre Gehaltsvorstellung?", "en": "Let's come to the terms. What is your salary expectation?" },
+    {
+      "type": "user",
+      "correct": "Ich stelle mir ein Bruttojahresgehalt von rund 55.000 Euro vor.",
+      "wrong": [
+        "Ich stelle mich ein Bruttojahresgehalt von rund 55.000 Euro vor.",
+        "Ich will 55.000 Euro, sonst komme ich nicht."
+      ],
+      "note_en": "'Sich etwas vorstellen' (to have something in mind) uses the dative: 'ich stelle mir … vor'. Stay polite and give an approximate figure."
+    },
+    { "type": "partner", "de": "Das liegt etwas über unserem Budget. Wie flexibel sind Sie da?", "en": "That is slightly above our budget. How flexible are you?" },
+    {
+      "type": "user",
+      "correct": "Ich bin offen für Gespräche, vor allem wenn es Weiterbildungsmöglichkeiten gibt.",
+      "wrong": [
+        "Ich bin offen für Gespräche, vor allem wenn es gibt Weiterbildungsmöglichkeiten.",
+        "Ich bin offen zu Gesprächen, vor allem wenn es Weiterbildungsmöglichkeiten gibt."
+      ],
+      "note_en": "'offen für' + accusative. In a 'wenn' clause the verb goes to the end."
+    },
+    { "type": "partner", "de": "Wir bieten zwei Tage Homeoffice pro Woche. Passt das für Sie?", "en": "We offer two days of working from home per week. Does that suit you?" },
+    {
+      "type": "user",
+      "correct": "Das passt mir sehr gut, zumal ich gern konzentriert von zu Hause arbeite.",
+      "wrong": [
+        "Das passt mich sehr gut, zumal ich gern konzentriert von zu Hause arbeite.",
+        "Das passt mir sehr gut, zumal arbeite ich gern konzentriert von zu Hause."
+      ],
+      "note_en": "'passen' takes the dative: 'das passt mir'. 'zumal' (especially since) sends the verb to the end."
+    },
+    { "type": "partner", "de": "Wann könnten Sie frühestens anfangen?", "en": "What is the earliest you could start?" },
+    {
+      "type": "user",
+      "correct": "Meine Kündigungsfrist beträgt einen Monat zum Monatsende.",
+      "wrong": [
+        "Meine Kündigungsfrist beträgt ein Monat zum Monatsende.",
+        "Meine Kündigungsfrist beträgt einen Monat zu Monatsende."
+      ],
+      "note_en": "'betragen' takes an accusative: 'einen Monat'. The fixed phrase is 'zum Monatsende'."
+    },
+    { "type": "partner", "de": "Gut. Gibt es noch etwas, das Ihnen wichtig ist?", "en": "Good. Is there anything else that is important to you?" },
+    {
+      "type": "user",
+      "correct": "Mir ist wichtig, dass ich in den ersten Wochen eine feste Ansprechperson habe.",
+      "wrong": [
+        "Ich ist wichtig, dass ich in den ersten Wochen eine feste Ansprechperson habe.",
+        "Mir ist wichtig, dass ich habe in den ersten Wochen eine feste Ansprechperson."
+      ],
+      "note_en": "'Mir ist wichtig' – the person is in the dative. After 'dass' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Das bekommen Sie, versprochen. Wir melden uns bis Freitag bei Ihnen.", "en": "You'll get that, I promise. We will get back to you by Friday." },
+    {
+      "type": "user",
+      "correct": "Vielen Dank für das angenehme Gespräch, ich freue mich auf Ihre Rückmeldung.",
+      "wrong": [
+        "Vielen Dank für das angenehme Gespräch, ich freue mich über Ihre Rückmeldung.",
+        "Danke für das Gespräch, tschüss!"
+      ],
+      "note_en": "'sich freuen auf' = to look forward to (future). 'sich freuen über' = to be glad about something that already happened. 'Tschüss' is too casual here."
+    }
+  ]
+}

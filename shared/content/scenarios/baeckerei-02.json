@@ -1,0 +1,62 @@
+{
+  "id": "baeckerei-02",
+  "status": "draft",
+  "topic": "baeckerei",
+  "title": "Eine Torte vorbestellen",
+  "level": "B2",
+  "goal_en": "Pre-order a birthday cake for an office party: size, flavour, writing, pick-up time and deposit.",
+  "partner": { "name": "Herr Albers", "role": "Konditor" },
+  "vocabulary": [
+    { "de": "vorbestellen", "en": "to order in advance", "example": "Kann ich die Torte vorbestellen?" },
+    { "de": "die Torte", "en": "cake (layered, with cream)", "example": "Die Torte reicht für zwölf Personen." },
+    { "de": "die Sorte", "en": "kind, flavour", "example": "Welche Sorte hätten Sie gern?" },
+    { "de": "gut ankommen bei", "en": "to go down well with", "example": "Schokolade kommt bei allen gut an." },
+    { "de": "abholen", "en": "to pick up", "example": "Ich hole die Torte am Samstag ab." },
+    { "de": "die Anzahlung", "en": "down payment", "example": "Ich leiste eine Anzahlung von zehn Euro." },
+    { "de": "die Quittung", "en": "receipt", "example": "Bekomme ich eine Quittung?" }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Hallo, was kann ich für Sie tun?", "en": "Hello, what can I do for you?" },
+    {
+      "type": "user",
+      "correct": "Ich möchte gern eine Geburtstagstorte für Samstag vorbestellen.",
+      "wrong": ["Ich möchte gern einen Geburtstagstorte für Samstag vorbestellen.", "Ich möchte gern eine Geburtstagstorte für Samstag bestellen vor."],
+      "note_en": "'die Torte' → 'eine'. With 'möchte', 'vorbestellen' stays together at the end."
+    },
+    { "type": "partner", "de": "Für wie viele Personen soll sie denn sein?", "en": "How many people should it be for?" },
+    {
+      "type": "user",
+      "correct": "Für ungefähr zwölf Personen, wir feiern im Büro.",
+      "wrong": ["Für ungefähr zwölf Person, wir feiern im Büro.", "Für ungefähr zwölf Personen, wir feiern in Büro."],
+      "note_en": "Plural: 'Personen'. 'im Büro' = 'in dem Büro'."
+    },
+    { "type": "partner", "de": "Welche Sorte hätten Sie gern? Wir haben Schoko, Erdbeer oder Käsesahne.", "en": "Which flavour would you like? We have chocolate, strawberry or cheese-and-cream cake." },
+    {
+      "type": "user",
+      "correct": "Ich glaube, Schoko kommt bei den meisten am besten an.",
+      "wrong": ["Ich glaube, Schoko kommt bei den meisten am besten auf.", "Ich glaube, Schoko kommt bei die meisten am besten an."],
+      "note_en": "'gut ankommen bei' = to go down well with. 'bei' + dative: 'bei den meisten'."
+    },
+    { "type": "partner", "de": "Soll etwas auf die Torte geschrieben werden?", "en": "Should something be written on the cake?" },
+    {
+      "type": "user",
+      "correct": "Ja, bitte: „Alles Gute, Sarah!“ – mit H am Ende.",
+      "wrong": ["Ja, bitte: „Alles Gutes, Sarah!“ – mit H am Ende.", "Ja, bitte: „Alles Gute, Sarah!“ – mit ein H am Ende."],
+      "note_en": "The birthday wish is 'Alles Gute' (no -s). 'mit' + dative: 'mit einem H', or simply 'mit H'."
+    },
+    { "type": "partner", "de": "Gern. Die Torte kostet 38 Euro. Wann möchten Sie sie abholen?", "en": "Sure. The cake costs 38 euros. When would you like to pick it up?" },
+    {
+      "type": "user",
+      "correct": "Am Samstag gegen zehn Uhr, wenn das geht.",
+      "wrong": ["Im Samstag gegen zehn Uhr, wenn das geht.", "Am Samstag gegen zehn Uhr, wenn das geht es."],
+      "note_en": "Days take 'am': 'am Samstag'. 'wenn das geht' already has a subject ('das')."
+    },
+    { "type": "partner", "de": "Das passt. Ich brauche nur noch eine Anzahlung von zehn Euro.", "en": "That works. I just need a deposit of ten euros." },
+    {
+      "type": "user",
+      "correct": "Kein Problem, hier sind zehn Euro. Bekomme ich eine Quittung?",
+      "wrong": ["Kein Problem, hier ist zehn Euro. Bekomme ich eine Quittung?", "Kein Problem, hier sind zehn Euro. Bekomme ich ein Quittung?"],
+      "note_en": "'zehn Euro' is plural: 'hier sind'. 'die Quittung' → 'eine'."
+    }
+  ]
+}

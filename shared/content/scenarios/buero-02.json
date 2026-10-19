@@ -1,0 +1,64 @@
+{
+  "id": "buero-02",
+  "status": "draft",
+  "topic": "smalltalk-buero",
+  "title": "Mittagspause mit dem Team",
+  "level": "B2",
+  "goal_en": "Chat with a colleague at lunch about your project, a helpful tip and your weekend plans.",
+  "partner": { "name": "Murat", "role": "Kollege" },
+  "vocabulary": [
+    { "de": "um die Ecke", "en": "around the corner", "example": "Es gibt einen guten Thailänder um die Ecke." },
+    { "de": "die Verkaufszahlen (Pl.)", "en": "sales figures", "example": "Ich analysiere gerade die Verkaufszahlen." },
+    { "de": "chaotisch", "en": "messy, chaotic", "example": "Die Daten sind ziemlich chaotisch." },
+    { "de": "vorhaben", "en": "to plan, to intend", "example": "Was hast du am Wochenende vor?" },
+    { "de": "übernachten", "en": "to stay overnight", "example": "Wir übernachten auf einem Campingplatz." },
+    { "de": "unterwegs", "en": "on the way", "example": "Unterwegs mache ich viele Pausen." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Wollen wir heute zum Thailänder um die Ecke?", "en": "Shall we go to the Thai place around the corner today?" },
+    {
+      "type": "user",
+      "correct": "Gute Idee, da war ich schon lange nicht mehr.",
+      "wrong": ["Gute Idee, da war ich schon lange nicht wieder.", "Gute Idee, da bin ich schon lange nicht mehr gewesen war."],
+      "note_en": "'schon lange nicht mehr' = not for a long time. The simple past 'war' is enough."
+    },
+    { "type": "partner", "de": "Wie läuft eigentlich dein Projekt mit den Verkaufszahlen?", "en": "By the way, how is your project with the sales figures going?" },
+    {
+      "type": "user",
+      "correct": "Ganz gut, aber die Daten aus dem alten System sind ziemlich chaotisch.",
+      "wrong": [
+        "Ganz gut, aber die Daten aus das alte System sind ziemlich chaotisch.",
+        "Ganz gut, aber die Daten aus dem alten System ist ziemlich chaotisch."
+      ],
+      "note_en": "'aus' + dative: 'aus dem alten System'. 'die Daten' is plural: 'sind'."
+    },
+    { "type": "partner", "de": "Das kenne ich. Hast du schon mit Tobias gesprochen? Der kennt das System gut.", "en": "I know that. Have you talked to Tobias yet? He knows the system well." },
+    {
+      "type": "user",
+      "correct": "Nein, noch nicht, aber das ist ein guter Tipp. Ich schreibe ihm nachher.",
+      "wrong": ["Nein, noch nicht, aber das ist ein guter Tipp. Ich schreibe ihn nachher.", "Nein, noch nicht, aber das ist ein gutes Tipp. Ich schreibe ihm nachher."],
+      "note_en": "With 'schreiben' the person is in the dative: 'ihm'. 'der Tipp' → 'ein guter Tipp'."
+    },
+    { "type": "partner", "de": "Was machst du eigentlich am Wochenende?", "en": "What are you doing at the weekend, anyway?" },
+    {
+      "type": "user",
+      "correct": "Ich habe vor, mit dem Fahrrad an die Ostsee zu fahren.",
+      "wrong": ["Ich habe vor, mit dem Fahrrad an der Ostsee zu fahren.", "Ich habe vor, mit dem Fahrrad an die Ostsee fahren."],
+      "note_en": "A direction (where to?) takes the accusative: 'an die Ostsee'. 'vorhaben, … zu' + infinitive."
+    },
+    { "type": "partner", "de": "Wow, sportlich! Wie lange brauchst du dafür?", "en": "Wow, sporty! How long will it take you?" },
+    {
+      "type": "user",
+      "correct": "Ungefähr zwei Tage, ich übernachte unterwegs auf einem Campingplatz.",
+      "wrong": ["Ungefähr zwei Tage, ich übernachte unterwegs in einem Campingplatz.", "Ungefähr zwei Tagen, ich übernachte unterwegs auf einem Campingplatz."],
+      "note_en": "On a campsite = 'auf einem Campingplatz'. A length of time uses the accusative: 'zwei Tage'."
+    },
+    { "type": "partner", "de": "Klingt nach einem super Plan. Schick mir mal Fotos!", "en": "Sounds like a great plan. Send me photos!" },
+    {
+      "type": "user",
+      "correct": "Mache ich. So, sollen wir langsam los?",
+      "wrong": ["Mache ich. So, wir sollen langsam los?", "Mache ich. So, sollen wir langsam los zu gehen?"],
+      "note_en": "A yes/no question starts with the verb: 'Sollen wir …?' 'los' alone is enough (short for 'losgehen')."
+    }
+  ]
+}

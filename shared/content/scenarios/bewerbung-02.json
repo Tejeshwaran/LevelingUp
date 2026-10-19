@@ -1,0 +1,79 @@
+{
+  "id": "bewerbung-02",
+  "status": "draft",
+  "topic": "bewerbungsgespraech",
+  "title": "Stärken, Schwächen und ein Projekt",
+  "level": "C1",
+  "goal_en": "Talk about your strengths, a weakness and a data project you are proud of.",
+  "partner": { "name": "Herr Brandt", "role": "Teamleiter Data Analytics" },
+  "vocabulary": [
+    { "de": "die Stärke", "en": "strength", "example": "Meine größte Stärke ist meine Geduld mit komplexen Daten." },
+    { "de": "sich vertiefen in (+ Akk.)", "en": "to immerse oneself in", "example": "Manchmal vertiefe ich mich zu sehr in Details." },
+    { "de": "aufbereiten", "en": "to prepare (data) so it can be used", "example": "Ich bereite die Rohdaten für das Management auf." },
+    { "de": "der Fachbereich", "en": "the business department", "example": "Ich kläre offene Fragen direkt mit dem Fachbereich." },
+    { "de": "die Datenqualität", "en": "data quality", "example": "Die Datenqualität war am Anfang leider schlecht." },
+    { "de": "vorgehen", "en": "to proceed, to approach a task", "example": "Wie würden Sie bei diesem Problem vorgehen?" }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Was würden Sie als Ihre größte Stärke bezeichnen?", "en": "What would you describe as your greatest strength?" },
+    {
+      "type": "user",
+      "correct": "Ich kann komplexe Daten so aufbereiten, dass auch Nicht-Techniker die Ergebnisse verstehen.",
+      "wrong": [
+        "Ich kann komplexe Daten so aufbereiten, dass auch Nicht-Techniker verstehen die Ergebnisse.",
+        "Meine größte Stärke ist, dass ich nie Fehler mache."
+      ],
+      "note_en": "In a 'dass' clause the verb goes to the end. Claiming you never make mistakes sounds arrogant in an interview."
+    },
+    { "type": "partner", "de": "Und woran arbeiten Sie noch?", "en": "And what are you still working on?" },
+    {
+      "type": "user",
+      "correct": "Ich neige dazu, mich zu sehr in Details zu vertiefen, achte aber inzwischen bewusst auf Prioritäten.",
+      "wrong": [
+        "Ich neige dazu, mich zu sehr in Details zu vertiefen, achte aber inzwischen bewusst an Prioritäten.",
+        "Ich habe eigentlich keine Schwächen."
+      ],
+      "note_en": "'achten' goes with 'auf' + accusative. Saying you have no weaknesses sounds unreflective; name one and show what you do about it."
+    },
+    { "type": "partner", "de": "Erzählen Sie mir von einem Projekt, auf das Sie stolz sind.", "en": "Tell me about a project you are proud of." },
+    {
+      "type": "user",
+      "correct": "Ich habe ein Dashboard entwickelt, mit dem das Vertriebsteam seine Zahlen täglich selbst auswerten konnte.",
+      "wrong": [
+        "Ich habe ein Dashboard entwickelt, mit dem das Vertriebsteam seine Zahlen täglich selbst auswerten konnten.",
+        "Ich habe ein Dashboard entwickelt, mit dem das Vertriebsteam konnte seine Zahlen täglich selbst auswerten."
+      ],
+      "note_en": "'Das Team' is singular, so 'konnte'. In a relative clause the conjugated verb goes to the end."
+    },
+    { "type": "partner", "de": "Welche Tools haben Sie dabei eingesetzt?", "en": "Which tools did you use for it?" },
+    {
+      "type": "user",
+      "correct": "Hauptsächlich SQL für die Abfragen und Power BI für die Visualisierung.",
+      "wrong": [
+        "Hauptsächlich SQL für den Abfragen und Power BI für die Visualisierung.",
+        "Hauptsächlich SQL für die Abfragen und Power BI zur Visualisieren."
+      ],
+      "note_en": "'für' takes the accusative: 'für die Abfragen' (plural). 'zur' needs a noun: 'zur Visualisierung'."
+    },
+    { "type": "partner", "de": "Wie sind Sie vorgegangen, wenn die Datenqualität schlecht war?", "en": "How did you proceed when the data quality was bad?" },
+    {
+      "type": "user",
+      "correct": "Dann habe ich die Fehlerquellen mit dem Fachbereich geklärt, bevor ich weitergerechnet habe.",
+      "wrong": [
+        "Dann ich habe die Fehlerquellen mit dem Fachbereich geklärt, bevor ich weitergerechnet habe.",
+        "Dann habe ich die Fehlerquellen mit dem Fachbereich geklärt, bevor ich habe weitergerechnet."
+      ],
+      "note_en": "After 'dann' the verb comes second ('habe ich'). After 'bevor' the conjugated verb goes to the end."
+    },
+    { "type": "partner", "de": "Das klingt sehr strukturiert. Haben Sie noch Fragen an mich?", "en": "That sounds very structured. Do you have any questions for me?" },
+    {
+      "type": "user",
+      "correct": "Ja, wie würde ein typischer Arbeitstag in Ihrem Team aussehen?",
+      "wrong": [
+        "Ja, wie würde aussehen ein typischer Arbeitstag in Ihrem Team?",
+        "Nein, eigentlich nicht, ich weiß schon alles."
+      ],
+      "note_en": "Always ask a question at the end: it shows interest. With 'würde', the infinitive 'aussehen' goes to the end."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "buergeramt-01",
+  "status": "draft",
+  "topic": "buergeramt",
+  "title": "Den Wohnsitz anmelden",
+  "level": "B2",
+  "goal_en": "Register your new address at the Bürgeramt, answer the clerk's questions and correct a mistake.",
+  "partner": { "name": "Herr Krüger", "role": "Sachbearbeiter im Bürgeramt" },
+  "vocabulary": [
+    { "de": "der Wohnsitz", "en": "place of residence", "example": "Ich möchte meinen Wohnsitz anmelden." },
+    { "de": "anmelden", "en": "to register", "example": "Man muss sich innerhalb von zwei Wochen anmelden." },
+    { "de": "die Wohnungsgeberbestätigung", "en": "landlord's confirmation of moving in", "example": "Ohne Wohnungsgeberbestätigung geht es nicht." },
+    { "de": "einziehen", "en": "to move in", "example": "Ich bin am ersten Oktober eingezogen." },
+    { "de": "ledig", "en": "single, unmarried", "example": "Familienstand: ledig." },
+    { "de": "die Meldebescheinigung", "en": "registration certificate", "example": "Die Meldebescheinigung brauche ich für die Bank." },
+    { "de": "die Steuer-ID", "en": "tax identification number", "example": "Die Steuer-ID kommt per Post." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Guten Morgen. Haben Sie einen Termin?", "en": "Good morning. Do you have an appointment?" },
+    {
+      "type": "user",
+      "correct": "Ja, um 9:15 Uhr. Ich möchte meinen neuen Wohnsitz anmelden.",
+      "wrong": ["Ja, um 9:15 Uhr. Ich möchte mein neuer Wohnsitz anmelden.", "Ja, um 9:15 Uhr. Ich möchte meinen neuen Wohnsitz melden an."],
+      "note_en": "'der Wohnsitz' as an object → 'meinen neuen Wohnsitz'. With 'möchte', 'anmelden' stays together at the end."
+    },
+    { "type": "partner", "de": "Haben Sie die Wohnungsgeberbestätigung dabei?", "en": "Do you have the landlord's confirmation with you?" },
+    {
+      "type": "user",
+      "correct": "Ja, hier ist sie, zusammen mit meinem Reisepass.",
+      "wrong": ["Ja, hier ist sie, zusammen mit meinen Reisepass.", "Ja, hier ist er, zusammen mit meinem Reisepass."],
+      "note_en": "'die Bestätigung' is feminine → 'sie'. 'mit' takes the dative: 'mit meinem Reisepass'."
+    },
+    { "type": "partner", "de": "Danke. Seit wann wohnen Sie in der Wohnung?", "en": "Thank you. Since when have you lived in the flat?" },
+    {
+      "type": "user",
+      "correct": "Ich bin am ersten Oktober eingezogen.",
+      "wrong": ["Ich habe am ersten Oktober eingezogen.", "Ich bin am erste Oktober eingezogen."],
+      "note_en": "'einziehen' (a movement) forms the perfect with 'sein'. Dates: 'am ersten Oktober'."
+    },
+    { "type": "partner", "de": "Sind Sie verheiratet?", "en": "Are you married?" },
+    {
+      "type": "user",
+      "correct": "Nein, ich bin ledig und wohne allein.",
+      "wrong": ["Nein, ich bin ledig und lebe einsam.", "Nein, ich bin ledige und wohne allein."],
+      "note_en": "On official forms unmarried is 'ledig' (no ending after 'bin'). 'allein' means alone; 'einsam' means lonely."
+    },
+    { "type": "partner", "de": "Alles klar. Hier ist Ihre Meldebescheinigung. Bitte prüfen Sie die Angaben.", "en": "All right. Here is your registration certificate. Please check the details." },
+    {
+      "type": "user",
+      "correct": "Mein Nachname ist falsch geschrieben, es fehlt ein H.",
+      "wrong": ["Mein Nachname ist falsch geschreibt, es fehlt ein H.", "Mein Nachname ist falsch geschrieben, es fehlen ein H."],
+      "note_en": "The participle of 'schreiben' is 'geschrieben'. One letter is missing → singular 'es fehlt'."
+    },
+    { "type": "partner", "de": "Oh, Entschuldigung, ich korrigiere das sofort.", "en": "Oh, sorry, I'll correct that right away." },
+    {
+      "type": "user",
+      "correct": "Kein Problem. Bekomme ich meine Steuer-ID automatisch per Post?",
+      "wrong": ["Kein Problem. Werde ich meine Steuer-ID automatisch per Post?", "Kein Problem. Bekomme ich meine Steuer-ID automatisch auf Post?"],
+      "note_en": "'per Post' = by mail. 'bekommen' means to receive; 'werden' would need another verb."
+    }
+  ]
+}

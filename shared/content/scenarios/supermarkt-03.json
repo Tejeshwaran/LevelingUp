@@ -1,0 +1,64 @@
+{
+  "id": "supermarkt-03",
+  "status": "draft",
+  "topic": "supermarkt",
+  "title": "Reklamation an der Info",
+  "level": "C1",
+  "goal_en": "Return an expired product at the service desk, ask for a refund and give a helpful hint.",
+  "partner": { "name": "Frau Peters", "role": "Mitarbeiterin am Infoschalter" },
+  "vocabulary": [
+    { "de": "die Reklamation", "en": "complaint about a product", "example": "Ich habe eine Reklamation." },
+    { "de": "abgelaufen", "en": "expired", "example": "Die Milch ist schon abgelaufen." },
+    { "de": "das Mindesthaltbarkeitsdatum", "en": "best-before date", "example": "Das Mindesthaltbarkeitsdatum war gestern." },
+    { "de": "die Erstattung", "en": "refund", "example": "Ich hätte gern eine Erstattung." },
+    { "de": "überprüfen", "en": "to check", "example": "Bitte überprüfen Sie die anderen Packungen." },
+    { "de": "woanders", "en": "somewhere else", "example": "Ich habe woanders eingekauft." },
+    { "de": "weitergeben", "en": "to pass on", "example": "Ich gebe das an die Kollegen weiter." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Guten Tag, wie kann ich Ihnen weiterhelfen?", "en": "Hello, how can I help you?" },
+    {
+      "type": "user",
+      "correct": "Ich habe gestern diesen Joghurt gekauft, aber er war schon abgelaufen.",
+      "wrong": [
+        "Ich habe gestern diesen Joghurt gekauft, aber er hat schon abgelaufen.",
+        "Ich habe gestern diesen Joghurt gekauft, aber er war schon ablaufen."
+      ],
+      "note_en": "'ablaufen' (to expire) is a change of state and uses 'sein'. Participle: 'abgelaufen'."
+    },
+    { "type": "partner", "de": "Das tut mir leid. Haben Sie den Kassenbon noch?", "en": "I'm sorry. Do you still have the receipt?" },
+    {
+      "type": "user",
+      "correct": "Ja, hier ist er. Das Mindesthaltbarkeitsdatum war vorgestern.",
+      "wrong": ["Ja, hier ist sie. Das Mindesthaltbarkeitsdatum war vorgestern.", "Ja, hier ist er. Das Mindesthaltbarkeitsdatum war übermorgen."],
+      "note_en": "'der Kassenbon' → 'er'. 'vorgestern' = the day before yesterday; 'übermorgen' = the day after tomorrow."
+    },
+    { "type": "partner", "de": "Möchten Sie Ihr Geld zurück oder lieber einen neuen Joghurt?", "en": "Would you like your money back or a new yoghurt instead?" },
+    {
+      "type": "user",
+      "correct": "Mir wäre eine Erstattung lieber, ich habe inzwischen woanders eingekauft.",
+      "wrong": [
+        "Ich wäre eine Erstattung lieber, ich habe inzwischen woanders eingekauft.",
+        "Mir wäre eine Erstattung lieber, ich habe inzwischen woanders eingekaufen."
+      ],
+      "note_en": "'Mir wäre … lieber' (I'd prefer) – dative 'mir'. The participle is 'eingekauft'."
+    },
+    { "type": "partner", "de": "Kein Problem. Ich gebe Ihnen 1,29 Euro zurück.", "en": "No problem. I'll give you 1.29 euros back." },
+    {
+      "type": "user",
+      "correct": "Danke. Vielleicht sollten Sie die Regale noch einmal überprüfen, da standen noch mehr davon.",
+      "wrong": [
+        "Danke. Vielleicht Sie sollten die Regale noch einmal überprüfen, da standen noch mehr davon.",
+        "Danke. Vielleicht sollten Sie die Regale noch einmal überprüft, da standen noch mehr davon."
+      ],
+      "note_en": "After 'vielleicht' the verb comes next: 'sollten Sie'. Then the infinitive goes to the end: 'überprüfen'."
+    },
+    { "type": "partner", "de": "Vielen Dank für den Hinweis, ich gebe das gleich an die Kollegen weiter.", "en": "Thank you for pointing it out, I'll pass it on to my colleagues right away." },
+    {
+      "type": "user",
+      "correct": "Gern geschehen. Einen schönen Tag noch!",
+      "wrong": ["Gern geschehen. Ein schönen Tag noch!", "Gern geschehen. Einen schöner Tag noch!"],
+      "note_en": "'(Ich wünsche Ihnen) einen schönen Tag' – masculine accusative: 'einen schönen'."
+    }
+  ]
+}

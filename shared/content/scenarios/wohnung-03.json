@@ -1,0 +1,81 @@
+{
+  "id": "wohnung-03",
+  "status": "draft",
+  "topic": "wohnungsbesichtigung",
+  "title": "Sich als Mieter vorstellen",
+  "level": "C1",
+  "goal_en": "Convince a property manager with many applicants that you are a reliable tenant.",
+  "partner": { "name": "Frau Hartmann", "role": "Hausverwaltung" },
+  "vocabulary": [
+    { "de": "die Anfrage", "en": "enquiry", "example": "Wir haben über 50 Anfragen bekommen." },
+    { "de": "das Einkommen", "en": "income", "example": "Ich habe ab nächstem Monat ein festes Einkommen." },
+    { "de": "Wert legen auf (+ Akk.)", "en": "to value, to care about", "example": "Ich lege Wert auf gute Nachbarschaft." },
+    { "de": "die Schufa-Auskunft", "en": "credit report", "example": "Die Schufa-Auskunft habe ich schon angefordert." },
+    { "de": "anfordern", "en": "to request (a document)", "example": "Ich fordere die Unterlagen online an." },
+    { "de": "der Gehaltsnachweis", "en": "proof of salary", "example": "Bitte schicken Sie drei Gehaltsnachweise." },
+    { "de": "die Zusage", "en": "acceptance, yes", "example": "Ich hoffe auf eine Zusage." },
+    { "de": "handwerklich geschickt", "en": "good with your hands", "example": "Mein Bruder ist handwerklich sehr geschickt." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Wir haben über 50 Anfragen für diese Wohnung. Warum sollten wir uns für Sie entscheiden?", "en": "We have over 50 enquiries for this flat. Why should we choose you?" },
+    {
+      "type": "user",
+      "correct": "Ich habe ab nächstem Monat ein festes Einkommen, bin Nichtraucher und lege großen Wert auf ein gutes Verhältnis zu den Nachbarn.",
+      "wrong": [
+        "Ich habe ab nächstem Monat ein festes Einkommen, bin Nichtraucher und lege großen Wert für ein gutes Verhältnis zu den Nachbarn.",
+        "Ich habe ab nächstem Monat ein festes Einkommen, bin Nichtraucher und lege großen Wert auf einen guten Verhältnis zu den Nachbarn."
+      ],
+      "note_en": "'Wert legen auf' + accusative. 'das Verhältnis' is neuter: 'ein gutes Verhältnis'."
+    },
+    { "type": "partner", "de": "Können Sie eine Schufa-Auskunft vorlegen?", "en": "Can you provide a credit report?" },
+    {
+      "type": "user",
+      "correct": "Ja, die habe ich bereits angefordert, sie sollte in den nächsten Tagen ankommen.",
+      "wrong": [
+        "Ja, die habe ich bereits angefordert, sie sollte in den nächsten Tagen ankommt.",
+        "Ja, die habe ich bereits angefordern, sie sollte in den nächsten Tagen ankommen."
+      ],
+      "note_en": "After 'sollte' use the infinitive: 'ankommen'. The participle of 'anfordern' is 'angefordert'."
+    },
+    { "type": "partner", "de": "Und Ihre Gehaltsnachweise der letzten drei Monate?", "en": "And your proof of salary for the last three months?" },
+    {
+      "type": "user",
+      "correct": "Da ich gerade die Stelle wechsle, kann ich Ihnen stattdessen den neuen Arbeitsvertrag zeigen.",
+      "wrong": [
+        "Da ich wechsle gerade die Stelle, kann ich Ihnen stattdessen den neuen Arbeitsvertrag zeigen.",
+        "Da ich gerade die Stelle wechsle, ich kann Ihnen stattdessen den neuen Arbeitsvertrag zeigen."
+      ],
+      "note_en": "After 'da' (since) the verb goes to the end. The main clause then starts with its verb: 'kann ich'."
+    },
+    { "type": "partner", "de": "Das wäre in Ordnung. Wohnen Sie allein?", "en": "That would be fine. Will you live alone?" },
+    {
+      "type": "user",
+      "correct": "Ja, und ich arbeite zwei Tage pro Woche im Homeoffice, die Wohnung wäre also nicht ständig leer.",
+      "wrong": [
+        "Ja, und ich arbeite zwei Tage für Woche im Homeoffice, die Wohnung wäre also nicht ständig leer.",
+        "Ja, und ich arbeite zwei Tage pro Woche im Homeoffice, die Wohnung würde also nicht ständig leer."
+      ],
+      "note_en": "'pro Woche' = per week. 'wäre' = would be ('würde' needs a second verb)."
+    },
+    { "type": "partner", "de": "Gut. Gibt es noch etwas, das wir wissen sollten?", "en": "Good. Is there anything else we should know?" },
+    {
+      "type": "user",
+      "correct": "Ich bin handwerklich geschickt und würde kleinere Reparaturen gern selbst übernehmen.",
+      "wrong": [
+        "Ich bin handwerklich geschickt und würde kleiner Reparaturen gern selbst übernehmen.",
+        "Ich bin handwerklich geschickt und würde kleinere Reparaturen gern selbst übernommen."
+      ],
+      "note_en": "Plural without an article: 'kleinere Reparaturen'. After 'würde' use the infinitive 'übernehmen'."
+    },
+    { "type": "partner", "de": "Das hören wir gern. Wir melden uns bis Ende der Woche.", "en": "We like to hear that. We'll get back to you by the end of the week." },
+    {
+      "type": "user",
+      "correct": "Vielen Dank für Ihre Zeit, ich würde mich sehr über eine Zusage freuen.",
+      "wrong": [
+        "Vielen Dank für Ihre Zeit, ich würde mich sehr über eine Zusage gefreut.",
+        "Vielen Dank für Ihre Zeit, ich würde mir sehr über eine Zusage freuen."
+      ],
+      "note_en": "'sich über etwas freuen' – reflexive with 'mich'. After 'würde' use the infinitive 'freuen'."
+    }
+  ]
+}

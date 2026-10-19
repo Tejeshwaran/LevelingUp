@@ -1,0 +1,60 @@
+{
+  "id": "buero-01",
+  "status": "draft",
+  "topic": "smalltalk-buero",
+  "title": "Montagmorgen in der Kaffeeküche",
+  "level": "B2",
+  "goal_en": "Make relaxed small talk with a colleague (du) about the weekend and the week ahead.",
+  "partner": { "name": "Jana", "role": "Kollegin" },
+  "vocabulary": [
+    { "de": "entspannt", "en": "relaxed", "example": "Das Wochenende war ganz entspannt." },
+    { "de": "ziemlich", "en": "quite, rather", "example": "Es war ziemlich voll am See." },
+    { "de": "abarbeiten", "en": "to work through", "example": "Ich muss erst meine E-Mails abarbeiten." },
+    { "de": "ein Schuss Milch", "en": "a splash of milk", "example": "Mit einem Schuss Hafermilch, bitte." },
+    { "de": "mit etwas durch sein", "en": "to be finished with something", "example": "Bist du mit dem Bericht schon durch?" },
+    { "de": "erst mal", "en": "first of all", "example": "Ich trinke erst mal einen Kaffee." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Morgen! Na, wie war dein Wochenende?", "en": "Morning! So, how was your weekend?" },
+    {
+      "type": "user",
+      "correct": "Ganz entspannt, danke. Ich war am Samstag mit Freunden am Wannsee.",
+      "wrong": ["Ganz entspannt, danke. Ich war am Samstag mit Freunden zum Wannsee.", "Ganz entspannt, danke. Ich war am Samstag mit Freunde am Wannsee."],
+      "note_en": "Being somewhere by a lake: 'am Wannsee' ('zum' is for going there). 'mit' + dative plural: 'mit Freunden'."
+    },
+    { "type": "partner", "de": "Schön! Bei dem Wetter war es bestimmt voll, oder?", "en": "Nice! With that weather it must have been crowded, right?" },
+    {
+      "type": "user",
+      "correct": "Ja, ziemlich, aber wir haben trotzdem einen Platz am Wasser gefunden.",
+      "wrong": [
+        "Ja, ziemlich, aber trotzdem wir haben einen Platz am Wasser gefunden.",
+        "Ja, ziemlich, aber wir haben trotzdem ein Platz am Wasser gefunden."
+      ],
+      "note_en": "'trotzdem' at position 1 is followed by the verb ('trotzdem haben wir'). 'der Platz' → 'einen Platz'."
+    },
+    { "type": "partner", "de": "Und, bist du bereit für die neue Woche?", "en": "And, are you ready for the new week?" },
+    {
+      "type": "user",
+      "correct": "Na ja, ich muss erst mal meine E-Mails abarbeiten, das sind über hundert.",
+      "wrong": [
+        "Na ja, ich muss erst mal meine E-Mails arbeiten ab, das sind über hundert.",
+        "Na ja, ich muss erst mal meine E-Mails abarbeiten, das ist über hundert."
+      ],
+      "note_en": "With 'muss', 'abarbeiten' stays together at the end. With a plural number say 'das sind …'."
+    },
+    { "type": "partner", "de": "Oh je. Brauchst du einen Kaffee? Ich mache gerade welchen.", "en": "Oh dear. Do you need a coffee? I'm making some." },
+    {
+      "type": "user",
+      "correct": "Gern, mit einem Schuss Hafermilch, bitte.",
+      "wrong": ["Gern, mit einen Schuss Hafermilch, bitte.", "Gern, mit einem Schluss Hafermilch, bitte."],
+      "note_en": "'mit' + dative: 'mit einem Schuss'. 'ein Schuss Milch' = a splash of milk ('Schluss' means end)."
+    },
+    { "type": "partner", "de": "Kommt sofort. Ach, gehst du nachher mit zum Mittagessen?", "en": "Coming right up. Oh, are you coming to lunch later?" },
+    {
+      "type": "user",
+      "correct": "Klar, wenn ich bis dahin mit den Mails durch bin.",
+      "wrong": ["Klar, wenn ich bis dahin mit den Mails durch habe.", "Klar, wenn ich bin bis dahin mit den Mails durch."],
+      "note_en": "'mit etwas durch sein' = to be done with something. After 'wenn' the verb goes to the end."
+    }
+  ]
+}

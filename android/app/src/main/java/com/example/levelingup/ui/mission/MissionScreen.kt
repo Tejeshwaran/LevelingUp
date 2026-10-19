@@ -63,6 +63,7 @@ fun MissionScreen(
     onOpenSettings: () -> Unit,
     onOpenPermissions: () -> Unit,
     onScanQr: () -> Unit,
+    onPractice: () -> Unit,
     vm: MissionViewModel = hiltViewModel(),
 ) {
     val s by vm.state.collectAsStateWithLifecycle()
@@ -113,7 +114,7 @@ fun MissionScreen(
                 }
             }
             items(m?.tasks.orEmpty(), key = { it.id }) { task ->
-                MissionTask(task, s, vm, onScanQr)
+                MissionTask(task, s, vm, onScanQr, onPractice)
             }
             item { AddTaskField(onAdd = vm::add) }
             if (BuildConfig.DEBUG) {
@@ -150,14 +151,16 @@ private fun Progress(done: Int, total: Int, complete: Boolean, unlock: String) {
 
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-private fun MissionTask(task: TaskRow, s: MissionUi, vm: MissionViewModel, onScanQr: () -> Unit) {
+private fun MissionTask(task: TaskRow, s: MissionUi, vm: MissionViewModel, onScanQr: () -> Unit, onPractice: () -> Unit) {
     val debugPress: (() -> Unit)? = if (BuildConfig.DEBUG) ({ vm.debugToggle(task) }) else null
     val pickedKind = s.mission?.day?.productiveKind
     when (task.kind) {
         TaskKinds.QR -> TaskRow(task, "Ticks when you scan your wake-up QR code", onToggle = {}, onLongPress = debugPress) {
             Button(onClick = onScanQr, modifier = Modifier.padding(top = 8.dp, start = 42.dp)) { Text("Scan now") }
         }
-        TaskKinds.GERMAN -> TaskRow(task, "Ticks when you finish one Unterwegs scenario (coming in the next update)", onToggle = {}, onLongPress = debugPress)
+        TaskKinds.GERMAN -> TaskRow(task, "Ticks when you finish one Unterwegs scenario", onToggle = {}, onLongPress = debugPress) {
+            Button(onClick = onPractice, modifier = Modifier.padding(top = 8.dp, start = 42.dp)) { Text("Practice now") }
+        }
         TaskKinds.VOCAB -> TaskRow(task, "Ticks when you finish today's word review (coming soon)", onToggle = {}, onLongPress = debugPress)
         TaskKinds.PRODUCTIVE -> TaskRow(
             task,

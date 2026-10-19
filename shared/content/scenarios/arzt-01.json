@@ -1,0 +1,57 @@
+{
+  "id": "arzt-01",
+  "status": "draft",
+  "topic": "arzttermin",
+  "title": "Einen Termin vereinbaren",
+  "level": "B2",
+  "goal_en": "Call a doctor's office, explain your symptoms briefly and get an appointment for today.",
+  "partner": { "name": "Frau Yilmaz", "role": "Medizinische Fachangestellte" },
+  "vocabulary": [
+    { "de": "die Praxis", "en": "doctor's office", "example": "Die Praxis öffnet um acht Uhr." },
+    { "de": "am Apparat", "en": "speaking (on the phone)", "example": "Yilmaz am Apparat, guten Tag." },
+    { "de": "die Versichertenkarte", "en": "health insurance card", "example": "Bitte bringen Sie Ihre Versichertenkarte mit." },
+    { "de": "nüchtern", "en": "on an empty stomach", "example": "Für die Blutabnahme müssen Sie nüchtern sein." },
+    { "de": "die Überweisung", "en": "referral", "example": "Für den Facharzt brauchen Sie eine Überweisung." },
+    { "de": "die Halsschmerzen (Pl.)", "en": "sore throat", "example": "Ich habe seit Tagen Halsschmerzen." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Praxis Dr. Becker, Yilmaz am Apparat. Was kann ich für Sie tun?", "en": "Dr. Becker's office, Yilmaz speaking. What can I do for you?" },
+    {
+      "type": "user",
+      "correct": "Guten Tag, ich hätte gern einen Termin, weil ich seit Tagen Halsschmerzen habe.",
+      "wrong": [
+        "Guten Tag, ich hätte gern einen Termin, weil ich habe seit Tagen Halsschmerzen.",
+        "Guten Tag, ich hätte gern ein Termin, weil ich seit Tagen Halsschmerzen habe."
+      ],
+      "note_en": "'der Termin' → 'einen Termin'. After 'weil' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Sind Sie schon Patient bei uns?", "en": "Are you already a patient here?" },
+    {
+      "type": "user",
+      "correct": "Nein, ich bin zum ersten Mal bei Ihnen.",
+      "wrong": ["Nein, ich bin zum ersten Mal zu Ihnen.", "Nein, ich bin zum erstem Mal bei Ihnen."],
+      "note_en": "Being at a place (the practice) uses 'bei': 'bei Ihnen'. The fixed phrase is 'zum ersten Mal'."
+    },
+    { "type": "partner", "de": "Dann bringen Sie bitte Ihre Versichertenkarte mit. Haben Sie Fieber?", "en": "Then please bring your health insurance card. Do you have a fever?" },
+    {
+      "type": "user",
+      "correct": "Ja, gestern Abend hatte ich 38,5 Grad.",
+      "wrong": ["Ja, gestern Abend ich hatte 38,5 Grad.", "Ja, gestern Abend hatte ich 38,5 Grade."],
+      "note_en": "'Gestern Abend' is position 1, so the verb comes next. 'Grad' has no plural ending with numbers."
+    },
+    { "type": "partner", "de": "Dann sollten Sie heute noch kommen. Passt es Ihnen um 11:30 Uhr?", "en": "Then you should come today. Does 11:30 suit you?" },
+    {
+      "type": "user",
+      "correct": "Ja, das passt. Muss ich nüchtern kommen?",
+      "wrong": ["Ja, das passt. Muss ich nüchtern zu kommen?", "Ja, das passt. Muss ich kommen nüchtern?"],
+      "note_en": "Modal verbs ('muss') take the infinitive without 'zu', at the end of the sentence."
+    },
+    { "type": "partner", "de": "Nein, das ist nicht nötig. Bitte seien Sie zehn Minuten früher da.", "en": "No, that's not necessary. Please be there ten minutes early." },
+    {
+      "type": "user",
+      "correct": "Alles klar. Soll ich eine Überweisung mitbringen?",
+      "wrong": ["Alles klar. Sollen ich eine Überweisung mitbringen?", "Alles klar. Soll ich eine Überweisung bringen mit?"],
+      "note_en": "'ich soll' (not 'sollen'). With a modal verb the separable verb stays together at the end: 'mitbringen'."
+    }
+  ]
+}

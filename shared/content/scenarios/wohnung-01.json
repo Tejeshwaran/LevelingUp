@@ -1,0 +1,62 @@
+{
+  "id": "wohnung-01",
+  "status": "draft",
+  "topic": "wohnungsbesichtigung",
+  "title": "Fragen bei der Besichtigung",
+  "level": "B2",
+  "goal_en": "Ask the important questions at a flat viewing: light, furniture, costs, pets and the move-in date.",
+  "partner": { "name": "Herr Lange", "role": "Vermieter" },
+  "vocabulary": [
+    { "de": "die Besichtigung", "en": "viewing", "example": "Die Besichtigung ist am Samstag um elf." },
+    { "de": "möbliert", "en": "furnished", "example": "Die Wohnung ist teilweise möbliert." },
+    { "de": "die Einbauküche", "en": "fitted kitchen", "example": "Die Einbauküche bleibt in der Wohnung." },
+    { "de": "die Nebenkosten (Pl.)", "en": "service charges, utilities", "example": "Die Nebenkosten betragen 220 Euro." },
+    { "de": "Haustiere halten", "en": "to keep pets", "example": "Darf man hier Haustiere halten?" },
+    { "de": "die Selbstauskunft", "en": "tenant information form", "example": "Bitte füllen Sie die Selbstauskunft aus." },
+    { "de": "die Absprache", "en": "agreement, arrangement", "example": "Das geht nur nach Absprache." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Herzlich willkommen! Das hier ist das Wohnzimmer, ungefähr 25 Quadratmeter.", "en": "Welcome! This is the living room, about 25 square metres." },
+    {
+      "type": "user",
+      "correct": "Das ist ja schön hell. In welche Richtung zeigen die Fenster?",
+      "wrong": ["Das ist ja schön hell. In welcher Richtung zeigen die Fenster?", "Das ist ja schön hell. In welche Richtung zeigt die Fenster?"],
+      "note_en": "A direction (where to?) takes the accusative: 'in welche Richtung'. 'die Fenster' is plural: 'zeigen'."
+    },
+    { "type": "partner", "de": "Nach Süden, Sie haben fast den ganzen Tag Sonne.", "en": "To the south, you have sun almost all day." },
+    {
+      "type": "user",
+      "correct": "Ist die Wohnung möbliert oder unmöbliert?",
+      "wrong": ["Hat die Wohnung möbliert oder unmöbliert?", "Ist die Wohnung möbeliert oder unmöbeliert?"],
+      "note_en": "'möbliert' (furnished) describes the flat, so use 'ist'. Spelling: 'möbliert'."
+    },
+    { "type": "partner", "de": "Unmöbliert, aber die Einbauküche bleibt drin.", "en": "Unfurnished, but the fitted kitchen stays." },
+    {
+      "type": "user",
+      "correct": "Wie hoch sind die Nebenkosten ungefähr im Monat?",
+      "wrong": ["Wie viel hoch sind die Nebenkosten ungefähr im Monat?", "Wie hoch ist die Nebenkosten ungefähr im Monat?"],
+      "note_en": "'Wie hoch' asks for an amount. 'Nebenkosten' is plural: 'sind'."
+    },
+    { "type": "partner", "de": "Etwa 220 Euro, inklusive Heizung.", "en": "About 220 euros, including heating." },
+    {
+      "type": "user",
+      "correct": "Darf man in der Wohnung Haustiere halten?",
+      "wrong": ["Darf man in die Wohnung Haustiere halten?", "Muss man in der Wohnung Haustiere halten?"],
+      "note_en": "Location (where?) → dative: 'in der Wohnung'. 'dürfen' asks for permission; 'müssen' would mean you have to."
+    },
+    { "type": "partner", "de": "Kleintiere ja, für einen Hund bräuchten wir eine Absprache.", "en": "Small animals yes, for a dog we'd need to agree on it first." },
+    {
+      "type": "user",
+      "correct": "Verstehe. Ab wann wäre die Wohnung denn frei?",
+      "wrong": ["Verstehe. Seit wann wäre die Wohnung denn frei?", "Verstehe. Ab wann würde die Wohnung denn frei?"],
+      "note_en": "'ab wann' = from when (future); 'seit wann' looks back. 'wäre' = would be."
+    },
+    { "type": "partner", "de": "Ab dem ersten Dezember. Wenn Sie Interesse haben, füllen Sie gern die Selbstauskunft aus.", "en": "From 1 December. If you're interested, please fill in the tenant form." },
+    {
+      "type": "user",
+      "correct": "Sehr gern, ich schicke Ihnen die Unterlagen noch heute zu.",
+      "wrong": ["Sehr gern, ich schicke Sie die Unterlagen noch heute zu.", "Sehr gern, ich zuschicke Ihnen die Unterlagen noch heute."],
+      "note_en": "The receiver is in the dative: 'Ihnen'. 'zuschicken' is separable: 'ich schicke … zu'."
+    }
+  ]
+}

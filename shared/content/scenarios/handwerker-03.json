@@ -1,0 +1,81 @@
+{
+  "id": "handwerker-03",
+  "status": "draft",
+  "topic": "handwerker",
+  "title": "Die Hausverwaltung zur Reparatur auffordern",
+  "level": "C1",
+  "goal_en": "Firmly but politely push the property management to fix mould, and mention your rights calmly.",
+  "partner": { "name": "Frau Graf", "role": "Hausverwaltung Neumann" },
+  "vocabulary": [
+    { "de": "die Hausverwaltung", "en": "property management", "example": "Ich rufe bei der Hausverwaltung an." },
+    { "de": "der Schimmel", "en": "mould", "example": "Im Bad ist Schimmel an der Wand." },
+    { "de": "sich ausbreiten", "en": "to spread", "example": "Der Schimmel breitet sich aus." },
+    { "de": "lüften", "en": "to air (a room)", "example": "Ich lüfte mehrmals täglich." },
+    { "de": "undicht", "en": "leaky", "example": "Das Fenster ist undicht." },
+    { "de": "der Gutachter", "en": "expert assessor", "example": "Ein Gutachter muss das prüfen." },
+    { "de": "die Miete mindern", "en": "to reduce the rent", "example": "Bei Mängeln darf man die Miete mindern." },
+    { "de": "der Mangel", "en": "defect", "example": "Der Mangel ist noch nicht behoben." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Hausverwaltung Neumann, Sie sprechen mit Frau Graf.", "en": "Neumann Property Management, this is Ms Graf." },
+    {
+      "type": "user",
+      "correct": "Guten Tag, ich habe Ihnen vor zwei Wochen Schimmel im Bad gemeldet und bisher keine Rückmeldung erhalten.",
+      "wrong": [
+        "Guten Tag, ich habe Sie vor zwei Wochen Schimmel im Bad gemeldet und bisher keine Rückmeldung erhalten.",
+        "Guten Tag, ich habe Ihnen seit zwei Wochen Schimmel im Bad gemeldet und bisher keine Rückmeldung erhalten."
+      ],
+      "note_en": "'jemandem etwas melden' – dative 'Ihnen'. A point in the past = 'vor zwei Wochen' ('seit' is for something still going on)."
+    },
+    { "type": "partner", "de": "Einen Moment … Ja, ich sehe Ihre Meldung. Wir haben leider sehr viele Aufträge.", "en": "One moment … Yes, I can see your report. Unfortunately we have a lot of jobs." },
+    {
+      "type": "user",
+      "correct": "Das mag sein, aber der Schimmel breitet sich aus und ist gesundheitsschädlich.",
+      "wrong": [
+        "Das mag sein, aber der Schimmel breitet aus und ist gesundheitsschädlich.",
+        "Das mag sein, aber der Schimmel ausbreitet sich und ist gesundheitsschädlich."
+      ],
+      "note_en": "'sich ausbreiten' (to spread) is reflexive and separable: 'breitet sich … aus'."
+    },
+    { "type": "partner", "de": "Lüften Sie denn regelmäßig?", "en": "Do you air the rooms regularly?" },
+    {
+      "type": "user",
+      "correct": "Ja, mehrmals täglich. Die Ursache ist eindeutig eine undichte Stelle in der Außenwand.",
+      "wrong": [
+        "Ja, mehrmals täglich. Die Ursache ist eindeutig ein undichte Stelle in der Außenwand.",
+        "Ja, mehrmals täglich. Die Ursache ist eindeutig eine undichte Stelle in die Außenwand."
+      ],
+      "note_en": "'die Stelle' → 'eine undichte Stelle'. Location → dative: 'in der Außenwand'."
+    },
+    { "type": "partner", "de": "Das müsste ein Gutachter prüfen.", "en": "An assessor would have to check that." },
+    {
+      "type": "user",
+      "correct": "Dann bitte ich Sie, bis Ende nächster Woche einen Termin zu vereinbaren.",
+      "wrong": [
+        "Dann bitte ich Sie, bis Ende nächster Woche einen Termin vereinbaren.",
+        "Dann bitte ich Ihnen, bis Ende nächster Woche einen Termin zu vereinbaren."
+      ],
+      "note_en": "'jemanden bitten, … zu tun' – accusative 'Sie' and 'zu' + infinitive. A clear deadline makes your request concrete."
+    },
+    { "type": "partner", "de": "Und wenn das nicht klappt?", "en": "And if that doesn't work out?" },
+    {
+      "type": "user",
+      "correct": "Dann würde ich mir vorbehalten, die Miete zu mindern, bis der Mangel behoben ist.",
+      "wrong": [
+        "Dann würde ich mich vorbehalten, die Miete zu mindern, bis der Mangel behoben ist.",
+        "Dann würde ich mir vorbehalten, die Miete zu mindern, bis der Mangel ist behoben."
+      ],
+      "note_en": "'sich (Dat) etwas vorbehalten' (to reserve the right) – 'mir'. After 'bis' the verb goes to the end. Stay calm and factual."
+    },
+    { "type": "partner", "de": "Ich verstehe. Ich kümmere mich heute noch darum und melde mich bis Freitag.", "en": "I understand. I'll take care of it today and get back to you by Friday." },
+    {
+      "type": "user",
+      "correct": "Vielen Dank. Ich schicke Ihnen meine Meldung mit Fotos zur Sicherheit noch einmal schriftlich.",
+      "wrong": [
+        "Vielen Dank. Ich schicke Sie meine Meldung mit Fotos zur Sicherheit noch einmal schriftlich.",
+        "Vielen Dank. Ich schicke Ihnen meine Meldung mit Fotos zur Sicherheit noch einmal schriftig."
+      ],
+      "note_en": "The receiver is in the dative: 'Ihnen'. 'schriftlich' = in writing. Always put complaints to a landlord in writing."
+    }
+  ]
+}

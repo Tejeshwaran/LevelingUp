@@ -36,6 +36,12 @@ interface TaskDao {
 
 @Dao
 interface ScenarioProgressDao {
+    @Query("SELECT DISTINCT scenarioId FROM scenario_progress WHERE finishedAt IS NOT NULL AND deleted = 0")
+    fun observeFinished(): Flow<List<String>>
+
+    @Query("SELECT * FROM scenario_progress WHERE id = :id")
+    suspend fun get(id: String): ScenarioProgressRow?
+
     @Query("SELECT * FROM scenario_progress WHERE id IN (:ids)") suspend fun getMany(ids: List<String>): List<ScenarioProgressRow>
     @Query("SELECT * FROM scenario_progress WHERE dirty = 1") suspend fun dirty(): List<ScenarioProgressRow>
     @Upsert suspend fun upsert(items: List<ScenarioProgressRow>)

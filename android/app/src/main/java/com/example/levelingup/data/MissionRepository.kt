@@ -74,6 +74,15 @@ class MissionRepository @Inject constructor(
 
     suspend fun delete(task: TaskRow) = change(task.date) { listOfNotNull(rules.delete(task, clock.now())) }
 
+    /** Ticks an automatic task (German practice, word review) when you finished the thing. */
+    suspend fun completeTask(date: String, kind: String) {
+        ensureMission(date)
+        change(date) {
+            val task = db.tasks().getDay(date).firstOrNull { it.kind == kind && !it.deleted } ?: return@change emptyList()
+            listOf(rules.setDone(task, true, clock.now()))
+        }
+    }
+
     /** The wake-up QR code was scanned: tick task 1 and note it in the lock log. */
     suspend fun qrScanned(date: String = today()) {
         ensureMission(date)

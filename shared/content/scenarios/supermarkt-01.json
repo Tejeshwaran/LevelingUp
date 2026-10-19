@@ -1,0 +1,56 @@
+{
+  "id": "supermarkt-01",
+  "status": "draft",
+  "topic": "supermarkt",
+  "title": "Nach Produkten fragen",
+  "level": "B2",
+  "goal_en": "Ask a supermarket employee where to find products and what to do when something is sold out.",
+  "partner": { "name": "Herr Jansen", "role": "Mitarbeiter im Supermarkt" },
+  "vocabulary": [
+    { "de": "glutenfrei", "en": "gluten-free", "example": "Haben Sie auch glutenfreie Nudeln?" },
+    { "de": "das Regal", "en": "shelf", "example": "Das steht ganz oben im Regal." },
+    { "de": "der Gang", "en": "aisle", "example": "Die Getränke sind in Gang sieben." },
+    { "de": "ausverkauft", "en": "sold out", "example": "Die Erdbeeren sind leider ausverkauft." },
+    { "de": "die Lieferung", "en": "delivery", "example": "Die nächste Lieferung kommt morgen." },
+    { "de": "zurücklegen", "en": "to put aside (for someone)", "example": "Können Sie mir eine Packung zurücklegen?" },
+    { "de": "das Kühlregal", "en": "chilled shelf", "example": "Die Milch steht im Kühlregal." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Kann ich Ihnen helfen?", "en": "Can I help you?" },
+    {
+      "type": "user",
+      "correct": "Ja, ich suche glutenfreies Brot. Wo finde ich das?",
+      "wrong": ["Ja, ich suche glutenfreie Brot. Wo finde ich das?", "Ja, ich suche nach glutenfreies Brot. Wo finde ich das?"],
+      "note_en": "'das Brot' with no article: 'glutenfreies Brot'. 'suchen' needs no preposition here ('suchen nach' would need the dative)."
+    },
+    { "type": "partner", "de": "Das steht in Gang fünf, ganz unten im Regal neben den Reiswaffeln.", "en": "That's in aisle five, on the bottom shelf next to the rice cakes." },
+    {
+      "type": "user",
+      "correct": "Danke. Haben Sie auch laktosefreie Milch?",
+      "wrong": ["Danke. Haben Sie auch laktosefreien Milch?", "Danke. Haben Sie auch laktosefreies Milch?"],
+      "note_en": "'die Milch' is feminine: 'laktosefreie Milch'."
+    },
+    { "type": "partner", "de": "Die ist leider gerade ausverkauft. Morgen früh kommt eine neue Lieferung.", "en": "Unfortunately that's sold out right now. A new delivery comes tomorrow morning." },
+    {
+      "type": "user",
+      "correct": "Schade. Können Sie mir eine Packung zurücklegen?",
+      "wrong": ["Schade. Können Sie mich eine Packung zurücklegen?", "Schade. Können Sie mir eine Packung legen zurück?"],
+      "note_en": "The person you do it for is in the dative: 'mir'. After 'können', 'zurücklegen' stays together at the end."
+    },
+    { "type": "partner", "de": "Das machen wir normalerweise nicht. Kommen Sie am besten gleich um acht.", "en": "We don't usually do that. Best to come right at eight." },
+    {
+      "type": "user",
+      "correct": "Gut, dann komme ich morgen früh vor der Arbeit vorbei.",
+      "wrong": ["Gut, dann ich komme morgen früh vor der Arbeit vorbei.", "Gut, dann komme ich morgen früh vor die Arbeit vorbei."],
+      "note_en": "After 'dann' the verb comes next. Time 'before work' = 'vor der Arbeit' (dative)."
+    },
+    { "type": "partner", "de": "Brauchen Sie sonst noch etwas?", "en": "Do you need anything else?" },
+    {
+      "type": "user",
+      "correct": "Ja, wo stehen die Bio-Eier?",
+      "wrong": ["Ja, wohin stehen die Bio-Eier?", "Ja, wo steht die Bio-Eier?"],
+      "note_en": "'wo' asks where something is ('wohin' = where to). 'die Eier' is plural: 'stehen'."
+    },
+    { "type": "partner", "de": "Im Kühlregal am Ende von Gang zwei.", "en": "In the chilled section at the end of aisle two." }
+  ]
+}

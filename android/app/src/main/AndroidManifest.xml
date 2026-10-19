@@ -38,7 +38,17 @@
             <action android:name="android.media.action.IMAGE_CAPTURE" />
         </intent>
         <package android:name="com.whatsapp" />
+        <!-- The phone's text-to-speech and speech recognition engines (German practice). -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
     </queries>
+
+    <!-- German practice: say your answer (on-device speech recognition; no audio leaves the phone). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <!-- Read the printed QR code (on the phone; no photo is saved). -->
     <uses-permission android:name="android.permission.CAMERA" />

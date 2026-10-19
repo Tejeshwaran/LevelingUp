@@ -9,7 +9,7 @@ No AI, no ads, no feeds, nothing to buy. German practice works offline.
 
 The full plan is in [PLAN.md](PLAN.md).
 
-## What works now (milestones a, b and c)
+## What works now (milestones a to d)
 
 **Server**
 - Runs on your laptop. You don't need to own a server: it is just a program on your PC.
@@ -42,7 +42,22 @@ The full plan is in [PLAN.md](PLAN.md).
 
 **If something ever goes wrong:** restart the phone in **Safe Mode** (hold the power-off button on your phone's screen, then tap "Safe mode"). Safe Mode turns off all downloaded apps, including this lock. Restart normally to leave Safe Mode.
 
-Not built yet: German scenarios in the app (d), word review (e), the Windows app (f), XP (g), update banners (h).
+**German practice: "Unterwegs"** (Android)
+- The **Practice** tab lists **30 short dialogues** in 10 topics, for example job interview, doctor, Bürgeramt and bakery. 19 are level B2 and 11 are level C1.
+- Filter by level (All, B2, C1). A **"Suggested for you"** card picks one you have not done yet. The topic changes every day.
+- In a dialogue, the other person speaks German out loud (the phone's text-to-speech voice). Tap **Show English** to see the meaning. Tap the speaker to hear a line again.
+- On your turn, pick 1 of 3 answers. Or tap the **mic** and say the answer in German.
+- After each answer you see "Richtig!" or "Not quite.", the correct line, and a short English tip.
+- At the end you see your score and the new words. The words go to your word list for review (milestone e).
+- Finishing **one** dialogue ticks the mission task **"German practice"**. The Mission screen has a **Practice now** button for it.
+- All of this works **offline**. The dialogues are inside the app.
+
+**For the voice and the mic:**
+- The voice uses the phone's **Google text-to-speech** with German. If you hear nothing: phone Settings → search "Text-to-speech" → set **Speech Services by Google**, and install the **German** voice.
+- The mic needs the **German offline speech pack**. If the app shows **Download German speech recognition**, tap it. Without it, just tap the answers.
+- If the mic heard you wrong, tap **I said it right**. It counts as correct.
+
+Not built yet: word review (e), the Windows app (f), XP (g), update banners (h).
 
 ## Folders
 
@@ -142,6 +157,17 @@ npm run validate-content
 ```
 
 It lists every problem with the file name, or says all scenarios are valid.
+It also counts the levels and says how many are still marked `draft`.
+
+All 30 scenarios are **drafts**. Please read them. When one is good, change its `"status"` to `"reviewed"`.
+
+`shared/content/scenario.schema.json` describes the file format. Code editors such as VS Code can use it to check a file while you type.
+After you change the rules in `server/src/content/scenario.ts`, make the schema file again:
+
+```bash
+npm run validate-content -- --write-schema
+```
+
 To publish changed scenarios without restarting the server:
 
 ```bash

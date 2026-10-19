@@ -1,0 +1,68 @@
+{
+  "id": "handwerker-01",
+  "status": "draft",
+  "topic": "handwerker",
+  "title": "Die Heizung ist ausgefallen",
+  "level": "B2",
+  "goal_en": "Call a heating company, describe the problem and get an emergency appointment for today.",
+  "partner": { "name": "Herr Hoffmann", "role": "Hoffmann Heizungsbau" },
+  "vocabulary": [
+    { "de": "die Heizung", "en": "heating", "example": "Die Heizung funktioniert nicht." },
+    { "de": "ausfallen", "en": "to break down, to fail", "example": "Die Heizung ist gestern ausgefallen." },
+    { "de": "der Heizkörper", "en": "radiator", "example": "Die Heizkörper bleiben kalt." },
+    { "de": "die Fehlermeldung", "en": "error message", "example": "Auf dem Display steht eine Fehlermeldung." },
+    { "de": "der Notdienst", "en": "emergency service", "example": "Am Wochenende gibt es einen Notdienst." },
+    { "de": "der Zuschlag", "en": "surcharge", "example": "Der Zuschlag beträgt 60 Euro." },
+    { "de": "eintragen", "en": "to enter, to book in", "example": "Ich trage Sie für 16 Uhr ein." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Hoffmann Heizungsbau, guten Tag.", "en": "Hoffmann Heating, hello." },
+    {
+      "type": "user",
+      "correct": "Guten Tag, meine Heizung ist seit gestern Abend ausgefallen, und die Wohnung wird kalt.",
+      "wrong": [
+        "Guten Tag, meine Heizung hat seit gestern Abend ausgefallen, und die Wohnung wird kalt.",
+        "Guten Tag, meine Heizung ist seit gestern Abend ausgefällt, und die Wohnung wird kalt."
+      ],
+      "note_en": "'ausfallen' (to break down) forms the perfect with 'sein'. The participle is 'ausgefallen'."
+    },
+    { "type": "partner", "de": "Oh je. Kommt aus den Heizkörpern gar keine Wärme mehr?", "en": "Oh dear. Is no heat at all coming out of the radiators?" },
+    {
+      "type": "user",
+      "correct": "Nein, die Heizkörper bleiben kalt, und auf dem Display steht eine Fehlermeldung.",
+      "wrong": [
+        "Nein, die Heizkörper bleibt kalt, und auf dem Display steht eine Fehlermeldung.",
+        "Nein, die Heizkörper bleiben kalt, und auf dem Display steht ein Fehlermeldung."
+      ],
+      "note_en": "'die Heizkörper' is plural → 'bleiben'. 'die Meldung' → 'eine Fehlermeldung'."
+    },
+    { "type": "partner", "de": "Welcher Code wird angezeigt?", "en": "Which code is displayed?" },
+    {
+      "type": "user",
+      "correct": "Da steht F28, wenn ich mich richtig erinnere.",
+      "wrong": ["Da steht F28, wenn ich erinnere mich richtig.", "Da steht F28, wenn ich mir richtig erinnere."],
+      "note_en": "'sich erinnern' takes 'mich' (accusative). After 'wenn' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Das ist ein Zündfehler. Ich kann morgen früh zwischen acht und zehn einen Techniker schicken.", "en": "That's an ignition fault. I can send a technician tomorrow morning between eight and ten." },
+    {
+      "type": "user",
+      "correct": "Geht es nicht schon heute? Ich habe ein kleines Kind zu Hause.",
+      "wrong": ["Geht es nicht schon heute? Ich habe ein kleines Kind nach Hause.", "Geht es nicht schon heute? Ich habe einen kleinen Kind zu Hause."],
+      "note_en": "'zu Hause' = at home ('nach Hause' = going home). 'das Kind' → 'ein kleines Kind'."
+    },
+    { "type": "partner", "de": "Ich schaue mal … Ja, heute um 16 Uhr wäre noch möglich, mit Notdienstzuschlag.", "en": "Let me look … Yes, today at 4 pm would still be possible, with an emergency surcharge." },
+    {
+      "type": "user",
+      "correct": "Wie hoch wäre der Zuschlag ungefähr?",
+      "wrong": ["Wie viel hoch wäre der Zuschlag ungefähr?", "Wie hoch würde der Zuschlag ungefähr?"],
+      "note_en": "'Wie hoch' asks for an amount. 'wäre' = would be ('würde' needs a second verb)."
+    },
+    { "type": "partner", "de": "Etwa 60 Euro zusätzlich. Soll ich den Termin eintragen?", "en": "About 60 euros extra. Shall I book the appointment?" },
+    {
+      "type": "user",
+      "correct": "Ja, bitte tragen Sie mich für 16 Uhr ein.",
+      "wrong": ["Ja, bitte tragen Sie mir für 16 Uhr ein.", "Ja, bitte eintragen Sie mich für 16 Uhr."],
+      "note_en": "'jemanden eintragen' – accusative 'mich'. 'eintragen' is separable: 'tragen … ein'."
+    }
+  ]
+}

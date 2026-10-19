@@ -1,0 +1,63 @@
+{
+  "id": "wohnung-02",
+  "status": "draft",
+  "topic": "wohnungsbesichtigung",
+  "title": "Kaution und Mietvertrag",
+  "level": "B2",
+  "goal_en": "You got the flat: talk about the deposit, the key handover and the rules in the rental contract.",
+  "partner": { "name": "Herr Lange", "role": "Vermieter" },
+  "vocabulary": [
+    { "de": "der Mietvertrag", "en": "rental contract", "example": "Ich unterschreibe den Mietvertrag morgen." },
+    { "de": "die Kaution", "en": "deposit", "example": "Die Kaution beträgt drei Monatsmieten." },
+    { "de": "die Nettokaltmiete", "en": "basic rent (without bills)", "example": "Die Nettokaltmiete liegt bei 800 Euro." },
+    { "de": "die Rate", "en": "instalment", "example": "Ich zahle die Kaution in drei Raten." },
+    { "de": "die Schlüsselübergabe", "en": "key handover", "example": "Die Schlüsselübergabe ist am Freitag." },
+    { "de": "befristet", "en": "fixed-term", "example": "Der Vertrag ist nicht befristet." },
+    { "de": "der Auszug", "en": "moving out", "example": "Beim Auszug müssen die Wände weiß sein." },
+    { "de": "fällig", "en": "due", "example": "Die erste Rate ist bei Einzug fällig." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Sie haben die Wohnung! Lassen Sie uns kurz über den Mietvertrag sprechen.", "en": "You've got the flat! Let's talk briefly about the contract." },
+    {
+      "type": "user",
+      "correct": "Super, das freut mich sehr. Wie hoch ist die Kaution?",
+      "wrong": ["Super, das freut mir sehr. Wie hoch ist die Kaution?", "Super, das freut mich sehr. Wie viel hoch ist die Kaution?"],
+      "note_en": "'Das freut mich' – accusative 'mich'. 'Wie hoch' asks for an amount."
+    },
+    { "type": "partner", "de": "Drei Nettokaltmieten, also 2.400 Euro.", "en": "Three months' basic rent, so 2,400 euros." },
+    {
+      "type": "user",
+      "correct": "Kann ich die Kaution in drei Raten bezahlen?",
+      "wrong": ["Kann ich die Kaution in drei Raten zu bezahlen?", "Kann ich die Kaution mit drei Rate bezahlen?"],
+      "note_en": "No 'zu' after 'kann'. The phrase is 'in Raten zahlen' (to pay in instalments)."
+    },
+    { "type": "partner", "de": "Ja, das ist gesetzlich erlaubt. Die erste Rate ist bei der Schlüsselübergabe fällig.", "en": "Yes, that's allowed by law. The first instalment is due at the key handover." },
+    {
+      "type": "user",
+      "correct": "Wann findet die Schlüsselübergabe statt?",
+      "wrong": ["Wann stattfindet die Schlüsselübergabe?", "Wann findet statt die Schlüsselübergabe?"],
+      "note_en": "'stattfinden' is separable: 'findet … statt', with 'statt' at the end."
+    },
+    { "type": "partner", "de": "Am 30. November um 17 Uhr. Dann machen wir auch das Übergabeprotokoll.", "en": "On 30 November at 5 pm. We'll also do the handover report then." },
+    {
+      "type": "user",
+      "correct": "Gut. Ist der Vertrag befristet oder unbefristet?",
+      "wrong": ["Gut. Hat der Vertrag befristet oder unbefristet?", "Gut. Ist der Vertrag befristen oder unbefristen?"],
+      "note_en": "'befristet' (fixed-term) is an adjective: a contract 'ist befristet'."
+    },
+    { "type": "partner", "de": "Unbefristet, mit einer Kündigungsfrist von drei Monaten.", "en": "Open-ended, with a notice period of three months." },
+    {
+      "type": "user",
+      "correct": "Und darf ich die Wände in einer anderen Farbe streichen?",
+      "wrong": ["Und darf ich die Wänden in einer anderen Farbe streichen?", "Und darf ich streichen die Wände in einer anderen Farbe?"],
+      "note_en": "Plural accusative 'die Wände' (no -n). After 'darf' the infinitive goes to the end."
+    },
+    { "type": "partner", "de": "Ja, aber beim Auszug müssen sie wieder weiß sein.", "en": "Yes, but when you move out they have to be white again." },
+    {
+      "type": "user",
+      "correct": "Das ist fair. Dann unterschreibe ich den Vertrag gern.",
+      "wrong": ["Das ist fair. Dann unterschreibe ich dem Vertrag gern.", "Das ist fair. Dann ich unterschreibe den Vertrag gern."],
+      "note_en": "'unterschreiben' takes an accusative object: 'den Vertrag'. After 'dann' the verb comes next."
+    }
+  ]
+}

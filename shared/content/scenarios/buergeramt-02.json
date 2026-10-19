@@ -1,0 +1,68 @@
+{
+  "id": "buergeramt-02",
+  "status": "draft",
+  "topic": "buergeramt",
+  "title": "Ein Führungszeugnis beantragen",
+  "level": "B2",
+  "goal_en": "Apply for a certificate of good conduct for a new job, pay the fee and ask how long it takes.",
+  "partner": { "name": "Frau Dietrich", "role": "Sachbearbeiterin im Bürgeramt" },
+  "vocabulary": [
+    { "de": "das Führungszeugnis", "en": "certificate of good conduct", "example": "Mein Arbeitgeber braucht ein Führungszeugnis." },
+    { "de": "beantragen", "en": "to apply for", "example": "Das kann man auch online beantragen." },
+    { "de": "die Personalabteilung", "en": "HR department", "example": "Die Personalabteilung hat es mir gesagt." },
+    { "de": "der Aufenthaltstitel", "en": "residence permit", "example": "Mein Aufenthaltstitel gilt noch zwei Jahre." },
+    { "de": "die Gebühr", "en": "fee", "example": "Die Gebühr beträgt 13 Euro." },
+    { "de": "genügen", "en": "to be enough", "example": "Der Aufenthaltstitel genügt als Ausweis." },
+    { "de": "nachreichen", "en": "to hand in later", "example": "Ich reiche das Dokument später nach." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Guten Tag, was kann ich für Sie tun?", "en": "Hello, what can I do for you?" },
+    {
+      "type": "user",
+      "correct": "Ich brauche ein Führungszeugnis für meinen neuen Arbeitgeber.",
+      "wrong": ["Ich brauche einen Führungszeugnis für meinen neuen Arbeitgeber.", "Ich brauche ein Führungszeugnis für meinem neuen Arbeitgeber."],
+      "note_en": "'das Führungszeugnis' → 'ein'. 'für' takes the accusative: 'für meinen neuen Arbeitgeber'."
+    },
+    { "type": "partner", "de": "Ein einfaches oder ein erweitertes?", "en": "A standard one or an extended one?" },
+    {
+      "type": "user",
+      "correct": "Ein einfaches reicht, das hat mir die Personalabteilung gesagt.",
+      "wrong": ["Ein einfaches reicht, das hat mich die Personalabteilung gesagt.", "Ein einfaches reicht, das hat mir die Personalabteilung gesagen."],
+      "note_en": "With 'sagen' the listener is in the dative ('mir'). The participle is 'gesagt'."
+    },
+    { "type": "partner", "de": "Gut. Ihren Ausweis oder Pass, bitte.", "en": "Good. Your ID card or passport, please." },
+    {
+      "type": "user",
+      "correct": "Oh nein, ich habe meinen Pass zu Hause vergessen. Geht auch der Aufenthaltstitel?",
+      "wrong": [
+        "Oh nein, ich habe meinen Pass nach Hause vergessen. Geht auch der Aufenthaltstitel?",
+        "Oh nein, ich habe meinen Pass zu Hause vergessen. Geht auch die Aufenthaltstitel?"
+      ],
+      "note_en": "'zu Hause' = at home; 'nach Hause' = (going) home. 'der Aufenthaltstitel' is masculine."
+    },
+    { "type": "partner", "de": "Ja, der Aufenthaltstitel genügt. Die Gebühr beträgt 13 Euro. Wir nehmen nur Karte.", "en": "Yes, the residence permit is enough. The fee is 13 euros. We only take cards." },
+    {
+      "type": "user",
+      "correct": "Kann ich auch mit meiner Kreditkarte bezahlen, oder nur mit Girokarte?",
+      "wrong": [
+        "Kann ich auch mit meine Kreditkarte bezahlen, oder nur mit Girokarte?",
+        "Kann ich auch durch meine Kreditkarte bezahlen, oder nur mit Girokarte?"
+      ],
+      "note_en": "You pay 'mit' + dative: 'mit meiner Kreditkarte'."
+    },
+    { "type": "partner", "de": "Beides geht. Das Führungszeugnis wird Ihnen in etwa zwei Wochen zugeschickt.", "en": "Both work. The certificate will be sent to you in about two weeks." },
+    {
+      "type": "user",
+      "correct": "Geht es auch schneller? Mein Arbeitgeber braucht es bis Monatsende.",
+      "wrong": ["Geht es auch mehr schnell? Mein Arbeitgeber braucht es bis Monatsende.", "Geht es auch schneller? Mein Arbeitgeber braucht ihn bis Monatsende."],
+      "note_en": "The comparative is 'schneller' (not 'mehr schnell'). 'das Führungszeugnis' → 'es'."
+    },
+    { "type": "partner", "de": "Leider nicht. Aber Sie können online den Bearbeitungsstand verfolgen.", "en": "Unfortunately not. But you can follow the processing status online." },
+    {
+      "type": "user",
+      "correct": "Verstehe. Dann reiche ich es einfach nach, sobald es da ist.",
+      "wrong": ["Verstehe. Dann reiche ich es einfach nach, sobald es ist da.", "Verstehe. Dann ich reiche es einfach nach, sobald es da ist."],
+      "note_en": "After 'dann' the verb comes next. After 'sobald' the verb goes to the end."
+    }
+  ]
+}

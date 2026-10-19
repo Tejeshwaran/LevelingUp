@@ -1,0 +1,74 @@
+{
+  "id": "buergeramt-03",
+  "status": "draft",
+  "topic": "buergeramt",
+  "title": "Ohne Termin – eine Lösung finden",
+  "level": "C1",
+  "goal_en": "Politely but firmly explain why you urgently need a registration and get an emergency appointment.",
+  "partner": { "name": "Herr Krüger", "role": "Sachbearbeiter im Bürgeramt" },
+  "vocabulary": [
+    { "de": "bedienen", "en": "to serve (a customer)", "example": "Ohne Termin kann ich Sie nicht bedienen." },
+    { "de": "freischalten", "en": "to release, to unlock", "example": "Neue Termine werden um acht Uhr freigeschaltet." },
+    { "de": "vergeben", "en": "taken, given out", "example": "Alle Termine waren sofort vergeben." },
+    { "de": "der Nachweis", "en": "proof", "example": "Haben Sie dafür einen Nachweis?" },
+    { "de": "der Arbeitsvertrag", "en": "employment contract", "example": "Der Arbeitsvertrag ist schon unterschrieben." },
+    { "de": "das Entgegenkommen", "en": "kindness, accommodating attitude", "example": "Danke für Ihr Entgegenkommen." },
+    { "de": "der Notfalltermin", "en": "emergency appointment", "example": "Ich kann Ihnen einen Notfalltermin anbieten." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Tut mir leid, ohne Termin kann ich Sie heute nicht bedienen.", "en": "Sorry, without an appointment I can't serve you today." },
+    {
+      "type": "user",
+      "correct": "Das verstehe ich, allerdings gibt es online seit Wochen keine freien Termine.",
+      "wrong": [
+        "Das verstehe ich, allerdings es gibt online seit Wochen keine freien Termine.",
+        "Das verstehe ich, allerdings gibt es online seit Wochen keine freie Termine."
+      ],
+      "note_en": "'allerdings' at the start of a clause takes position 1, so the verb follows: 'allerdings gibt es'. After 'keine' the plural adjective ends in -en: 'keine freien Termine'."
+    },
+    { "type": "partner", "de": "Neue Termine werden jeden Morgen um acht Uhr freigeschaltet.", "en": "New appointments are released every morning at eight." },
+    {
+      "type": "user",
+      "correct": "Das habe ich mehrmals versucht, doch sie waren jedes Mal innerhalb von Minuten vergeben.",
+      "wrong": [
+        "Das habe ich mehrmals versucht, doch sie waren jedes Mal innerhalb von Minuten vergebt.",
+        "Das habe ich mehrmals versuchen, doch sie waren jedes Mal innerhalb von Minuten vergeben."
+      ],
+      "note_en": "Participles: 'versucht' (regular) and 'vergeben' (irregular, like 'geben')."
+    },
+    { "type": "partner", "de": "Worum geht es denn genau?", "en": "What exactly is it about?" },
+    {
+      "type": "user",
+      "correct": "Ich fange nächste Woche einen neuen Job an und brauche dringend die Meldebescheinigung.",
+      "wrong": [
+        "Ich anfange nächste Woche einen neuen Job und brauche dringend die Meldebescheinigung.",
+        "Ich fange nächste Woche einen neuen Job an und brauche dringend der Meldebescheinigung."
+      ],
+      "note_en": "'anfangen' is separable: 'ich fange … an'. The certificate is the object: 'die Meldebescheinigung'."
+    },
+    { "type": "partner", "de": "Haben Sie dafür einen Nachweis, zum Beispiel den Arbeitsvertrag?", "en": "Do you have proof of that, for example the employment contract?" },
+    {
+      "type": "user",
+      "correct": "Ja, ich habe den unterschriebenen Vertrag auf dem Handy dabei.",
+      "wrong": ["Ja, ich habe den unterschriebene Vertrag auf dem Handy dabei.", "Ja, ich habe den unterschriebenen Vertrag in dem Handy dabei."],
+      "note_en": "Masculine accusative: 'den unterschriebenen Vertrag'. On a phone = 'auf dem Handy'."
+    },
+    { "type": "partner", "de": "In dem Fall kann ich Ihnen einen Notfalltermin heute um 14 Uhr anbieten.", "en": "In that case I can offer you an emergency appointment today at 2 pm." },
+    {
+      "type": "user",
+      "correct": "Das wäre großartig, vielen Dank für Ihr Entgegenkommen.",
+      "wrong": ["Das würde großartig, vielen Dank für Ihr Entgegenkommen.", "Das wäre großartig, vielen Dank für Ihren Entgegenkommen."],
+      "note_en": "'Das wäre …' = that would be. 'das Entgegenkommen' is neuter: 'Ihr Entgegenkommen'."
+    },
+    { "type": "partner", "de": "Gern. Bringen Sie dann bitte alle Unterlagen im Original mit.", "en": "You're welcome. Please bring all documents in the original then." },
+    {
+      "type": "user",
+      "correct": "Mache ich. Sollte ich etwas vergessen, kann ich es dann nachreichen?",
+      "wrong": [
+        "Mache ich. Sollte ich etwas vergessen, ich kann es dann nachreichen?",
+        "Mache ich. Sollte ich vergesse etwas, kann ich es dann nachreichen?"
+      ],
+      "note_en": "'Sollte ich …' is a short way of saying 'if I …', with the infinitive at the end. The next clause starts with the verb: 'kann ich'."
+    }
+  ]
+}

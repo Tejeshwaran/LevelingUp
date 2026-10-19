@@ -1,0 +1,65 @@
+{
+  "id": "arzt-02",
+  "status": "draft",
+  "topic": "arzttermin",
+  "title": "Beschwerden schildern",
+  "level": "B2",
+  "goal_en": "Describe headaches and dizziness to a doctor and understand how to take your medicine.",
+  "partner": { "name": "Dr. Becker", "role": "Hausärztin" },
+  "vocabulary": [
+    { "de": "die Beschwerden (Pl.)", "en": "symptoms, complaints", "example": "Seit wann haben Sie diese Beschwerden?" },
+    { "de": "schwindelig", "en": "dizzy", "example": "Mir ist morgens oft schwindelig." },
+    { "de": "die Schläfe", "en": "temple (side of the head)", "example": "Es tut an den Schläfen weh." },
+    { "de": "verschreiben", "en": "to prescribe", "example": "Die Ärztin verschreibt mir ein Medikament." },
+    { "de": "einnehmen", "en": "to take (medicine)", "example": "Nehmen Sie die Tabletten nach dem Essen ein." },
+    { "de": "höchstens", "en": "at most", "example": "Höchstens dreimal täglich." },
+    { "de": "der Bildschirm", "en": "screen", "example": "Ich arbeite den ganzen Tag am Bildschirm." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Guten Tag. Was führt Sie zu mir?", "en": "Hello. What brings you here?" },
+    {
+      "type": "user",
+      "correct": "Ich habe seit drei Tagen starke Kopfschmerzen, und mir ist oft schwindelig.",
+      "wrong": [
+        "Ich habe seit drei Tagen starke Kopfschmerzen, und ich bin oft schwindelig.",
+        "Ich habe vor drei Tagen starke Kopfschmerzen, und mir ist oft schwindelig."
+      ],
+      "note_en": "Dizziness: 'mir ist schwindelig' (dative, not 'ich bin'). For something still going on, use 'seit'."
+    },
+    { "type": "partner", "de": "Wo genau tut es weh?", "en": "Where exactly does it hurt?" },
+    {
+      "type": "user",
+      "correct": "Vor allem hinter den Augen und an den Schläfen.",
+      "wrong": ["Vor allem hinter die Augen und an die Schläfen.", "Vor allem hinter den Augen und an der Schläfen."],
+      "note_en": "Location (where?) → dative: 'hinter den Augen', 'an den Schläfen' (plural)."
+    },
+    { "type": "partner", "de": "Nehmen Sie regelmäßig Medikamente?", "en": "Do you take any medication regularly?" },
+    {
+      "type": "user",
+      "correct": "Nein, nur gestern habe ich eine Schmerztablette genommen.",
+      "wrong": ["Nein, nur gestern ich habe eine Schmerztablette genommen.", "Nein, nur gestern habe ich eine Schmerztablette genehmt."],
+      "note_en": "The verb comes second after 'nur gestern'. The participle of 'nehmen' is 'genommen'."
+    },
+    { "type": "partner", "de": "Arbeiten Sie viel am Bildschirm?", "en": "Do you work at a screen a lot?" },
+    {
+      "type": "user",
+      "correct": "Ja, ich sitze täglich acht Stunden vor dem Laptop.",
+      "wrong": ["Ja, ich sitze täglich acht Stunden vor den Laptop.", "Ja, ich setze täglich acht Stunden vor dem Laptop."],
+      "note_en": "'sitzen' (to be sitting) + dative: 'vor dem Laptop'. 'setzen' means to put or sit down (a movement)."
+    },
+    { "type": "partner", "de": "Dann machen Sie bitte regelmäßig Pausen und trinken Sie genug. Ich verschreibe Ihnen etwas gegen die Schmerzen.", "en": "Then please take regular breaks and drink enough. I'll prescribe you something for the pain." },
+    {
+      "type": "user",
+      "correct": "Wie oft am Tag soll ich die Tabletten einnehmen?",
+      "wrong": ["Wie oft am Tag soll ich die Tabletten nehmen ein?", "Wie viel am Tag soll ich die Tabletten einnehmen?"],
+      "note_en": "With 'soll', 'einnehmen' stays together at the end. 'How often' = 'wie oft'."
+    },
+    { "type": "partner", "de": "Höchstens dreimal täglich, nach dem Essen. Wenn es nicht besser wird, kommen Sie nächste Woche wieder.", "en": "At most three times a day, after meals. If it doesn't get better, come back next week." },
+    {
+      "type": "user",
+      "correct": "Verstanden, dann melde ich mich, falls es nicht besser wird.",
+      "wrong": ["Verstanden, dann melde ich mich, falls es wird nicht besser.", "Verstanden, dann ich melde mich, falls es nicht besser wird."],
+      "note_en": "After 'dann' the verb comes next. After 'falls' the verb goes to the end."
+    }
+  ]
+}

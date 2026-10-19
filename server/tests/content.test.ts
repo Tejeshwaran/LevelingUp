@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import request from 'supertest'
 import { setup } from './helpers.js'
-import { SCENARIO_DIR, validateScenarioDir, type Scenario } from '../src/content/scenario.js'
+import { SCENARIO_DIR, SCHEMA_FILE, TOPICS, scenarioJsonSchema, validateScenarioDir, type Scenario } from '../src/content/scenario.js'
 import { publishIfChanged } from '../src/content/packs.js'
 
 const sample: Scenario = JSON.parse(readFileSync(join(SCENARIO_DIR, 'bewerbung-01.json'), 'utf8'))
@@ -30,6 +30,19 @@ describe('scenario validator', () => {
     const r = validateScenarioDir()
     expect(r.errors).toEqual([])
     expect(r.scenarios.length).toBeGreaterThan(0)
+  })
+
+  it('the starter set: 30 scenarios, 3 per topic, both levels, 8–12 turns', () => {
+    const { scenarios } = validateScenarioDir()
+    expect(scenarios).toHaveLength(30)
+    for (const t of TOPICS) expect(scenarios.filter((s) => s.topic === t.id).length).toBeGreaterThanOrEqual(3)
+    expect(scenarios.some((s) => s.level === 'B2')).toBe(true)
+    expect(scenarios.some((s) => s.level === 'C1')).toBe(true)
+    for (const s of scenarios) expect(s.turns.filter((t) => t.type === 'user').length).toBeGreaterThanOrEqual(4)
+  })
+
+  it('the editor schema file is up to date (run: npm run validate-content -- --write-schema)', () => {
+    expect(readFileSync(SCHEMA_FILE, 'utf8')).toBe(scenarioJsonSchema())
   })
 
   it('accepts a good file', () => {

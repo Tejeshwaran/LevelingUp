@@ -1,0 +1,61 @@
+{
+  "id": "baeckerei-01",
+  "status": "draft",
+  "topic": "baeckerei",
+  "title": "Beim Bäcker bestellen",
+  "level": "B2",
+  "goal_en": "Order bread and a pastry, ask for a recommendation and pay by phone.",
+  "partner": { "name": "Frau Wagner", "role": "Verkäuferin in der Bäckerei" },
+  "vocabulary": [
+    { "de": "die Laugenbrezel", "en": "lye pretzel", "example": "Eine Laugenbrezel mit Butter, bitte." },
+    { "de": "das Roggenbrot", "en": "rye bread", "example": "Das Roggenbrot ist noch warm." },
+    { "de": "das Teilchen", "en": "(sweet) pastry", "example": "Welches Teilchen ist heute frisch?" },
+    { "de": "die Zimtschnecke", "en": "cinnamon roll", "example": "Die Zimtschnecken sind sehr beliebt." },
+    { "de": "zum Mitnehmen", "en": "to take away", "example": "Einen Kaffee zum Mitnehmen, bitte." },
+    { "de": "empfehlen", "en": "to recommend", "example": "Was können Sie mir empfehlen?" }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Guten Morgen! Was darf's sein?", "en": "Good morning! What can I get you?" },
+    {
+      "type": "user",
+      "correct": "Guten Morgen! Ich hätte gern zwei Laugenbrezeln und ein Roggenbrot.",
+      "wrong": ["Guten Morgen! Ich hätte gern zwei Laugenbrezeln und einen Roggenbrot.", "Guten Morgen! Ich habe gern zwei Laugenbrezeln und ein Roggenbrot."],
+      "note_en": "'Ich hätte gern' is the polite way to order ('ich habe gern' means 'I like having'). 'das Brot' → 'ein Roggenbrot'."
+    },
+    { "type": "partner", "de": "Soll ich Ihnen das Brot schneiden?", "en": "Shall I slice the bread for you?" },
+    {
+      "type": "user",
+      "correct": "Ja, gern, aber bitte nicht zu dünn.",
+      "wrong": ["Ja, gern, aber bitte nicht zu dünnen.", "Ja, gern, aber bitte nicht so zu dünn."],
+      "note_en": "'zu dünn' = too thin. An adjective after 'zu' has no ending."
+    },
+    { "type": "partner", "de": "Gern. Darf es sonst noch etwas sein?", "en": "Sure. Anything else?" },
+    {
+      "type": "user",
+      "correct": "Was können Sie mir als süßes Teilchen empfehlen?",
+      "wrong": ["Was können Sie mich als süßes Teilchen empfehlen?", "Was können Sie mir als süßen Teilchen empfehlen?"],
+      "note_en": "With 'empfehlen' the person gets the dative ('mir'). 'das Teilchen' → 'süßes Teilchen'."
+    },
+    { "type": "partner", "de": "Unsere Zimtschnecken sind heute ganz frisch, noch warm.", "en": "Our cinnamon rolls are very fresh today, still warm." },
+    {
+      "type": "user",
+      "correct": "Dann nehme ich eine. Sind die vegan?",
+      "wrong": ["Dann nehme ich einen. Sind die vegan?", "Dann ich nehme eine. Sind die vegan?"],
+      "note_en": "'die Zimtschnecke' is feminine → 'eine'. After 'dann' the verb comes next."
+    },
+    { "type": "partner", "de": "Nein, da ist Butter drin. Aber der Apfelkuchen ist vegan.", "en": "No, there's butter in them. But the apple cake is vegan." },
+    {
+      "type": "user",
+      "correct": "Dann nehme ich doch lieber ein Stück Apfelkuchen.",
+      "wrong": ["Dann nehme ich doch lieber einen Stück Apfelkuchen.", "Dann nehme ich doch lieber ein Stück von Apfelkuchen."],
+      "note_en": "'das Stück' → 'ein Stück Apfelkuchen' – no 'von' needed."
+    },
+    { "type": "partner", "de": "Zum Mitnehmen oder zum Hieressen?", "en": "To take away or to eat here?" },
+    {
+      "type": "user",
+      "correct": "Zum Mitnehmen, bitte. Kann ich mit dem Handy bezahlen?",
+      "wrong": ["Zum Mitnehmen, bitte. Kann ich mit das Handy bezahlen?", "Zu Mitnehmen, bitte. Kann ich mit dem Handy bezahlen?"],
+      "note_en": "'mit' + dative: 'mit dem Handy'. The fixed phrase is 'zum Mitnehmen'."
+    }
+  ]
+}

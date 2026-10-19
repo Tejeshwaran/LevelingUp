@@ -1,0 +1,72 @@
+{
+  "id": "buero-03",
+  "status": "draft",
+  "topic": "smalltalk-buero",
+  "title": "Die eigene Meinung im Meeting",
+  "level": "C1",
+  "goal_en": "Give a balanced opinion in a team meeting, disagree politely and propose a next step.",
+  "partner": { "name": "Herr Okafor", "role": "Teamleiter" },
+  "vocabulary": [
+    { "de": "umstellen (auf + Akk.)", "en": "to switch over (to)", "example": "Wir stellen das Reporting auf ein neues Tool um." },
+    { "de": "schrittweise", "en": "step by step", "example": "Wir sollten schrittweise vorgehen." },
+    { "de": "etwas für sinnvoll halten", "en": "to consider something sensible", "example": "Ich halte den Vorschlag für sinnvoll." },
+    { "de": "nachvollziehen", "en": "to understand, to follow (an argument)", "example": "Ich kann Ihre Argumente gut nachvollziehen." },
+    { "de": "zu bedenken geben", "en": "to point out (a concern)", "example": "Ich gebe zu bedenken, dass die Zeit knapp ist." },
+    { "de": "ausgelastet", "en": "fully occupied, at capacity", "example": "Das Team ist gerade voll ausgelastet." },
+    { "de": "sich abstimmen mit", "en": "to coordinate with", "example": "Ich stimme mich vorher mit ihr ab." },
+    { "de": "an einem Strang ziehen", "en": "to pull together", "example": "Wir müssen alle an einem Strang ziehen." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Wir überlegen, das Reporting komplett auf ein neues Tool umzustellen. Was halten Sie davon?", "en": "We're considering switching all our reporting to a new tool. What do you think?" },
+    {
+      "type": "user",
+      "correct": "Grundsätzlich halte ich das für sinnvoll, allerdings sollten wir die Umstellung schrittweise angehen.",
+      "wrong": [
+        "Grundsätzlich halte ich das als sinnvoll, allerdings sollten wir die Umstellung schrittweise angehen.",
+        "Grundsätzlich halte ich das für sinnvoll, allerdings wir sollten die Umstellung schrittweise angehen."
+      ],
+      "note_en": "'etwas für sinnvoll halten' (not 'als'). 'allerdings' at the start of a clause takes the verb right after it."
+    },
+    { "type": "partner", "de": "Warum schrittweise? Das würde doch länger dauern.", "en": "Why step by step? That would take longer." },
+    {
+      "type": "user",
+      "correct": "Das stimmt, aber so könnten wir Fehler frühzeitig erkennen, bevor sie alle Berichte betreffen.",
+      "wrong": [
+        "Das stimmt, aber so könnten wir Fehler frühzeitig erkennen, bevor sie betreffen alle Berichte.",
+        "Das stimmt, aber so konnten wir Fehler frühzeitig erkennen, bevor sie alle Berichte betreffen."
+      ],
+      "note_en": "'könnten' (could) describes a possibility; 'konnten' is the past. After 'bevor' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Frau Lehmann ist anderer Meinung. Sie möchte alles auf einmal umstellen.", "en": "Ms Lehmann disagrees. She wants to switch everything at once." },
+    {
+      "type": "user",
+      "correct": "Ich kann ihre Argumente nachvollziehen, gebe aber zu bedenken, dass das Team gerade stark ausgelastet ist.",
+      "wrong": [
+        "Ich kann ihre Argumente nachvollziehen, gebe aber zu bedenken, dass das Team ist gerade stark ausgelastet.",
+        "Ich kann ihren Argumente nachvollziehen, gebe aber zu bedenken, dass das Team gerade stark ausgelastet ist."
+      ],
+      "note_en": "Acknowledge the other view first – it sounds professional. After 'dass' the verb goes to the end. Plural: 'ihre Argumente'."
+    },
+    { "type": "partner", "de": "Was würden Sie konkret vorschlagen?", "en": "What would you suggest concretely?" },
+    {
+      "type": "user",
+      "correct": "Ich würde vorschlagen, mit einem Pilotprojekt in einer Abteilung zu beginnen.",
+      "wrong": [
+        "Ich würde vorschlagen, mit einem Pilotprojekt in einer Abteilung beginnen.",
+        "Ich würde vorschlagen, dass mit einem Pilotprojekt in einer Abteilung zu beginnen."
+      ],
+      "note_en": "Use 'vorschlagen, … zu' + infinitive, or 'vorschlagen, dass wir … beginnen' – not a mix of both."
+    },
+    { "type": "partner", "de": "Gut. Könnten Sie bis Freitag einen kurzen Plan dafür erstellen?", "en": "Good. Could you draw up a short plan for it by Friday?" },
+    {
+      "type": "user",
+      "correct": "Gern, ich stimme mich vorher noch mit Frau Lehmann ab, damit wir an einem Strang ziehen.",
+      "wrong": [
+        "Gern, ich stimme vorher noch mit Frau Lehmann ab, damit wir an einem Strang ziehen.",
+        "Gern, ich stimme mich vorher noch mit Frau Lehmann ab, damit wir ziehen an einem Strang."
+      ],
+      "note_en": "'sich mit jemandem abstimmen' (to coordinate) needs 'mich'; without it, 'abstimmen' means to vote. After 'damit' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Sehr gut, so machen wir es.", "en": "Very good, that's what we'll do." }
+  ]
+}

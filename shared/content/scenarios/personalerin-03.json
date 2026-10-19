@@ -1,0 +1,71 @@
+{
+  "id": "personalerin-03",
+  "status": "draft",
+  "topic": "personalerin",
+  "title": "Eine Absage – um Feedback bitten",
+  "level": "C1",
+  "goal_en": "Take a rejection gracefully, ask for useful feedback and stay in the recruiter's pool.",
+  "partner": { "name": "Laura Schulz", "role": "Recruiterin bei TalentHub" },
+  "vocabulary": [
+    { "de": "die Absage", "en": "rejection", "example": "Leider habe ich eine Absage bekommen." },
+    { "de": "jemandem Bescheid geben", "en": "to let someone know", "example": "Geben Sie mir bitte Bescheid, wenn es Neuigkeiten gibt." },
+    { "de": "knapp", "en": "narrowly, close", "example": "Die Entscheidung war sehr knapp." },
+    { "de": "an etwas liegen", "en": "to be due to something", "example": "Woran hat es gelegen?" },
+    { "de": "der Hinweis", "en": "hint, piece of advice", "example": "Danke für den hilfreichen Hinweis." },
+    { "de": "gut ankommen", "en": "to go down well", "example": "Ihre Präsentation kam gut an." },
+    { "de": "gezielt", "en": "in a targeted way", "example": "Ich bilde mich gezielt im Bereich Cloud weiter." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Hallo, hier ist Laura Schulz. Leider habe ich keine guten Nachrichten: Der Kunde hat sich für eine andere Kandidatin entschieden.", "en": "Hello, it's Laura Schulz. Unfortunately I don't have good news: the client chose another candidate." },
+    {
+      "type": "user",
+      "correct": "Schade, aber danke, dass Sie mir persönlich Bescheid geben.",
+      "wrong": [
+        "Schade, aber danke, dass Sie mich persönlich Bescheid geben.",
+        "Schade, aber danke, dass Sie geben mir persönlich Bescheid."
+      ],
+      "note_en": "'jemandem Bescheid geben' takes the dative ('mir'). After 'dass' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Sie waren wirklich knapp in der Auswahl.", "en": "It was really close between you and the others." },
+    {
+      "type": "user",
+      "correct": "Könnten Sie mir sagen, woran es letztendlich gelegen hat?",
+      "wrong": ["Könnten Sie mir sagen, woran hat es letztendlich gelegen?", "Könnten Sie mir sagen, worauf es letztendlich gelegen hat?"],
+      "note_en": "'an etwas liegen' (to be due to) → 'woran'. In an indirect question the verb goes to the end."
+    },
+    { "type": "partner", "de": "Die andere Kandidatin hatte mehr Erfahrung mit Cloud-Datenbanken.", "en": "The other candidate had more experience with cloud databases." },
+    {
+      "type": "user",
+      "correct": "Das ist ein hilfreicher Hinweis, daran werde ich gezielt arbeiten.",
+      "wrong": ["Das ist ein hilfreicher Hinweis, darauf werde ich gezielt arbeiten.", "Das ist ein hilfreiches Hinweis, daran werde ich gezielt arbeiten."],
+      "note_en": "'arbeiten an' → 'daran'. 'der Hinweis' is masculine: 'ein hilfreicher Hinweis'."
+    },
+    { "type": "partner", "de": "Ihr Deutsch und Ihre Präsentation kamen übrigens sehr gut an.", "en": "By the way, your German and your presentation went down very well." },
+    {
+      "type": "user",
+      "correct": "Das freut mich zu hören, gerade weil Deutsch nicht meine Muttersprache ist.",
+      "wrong": [
+        "Das freut mich zu hören, gerade weil Deutsch ist nicht meine Muttersprache.",
+        "Das freut mich hören, gerade weil Deutsch nicht meine Muttersprache ist."
+      ],
+      "note_en": "'Das freut mich zu hören' needs 'zu'. After 'weil' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Darf ich Sie für zukünftige Stellen in unserer Datenbank behalten?", "en": "May I keep you in our database for future positions?" },
+    {
+      "type": "user",
+      "correct": "Sehr gern, ich würde mich freuen, wenn Sie bei passenden Stellen an mich denken.",
+      "wrong": [
+        "Sehr gern, ich würde mich freuen, wenn Sie bei passenden Stellen an mir denken.",
+        "Sehr gern, ich würde mich freuen, wenn Sie denken bei passenden Stellen an mich."
+      ],
+      "note_en": "'denken an' + accusative: 'an mich'. After 'wenn' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Das mache ich. Ich wünsche Ihnen viel Erfolg bei der weiteren Suche!", "en": "I will. I wish you every success with your search!" },
+    {
+      "type": "user",
+      "correct": "Vielen Dank, Ihnen auch alles Gute und bis zum nächsten Mal.",
+      "wrong": ["Vielen Dank, Sie auch alles Gute und bis zum nächsten Mal.", "Vielen Dank, Ihnen auch alles Gutes und bis zum nächsten Mal."],
+      "note_en": "'(Ich wünsche) Ihnen' – dative. The fixed phrase is 'alles Gute' (no -s)."
+    }
+  ]
+}

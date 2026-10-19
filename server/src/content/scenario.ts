@@ -57,6 +57,15 @@ export interface ValidationResult {
 }
 
 export const SCENARIO_DIR = fileURLToPath(sharedPath('content/scenarios'))
+export const SCHEMA_FILE = fileURLToPath(sharedPath('content/scenario.schema.json'))
+
+/** JSON Schema of a scenario file, for editors (VS Code checks the files while you type). */
+export function scenarioJsonSchema(): string {
+  const schema = z.toJSONSchema(Scenario, { target: 'draft-7' }) as Record<string, unknown>
+  schema.title = 'Leveling Up scenario'
+  schema.description = 'One Unterwegs dialogue. Checked by: cd server && npm run validate-content'
+  return JSON.stringify(schema, null, 2) + '\n'
+}
 
 /** Validates every *.json file in a folder: schema, extra checks, file name = id, unique ids. */
 export function validateScenarioDir(dir = SCENARIO_DIR): ValidationResult {

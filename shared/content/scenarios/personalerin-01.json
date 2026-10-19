@@ -1,0 +1,70 @@
+{
+  "id": "personalerin-01",
+  "status": "draft",
+  "topic": "personalerin",
+  "title": "Der erste Anruf",
+  "level": "B2",
+  "goal_en": "React to a recruiter's first call, show interest and agree on a time for a longer talk.",
+  "partner": { "name": "Laura Schulz", "role": "Recruiterin bei TalentHub" },
+  "vocabulary": [
+    { "de": "die Stellenbeschreibung", "en": "job description", "example": "Könnten Sie mir die Stellenbeschreibung schicken?" },
+    { "de": "auf Jobsuche sein", "en": "to be looking for a job", "example": "Ich bin gerade aktiv auf Jobsuche." },
+    { "de": "die Herausforderung", "en": "challenge", "example": "Ich suche eine neue Herausforderung." },
+    { "de": "hybrid", "en": "hybrid (office and home)", "example": "Die Stelle ist hybrid, drei Tage im Büro." },
+    { "de": "ausführlich", "en": "detailed", "example": "Lassen Sie uns morgen ausführlicher sprechen." },
+    { "de": "der Anruf", "en": "phone call", "example": "Danke für Ihren Anruf!" }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Guten Tag, hier spricht Laura Schulz von TalentHub. Ich habe Ihr Profil auf LinkedIn gesehen. Haben Sie kurz Zeit?", "en": "Hello, this is Laura Schulz from TalentHub. I saw your profile on LinkedIn. Do you have a moment?" },
+    {
+      "type": "user",
+      "correct": "Ja, gern. Worum geht es denn?",
+      "wrong": ["Ja, gern. Worüber geht es denn?", "Ja, gern. Was willst du?"],
+      "note_en": "'Es geht um …' → the question word is 'worum'. Use 'Sie', not 'du', with a recruiter."
+    },
+    { "type": "partner", "de": "Wir suchen für einen Kunden in Berlin einen Data Analyst. Sind Sie aktuell auf Jobsuche?", "en": "We are looking for a data analyst for a client in Berlin. Are you currently job hunting?" },
+    {
+      "type": "user",
+      "correct": "Ja, ich bin offen für neue Herausforderungen im Bereich Datenanalyse.",
+      "wrong": [
+        "Ja, ich bin offen für neuen Herausforderungen im Bereich Datenanalyse.",
+        "Ja, ich bin offen auf neue Herausforderungen im Bereich Datenanalyse."
+      ],
+      "note_en": "'offen für' + accusative. Plural adjective without an article: 'neue Herausforderungen'."
+    },
+    { "type": "partner", "de": "Super. Mit welchen Tools arbeiten Sie am liebsten?", "en": "Great. Which tools do you like working with most?" },
+    {
+      "type": "user",
+      "correct": "Am liebsten arbeite ich mit Python und SQL.",
+      "wrong": ["Am liebsten ich arbeite mit Python und SQL.", "Am meisten gern arbeite ich mit Python und SQL."],
+      "note_en": "'Am liebsten' is the superlative of 'gern'. It takes position 1, so the verb follows directly."
+    },
+    { "type": "partner", "de": "Die Stelle ist in Vollzeit und hybrid. Wäre das interessant für Sie?", "en": "The job is full-time and hybrid. Would that be interesting for you?" },
+    {
+      "type": "user",
+      "correct": "Ja, das klingt interessant. Könnten Sie mir die Stellenbeschreibung per E-Mail schicken?",
+      "wrong": [
+        "Ja, das klingt interessant. Könnten Sie mich die Stellenbeschreibung per E-Mail schicken?",
+        "Ja, das klingt interessant. Schicken Sie mir die Stellenbeschreibung!"
+      ],
+      "note_en": "With 'schicken' the receiver is in the dative: 'mir'. 'Könnten Sie …?' is the polite way to ask."
+    },
+    { "type": "partner", "de": "Natürlich. Wann passt es Ihnen für ein ausführlicheres Gespräch?", "en": "Of course. When would suit you for a more detailed conversation?" },
+    {
+      "type": "user",
+      "correct": "Am besten passt es mir morgen Vormittag zwischen zehn und zwölf Uhr.",
+      "wrong": [
+        "Am besten passt es mich morgen Vormittag zwischen zehn und zwölf Uhr.",
+        "Am besten passt es mir morgen Vormittag zwischen zehn bis zwölf Uhr."
+      ],
+      "note_en": "'passen' takes the dative ('mir'). Say 'zwischen … und' or 'von … bis', not a mix."
+    },
+    { "type": "partner", "de": "Perfekt, dann rufe ich Sie morgen um zehn an.", "en": "Perfect, then I'll call you tomorrow at ten." },
+    {
+      "type": "user",
+      "correct": "Alles klar, ich freue mich auf Ihren Anruf. Bis morgen!",
+      "wrong": ["Alles klar, ich freue mich für Ihren Anruf. Bis morgen!", "Alles klar, ich freue mich auf Ihr Anruf. Bis morgen!"],
+      "note_en": "'sich freuen auf' + accusative. 'der Anruf' → 'auf Ihren Anruf'."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "restaurant-03",
+  "status": "draft",
+  "topic": "beschwerde-restaurant",
+  "title": "Ein Fehler auf der Rechnung",
+  "level": "C1",
+  "goal_en": "Point out a mistake on the bill tactfully, pay separately and give a tip the German way.",
+  "partner": { "name": "Frau Schröder", "role": "Restaurantleiterin" },
+  "vocabulary": [
+    { "de": "auffallen", "en": "to strike, to notice", "example": "Mir ist ein Fehler aufgefallen." },
+    { "de": "nachsehen", "en": "to check, to look", "example": "Lassen Sie mich kurz nachsehen." },
+    { "de": "doppelt", "en": "twice, double", "example": "Ein Glas wurde doppelt berechnet." },
+    { "de": "vorkommen", "en": "to happen, to occur", "example": "So etwas kann schon mal vorkommen." },
+    { "de": "aufmerksam", "en": "attentive, considerate", "example": "Das ist sehr aufmerksam von Ihnen." },
+    { "de": "getrennt zahlen", "en": "to pay separately", "example": "Wir möchten getrennt zahlen." },
+    { "de": "gleichfalls", "en": "you too, likewise", "example": "Danke, gleichfalls!" }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Sie wollten mich sprechen?", "en": "You wanted to speak to me?" },
+    {
+      "type": "user",
+      "correct": "Ja, uns ist aufgefallen, dass auf der Rechnung drei Weine stehen, obwohl wir nur zwei bestellt haben.",
+      "wrong": [
+        "Ja, wir ist aufgefallen, dass auf der Rechnung drei Weine stehen, obwohl wir nur zwei bestellt haben.",
+        "Ja, uns ist aufgefallen, dass auf der Rechnung stehen drei Weine, obwohl wir nur zwei bestellt haben."
+      ],
+      "note_en": "'Etwas fällt uns auf' – the people are in the dative ('uns'). After 'dass' and 'obwohl' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Lassen Sie mich kurz nachsehen … Tatsächlich, da wurde ein Glas doppelt gebucht.", "en": "Let me check … Indeed, one glass was entered twice." },
+    {
+      "type": "user",
+      "correct": "Kein Problem, so etwas kann im Trubel schon mal vorkommen.",
+      "wrong": ["Kein Problem, so etwas kann im Trubel schon mal vorkommt.", "Kein Problem, so etwas kann in Trubel schon mal vorkommen."],
+      "note_en": "After 'kann' use the infinitive 'vorkommen'. 'im Trubel' (= in dem) means in the hustle and bustle."
+    },
+    { "type": "partner", "de": "Ich korrigiere das sofort. Darf ich Ihnen als Entschuldigung einen Espresso anbieten?", "en": "I'll correct it at once. May I offer you an espresso as an apology?" },
+    {
+      "type": "user",
+      "correct": "Das ist sehr aufmerksam, aber das ist wirklich nicht nötig.",
+      "wrong": ["Das ist sehr aufmerksam, aber das braucht wirklich nicht nötig.", "Das ist sehr aufmerksam, aber das ist wirklich nicht nötigt."],
+      "note_en": "'nicht nötig' = not necessary, used with 'sein': 'das ist nicht nötig'."
+    },
+    { "type": "partner", "de": "Möchten Sie getrennt oder zusammen zahlen?", "en": "Would you like to pay separately or together?" },
+    {
+      "type": "user",
+      "correct": "Getrennt, bitte. Ich übernehme den Wein und die Pasta, mein Kollege den Rest.",
+      "wrong": [
+        "Getrennt, bitte. Ich übernehme der Wein und die Pasta, mein Kollege den Rest.",
+        "Getrennt, bitte. Ich übernehme den Wein und die Pasta, mein Kollege die Rest."
+      ],
+      "note_en": "'übernehmen' takes the accusative: 'den Wein', 'den Rest' (both masculine)."
+    },
+    { "type": "partner", "de": "Gern. Das macht für Sie 31,50 Euro.", "en": "Sure. That's 31.50 euros for you." },
+    {
+      "type": "user",
+      "correct": "Machen Sie 35, der Rest ist für Sie.",
+      "wrong": ["Machen Sie 35, der Rest ist für Ihnen.", "Machen Sie 35, das Rest ist für Sie."],
+      "note_en": "This is how you tip in Germany: say the total you want to pay. 'für' + accusative: 'für Sie'. 'der Rest' is masculine."
+    },
+    { "type": "partner", "de": "Vielen Dank und einen schönen Abend noch!", "en": "Thank you very much and have a nice evening!" },
+    {
+      "type": "user",
+      "correct": "Danke, gleichfalls! Wir kommen bestimmt wieder.",
+      "wrong": ["Danke, auch gleich! Wir kommen bestimmt wieder.", "Danke, gleichfalls! Wir kommen bestimmt wiederkommen."],
+      "note_en": "'Gleichfalls!' = you too. 'wiederkommen' is separable: 'wir kommen wieder'."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "handwerker-02",
+  "status": "draft",
+  "topic": "handwerker",
+  "title": "Der Wasserhahn tropft",
+  "level": "B2",
+  "goal_en": "Describe a dripping tap to a plumber, ask for a quote and find out who pays.",
+  "partner": { "name": "Herr Petrović", "role": "Sanitärbetrieb" },
+  "vocabulary": [
+    { "de": "der Wasserhahn", "en": "tap", "example": "Der Wasserhahn in der Küche tropft." },
+    { "de": "tropfen", "en": "to drip", "example": "Es tropft die ganze Nacht." },
+    { "de": "zudrehen", "en": "to turn off (a tap)", "example": "Ich habe den Hahn ganz zugedreht." },
+    { "de": "die Dichtung", "en": "seal, washer", "example": "Die Dichtung ist wahrscheinlich kaputt." },
+    { "de": "der Kostenvoranschlag", "en": "quote, cost estimate", "example": "Können Sie mir einen Kostenvoranschlag machen?" },
+    { "de": "die Anfahrt", "en": "travel (cost) to the customer", "example": "Die Anfahrt kostet 30 Euro." },
+    { "de": "die Kleinreparatur", "en": "minor repair", "example": "Kleinreparaturen zahlt oft der Mieter." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Sanitär Petrović, was kann ich für Sie tun?", "en": "Petrović Plumbing, what can I do for you?" },
+    {
+      "type": "user",
+      "correct": "Guten Tag, in meiner Küche tropft der Wasserhahn, auch wenn er ganz zugedreht ist.",
+      "wrong": [
+        "Guten Tag, in meine Küche tropft der Wasserhahn, auch wenn er ganz zugedreht ist.",
+        "Guten Tag, in meiner Küche tropft der Wasserhahn, auch wenn er ist ganz zugedreht."
+      ],
+      "note_en": "Location (where?) → dative: 'in meiner Küche'. After 'wenn' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Seit wann ist das so?", "en": "Since when has it been like this?" },
+    {
+      "type": "user",
+      "correct": "Seit ungefähr einer Woche, und es wird immer schlimmer.",
+      "wrong": ["Seit ungefähr eine Woche, und es wird immer schlimmer.", "Seit ungefähr einer Woche, und es wird immer schlimm."],
+      "note_en": "'seit' + dative: 'seit einer Woche'. 'immer schlimmer' = worse and worse (comparative)."
+    },
+    { "type": "partner", "de": "Wahrscheinlich ist die Dichtung kaputt. Das ist meistens keine große Sache.", "en": "The washer is probably broken. That's usually not a big deal." },
+    {
+      "type": "user",
+      "correct": "Können Sie mir vorher einen Kostenvoranschlag machen?",
+      "wrong": ["Können Sie mich vorher einen Kostenvoranschlag machen?", "Können Sie mir vorher ein Kostenvoranschlag machen?"],
+      "note_en": "Dative 'mir' (for me). 'der Kostenvoranschlag' → 'einen'."
+    },
+    { "type": "partner", "de": "Ungefähr 90 bis 120 Euro inklusive Anfahrt. Genaueres sehe ich vor Ort.", "en": "About 90 to 120 euros including travel. I'll know more on site." },
+    {
+      "type": "user",
+      "correct": "Das ist in Ordnung. Zahlt das eigentlich mein Vermieter oder ich?",
+      "wrong": ["Das ist in Ordnung. Zahlt das eigentlich mein Vermieter oder mich?", "Das ist in Ordnung. Zahlt das eigentlich meinen Vermieter oder ich?"],
+      "note_en": "The person who pays is the subject (nominative): 'mein Vermieter … oder ich'."
+    },
+    { "type": "partner", "de": "Kleinreparaturen zahlt oft der Mieter. Das steht meistens im Mietvertrag.", "en": "Tenants often pay for minor repairs. It's usually in the rental contract." },
+    {
+      "type": "user",
+      "correct": "Dann schaue ich heute Abend nach und melde mich morgen bei Ihnen.",
+      "wrong": ["Dann schaue ich heute Abend nach und melde mich morgen zu Ihnen.", "Dann ich schaue heute Abend nach und melde mich morgen bei Ihnen."],
+      "note_en": "'sich bei jemandem melden' = to get in touch with someone. After 'dann' the verb comes next."
+    }
+  ]
+}

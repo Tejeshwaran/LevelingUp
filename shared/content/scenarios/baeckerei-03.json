@@ -1,0 +1,66 @@
+{
+  "id": "baeckerei-03",
+  "status": "draft",
+  "topic": "baeckerei",
+  "title": "Nach Zutaten fragen",
+  "level": "C1",
+  "goal_en": "Explain a nut allergy, ask about ingredients and traces, and choose a safe alternative.",
+  "partner": { "name": "Frau Wagner", "role": "Verkäuferin in der Bäckerei" },
+  "vocabulary": [
+    { "de": "die Allergie", "en": "allergy", "example": "Ich habe eine Nussallergie." },
+    { "de": "enthalten", "en": "to contain, contained", "example": "In diesem Brot sind Nüsse enthalten." },
+    { "de": "die Spur", "en": "trace", "example": "Kann Spuren von Nüssen enthalten." },
+    { "de": "ausschließen", "en": "to rule out", "example": "Das können wir nicht ausschließen." },
+    { "de": "die Backstube", "en": "bakery kitchen", "example": "Alles wird in derselben Backstube gebacken." },
+    { "de": "verzichten auf (+ Akk.)", "en": "to do without", "example": "Heute verzichte ich auf Kuchen." },
+    { "de": "die Zutat", "en": "ingredient", "example": "Die Zutaten stehen auf der Packung." },
+    { "de": "abgepackt", "en": "packaged", "example": "Die abgepackten Kekse haben eine Zutatenliste." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Guten Tag, was darf ich Ihnen geben?", "en": "Hello, what can I get you?" },
+    {
+      "type": "user",
+      "correct": "Ich habe eine Nussallergie. Können Sie mir sagen, in welchen Broten Nüsse enthalten sind?",
+      "wrong": [
+        "Ich habe eine Nussallergie. Können Sie mir sagen, in welchen Broten Nüsse sind enthalten?",
+        "Ich habe eine Nussallergie. Können Sie mir sagen, in welche Broten Nüsse enthalten sind?"
+      ],
+      "note_en": "In an indirect question the verb goes to the end. 'in' + dative (where?): 'in welchen Broten'."
+    },
+    { "type": "partner", "de": "Im Walnussbrot natürlich, und im Müslibrötchen sind Haselnüsse.", "en": "In the walnut bread of course, and there are hazelnuts in the muesli roll." },
+    {
+      "type": "user",
+      "correct": "Und wie sieht es mit Spuren von Nüssen aus?",
+      "wrong": ["Und wie sieht es mit Spuren von Nüsse aus?", "Und wie sieht es von Spuren mit Nüssen aus?"],
+      "note_en": "Dative plural adds -n: 'von Nüssen'. The fixed phrase is 'Wie sieht es mit … aus?'"
+    },
+    { "type": "partner", "de": "Ehrlich gesagt können wir das nicht ausschließen, da alles in derselben Backstube hergestellt wird.", "en": "To be honest, we can't rule that out, since everything is made in the same bakery kitchen." },
+    {
+      "type": "user",
+      "correct": "Danke für Ihre Offenheit, dann verzichte ich heute lieber auf Brot.",
+      "wrong": ["Danke für Ihre Offenheit, dann verzichte ich heute lieber an Brot.", "Danke für Ihre Offenheit, dann verzichte ich heute lieber Brot."],
+      "note_en": "'verzichten auf' + accusative (to do without). The preposition can't be left out."
+    },
+    { "type": "partner", "de": "Das verstehe ich gut. Wir haben aber abgepackte Kekse mit genauer Zutatenliste.", "en": "I understand. But we have packaged biscuits with an exact list of ingredients." },
+    {
+      "type": "user",
+      "correct": "Das wäre eine gute Alternative, solange auf der Packung „nussfrei“ steht.",
+      "wrong": [
+        "Das wäre eine gute Alternative, solange steht auf der Packung „nussfrei“.",
+        "Das wäre eine gute Alternative, solange auf die Packung „nussfrei“ steht."
+      ],
+      "note_en": "After 'solange' the verb goes to the end. Location → dative: 'auf der Packung'."
+    },
+    { "type": "partner", "de": "Hier, schauen Sie selbst. Ganz unten steht der Hinweis.", "en": "Here, see for yourself. The note is at the very bottom." },
+    {
+      "type": "user",
+      "correct": "Perfekt, die nehme ich. Es ist toll, dass Sie sich so viel Zeit nehmen.",
+      "wrong": [
+        "Perfekt, die nehme ich. Es ist toll, dass Sie sich so viel Zeit nimmt.",
+        "Perfekt, die nehme ich. Es ist toll, dass Sie nehmen sich so viel Zeit."
+      ],
+      "note_en": "The verb agrees with 'Sie': 'nehmen'. After 'dass' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Gern, Allergien nehmen wir ernst. Kommen Sie gern wieder!", "en": "You're welcome, we take allergies seriously. Come again!" }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "restaurant-02",
+  "status": "draft",
+  "topic": "beschwerde-restaurant",
+  "title": "Lange Wartezeit und kaltes Essen",
+  "level": "B2",
+  "goal_en": "Complain calmly about a long wait and cold food, and agree on a fair solution.",
+  "partner": { "name": "Frau Novak", "role": "Kellnerin" },
+  "vocabulary": [
+    { "de": "die Hauptspeise", "en": "main course", "example": "Wir warten noch auf die Hauptspeisen." },
+    { "de": "viel los sein", "en": "to be very busy", "example": "Heute ist in der Küche viel los." },
+    { "de": "Bescheid geben", "en": "to let (someone) know", "example": "Bitte geben Sie uns Bescheid." },
+    { "de": "lauwarm", "en": "lukewarm", "example": "Die Suppe ist nur lauwarm." },
+    { "de": "von der Rechnung nehmen", "en": "to take off the bill", "example": "Wir nehmen das Getränk von der Rechnung." },
+    { "de": "die Geste", "en": "gesture", "example": "Das ist eine nette Geste." },
+    { "de": "das Verständnis", "en": "understanding", "example": "Danke für Ihr Verständnis." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Ist alles in Ordnung bei Ihnen?", "en": "Is everything all right here?" },
+    {
+      "type": "user",
+      "correct": "Leider nicht ganz. Wir warten schon seit vierzig Minuten auf unsere Hauptspeisen.",
+      "wrong": [
+        "Leider nicht ganz. Wir warten schon für vierzig Minuten auf unsere Hauptspeisen.",
+        "Leider nicht ganz. Wir warten schon seit vierzig Minuten für unsere Hauptspeisen."
+      ],
+      "note_en": "A time that continues until now = 'seit'. 'warten auf' + accusative."
+    },
+    { "type": "partner", "de": "Oh, das tut mir sehr leid. In der Küche ist heute sehr viel los.", "en": "Oh, I'm very sorry. The kitchen is very busy today." },
+    {
+      "type": "user",
+      "correct": "Das verstehe ich, aber es wäre schön gewesen, wenn uns jemand Bescheid gegeben hätte.",
+      "wrong": [
+        "Das verstehe ich, aber es wäre schön gewesen, wenn uns jemand Bescheid gegeben hat.",
+        "Das verstehe ich, aber es war schön gewesen, wenn uns jemand Bescheid gegeben hätte."
+      ],
+      "note_en": "An unreal wish about the past uses Konjunktiv II in both parts: 'es wäre schön gewesen, wenn … gegeben hätte'."
+    },
+    { "type": "partner", "de": "Da haben Sie völlig recht. Hier ist Ihr Essen, guten Appetit!", "en": "You're absolutely right. Here is your food, enjoy!" },
+    {
+      "type": "user",
+      "correct": "Danke. Entschuldigung, aber meine Suppe ist nur lauwarm.",
+      "wrong": ["Danke. Entschuldigung, aber mein Suppe ist nur lauwarm.", "Danke. Entschuldigung, aber meine Suppe hat nur lauwarm."],
+      "note_en": "'die Suppe' → 'meine Suppe'. A state is described with 'sein': 'die Suppe ist lauwarm'."
+    },
+    { "type": "partner", "de": "Das geht natürlich nicht. Soll ich sie Ihnen noch einmal warm machen?", "en": "That's not acceptable, of course. Shall I heat it up for you again?" },
+    {
+      "type": "user",
+      "correct": "Ja, bitte, und könnten Sie die Suppe dann von der Rechnung nehmen?",
+      "wrong": [
+        "Ja, bitte, und könnten Sie die Suppe dann von die Rechnung nehmen?",
+        "Ja, bitte, und könnten Sie die Suppe dann aus der Rechnung nehmen?"
+      ],
+      "note_en": "The phrase is 'von der Rechnung nehmen' (take off the bill) – 'von' + dative."
+    },
+    { "type": "partner", "de": "Selbstverständlich. Und als Entschuldigung bringe ich Ihnen gleich noch ein Dessert.", "en": "Of course. And as an apology I'll bring you a dessert as well." },
+    {
+      "type": "user",
+      "correct": "Das ist eine nette Geste, vielen Dank für Ihr Verständnis.",
+      "wrong": ["Das ist ein nette Geste, vielen Dank für Ihr Verständnis.", "Das ist eine nette Geste, vielen Dank für Ihren Verständnis."],
+      "note_en": "'die Geste' → 'eine nette Geste'. 'das Verständnis' is neuter → 'Ihr Verständnis'."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "personalerin-02",
+  "status": "draft",
+  "topic": "personalerin",
+  "title": "Rückruf: Details zur Stelle",
+  "level": "B2",
+  "goal_en": "Talk about what you liked in the job ad, your start date, your salary range and the next steps.",
+  "partner": { "name": "Laura Schulz", "role": "Recruiterin bei TalentHub" },
+  "vocabulary": [
+    { "de": "ansprechen", "en": "to appeal to", "example": "Die Aufgaben sprechen mich sehr an." },
+    { "de": "angestellt sein", "en": "to be employed", "example": "Ich bin zurzeit nicht angestellt." },
+    { "de": "weitergeben", "en": "to pass on", "example": "Ich gebe Ihre Unterlagen an den Kunden weiter." },
+    { "de": "der Aufgabenbereich", "en": "area of responsibility", "example": "Das hängt vom Aufgabenbereich ab." },
+    { "de": "die Bewerbungsrunde", "en": "interview round", "example": "Es gibt zwei Bewerbungsrunden." },
+    { "de": "die Fachabteilung", "en": "specialist department", "example": "Das zweite Gespräch ist mit der Fachabteilung." },
+    { "de": "vor Ort", "en": "on site", "example": "Das letzte Gespräch findet vor Ort statt." }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Hallo, hier ist noch mal Laura Schulz. Haben Sie die Stellenbeschreibung bekommen?", "en": "Hello, it's Laura Schulz again. Did you get the job description?" },
+    {
+      "type": "user",
+      "correct": "Ja, danke. Ich habe sie mir gestern Abend genau durchgelesen.",
+      "wrong": ["Ja, danke. Ich habe sie mich gestern Abend genau durchgelesen.", "Ja, danke. Ich habe sie mir gestern Abend genau durchgelest."],
+      "note_en": "'sich (Dat) etwas durchlesen' → 'ich habe sie mir durchgelesen'. The participle is 'durchgelesen'."
+    },
+    { "type": "partner", "de": "Was hat Sie am meisten angesprochen?", "en": "What appealed to you most?" },
+    {
+      "type": "user",
+      "correct": "Mich hat vor allem angesprochen, dass das Team mit echten Kundendaten arbeitet.",
+      "wrong": [
+        "Ich hat vor allem angesprochen, dass das Team mit echten Kundendaten arbeitet.",
+        "Mich hat vor allem angesprochen, dass das Team arbeitet mit echten Kundendaten."
+      ],
+      "note_en": "'Etwas spricht mich an' – you are the object (accusative 'mich'). After 'dass' the verb goes to the end."
+    },
+    { "type": "partner", "de": "Wie sieht es bei Ihnen mit der Kündigungsfrist aus?", "en": "What about your notice period?" },
+    {
+      "type": "user",
+      "correct": "Ich bin gerade nicht angestellt und könnte sofort anfangen.",
+      "wrong": ["Ich bin gerade nicht angestellt und könnte sofortig anfangen.", "Ich bin gerade arbeitslos, deshalb ich könnte sofort anfangen."],
+      "note_en": "'sofort' is the adverb ('sofortig' only goes before a noun). After 'deshalb' the verb comes next: 'deshalb könnte ich'."
+    },
+    { "type": "partner", "de": "Sehr gut. Welche Gehaltsvorstellung darf ich an den Kunden weitergeben?", "en": "Very good. What salary expectation may I pass on to the client?" },
+    {
+      "type": "user",
+      "correct": "Je nach Aufgabenbereich liegt meine Vorstellung zwischen 50.000 und 55.000 Euro brutto.",
+      "wrong": [
+        "Je nach Aufgabenbereich meine Vorstellung liegt zwischen 50.000 und 55.000 Euro brutto.",
+        "Je nach Aufgabenbereich liegt meine Vorstellung zwischen 50.000 bis 55.000 Euro brutto."
+      ],
+      "note_en": "'Je nach …' fills position 1, so the verb follows: 'liegt meine Vorstellung'. Use 'zwischen … und'."
+    },
+    { "type": "partner", "de": "Das ist realistisch. Haben Sie noch Fragen?", "en": "That is realistic. Do you have any more questions?" },
+    {
+      "type": "user",
+      "correct": "Ja, wie viele Bewerbungsrunden sind geplant?",
+      "wrong": ["Ja, wie viel Bewerbungsrunden sind geplant?", "Ja, wie viele Bewerbungsrunden geplant sind?"],
+      "note_en": "Countable plural → 'wie viele'. In a direct question the verb comes second: 'sind geplant'."
+    },
+    { "type": "partner", "de": "Zwei: ein Videocall mit der Fachabteilung und danach ein Termin vor Ort.", "en": "Two: a video call with the specialist department and then an appointment on site." },
+    {
+      "type": "user",
+      "correct": "Super, dann warte ich auf Ihre Einladung.",
+      "wrong": ["Super, dann warte ich für Ihre Einladung.", "Super, dann ich warte auf Ihre Einladung."],
+      "note_en": "'warten auf' + accusative. After 'dann' the verb comes next."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "supermarkt-02",
+  "status": "draft",
+  "topic": "supermarkt",
+  "title": "An der Kasse",
+  "level": "B2",
+  "goal_en": "Pay at the checkout, redeem a bottle-deposit receipt and point out a wrong price.",
+  "partner": { "name": "Frau Kowalski", "role": "Kassiererin" },
+  "vocabulary": [
+    { "de": "die Kundenkarte", "en": "loyalty card", "example": "Haben Sie eine Kundenkarte?" },
+    { "de": "das Lesegerät", "en": "card reader", "example": "Halten Sie die Karte ans Lesegerät." },
+    { "de": "das Pfand", "en": "bottle deposit", "example": "Auf die Flasche gibt es 25 Cent Pfand." },
+    { "de": "einlösen", "en": "to redeem", "example": "Ich möchte meinen Pfandbon einlösen." },
+    { "de": "im Angebot", "en": "on offer", "example": "Die Äpfel sind diese Woche im Angebot." },
+    { "de": "berechnen", "en": "to charge", "example": "Sie haben mir zu viel berechnet." },
+    { "de": "die Tüte", "en": "(shopping) bag", "example": "Brauchen Sie eine Tüte?" }
+  ],
+  "turns": [
+    { "type": "partner", "de": "Hallo! Sammeln Sie Punkte?", "en": "Hello! Do you collect points?" },
+    {
+      "type": "user",
+      "correct": "Nein, danke. Ich habe keine Kundenkarte.",
+      "wrong": ["Nein, danke. Ich habe keinen Kundenkarte.", "Nein, danke. Ich habe nicht eine Kundenkarte."],
+      "note_en": "'die Kundenkarte' → 'keine Kundenkarte'. Use 'kein/keine' to say you don't have a thing."
+    },
+    { "type": "partner", "de": "Das macht dann 23,80 Euro.", "en": "That's 23.80 euros then." },
+    {
+      "type": "user",
+      "correct": "Kann ich mit Karte zahlen?",
+      "wrong": ["Kann ich mit Karte zu zahlen?", "Kann ich bei Karte zahlen?"],
+      "note_en": "You pay 'mit Karte'. No 'zu' after modal verbs like 'kann'."
+    },
+    { "type": "partner", "de": "Ja, halten Sie die Karte einfach ans Lesegerät.", "en": "Yes, just hold the card to the reader." },
+    {
+      "type": "user",
+      "correct": "Entschuldigung, ich habe noch einen Pfandbon. Kann ich den hier einlösen?",
+      "wrong": [
+        "Entschuldigung, ich habe noch einen Pfandbon. Kann ich den hier lösen ein?",
+        "Entschuldigung, ich habe noch ein Pfandbon. Kann ich den hier einlösen?"
+      ],
+      "note_en": "'der Bon' → 'einen Pfandbon'. After 'kann', 'einlösen' stays together at the end."
+    },
+    { "type": "partner", "de": "Natürlich. Dann sind es nur noch 21,30 Euro.", "en": "Of course. Then it's only 21.30 euros." },
+    {
+      "type": "user",
+      "correct": "Ich glaube, die Äpfel waren im Angebot, aber sie wurden zum vollen Preis berechnet.",
+      "wrong": [
+        "Ich glaube, die Äpfel waren im Angebot, aber sie wurden zum vollen Preis berechnen.",
+        "Ich glaube, die Äpfel waren im Angebot, aber sie haben zum vollen Preis berechnet."
+      ],
+      "note_en": "Passive: 'wurden … berechnet' (werden + participle)."
+    },
+    { "type": "partner", "de": "Oh, Sie haben recht, ich korrigiere das. Möchten Sie den Kassenbon?", "en": "Oh, you're right, I'll correct it. Would you like the receipt?" },
+    {
+      "type": "user",
+      "correct": "Ja, bitte. Und könnte ich noch eine Tüte bekommen?",
+      "wrong": ["Ja, bitte. Und könnte ich noch ein Tüte bekommen?", "Ja, bitte. Und könnte ich noch eine Tüte bekomme?"],
+      "note_en": "'die Tüte' → 'eine'. After 'könnte' use the infinitive 'bekommen'."
+    }
+  ]
+}
