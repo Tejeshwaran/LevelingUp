@@ -49,6 +49,22 @@ interface ScenarioProgressDao {
 
 @Dao
 interface VocabDao {
+    /** "Due" means due today or earlier and not deleted (same as Srs.isDue). */
+    @Query("SELECT * FROM vocabulary_items WHERE deleted = 0 AND dueDate <= :date")
+    suspend fun due(date: String): List<VocabRow>
+
+    @Query("SELECT COUNT(*) FROM vocabulary_items WHERE deleted = 0 AND dueDate <= :date")
+    suspend fun dueCount(date: String): Int
+
+    @Query("SELECT COUNT(*) FROM vocabulary_items WHERE deleted = 0 AND dueDate <= :date")
+    fun observeDueCount(date: String): Flow<Int>
+
+    @Query("SELECT * FROM vocabulary_items WHERE deleted = 0 ORDER BY dueDate, createdAt, id")
+    fun observeAll(): Flow<List<VocabRow>>
+
+    @Query("SELECT * FROM vocabulary_items WHERE deleted = 0")
+    suspend fun all(): List<VocabRow>
+
     @Query("SELECT * FROM vocabulary_items WHERE id IN (:ids)") suspend fun getMany(ids: List<String>): List<VocabRow>
     @Query("SELECT * FROM vocabulary_items WHERE dirty = 1") suspend fun dirty(): List<VocabRow>
     @Upsert suspend fun upsert(items: List<VocabRow>)

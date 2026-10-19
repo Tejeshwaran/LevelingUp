@@ -1,5 +1,5 @@
-// Top of the screen tree: Login when logged out; otherwise the tabs (Mission, Practice) plus Settings, Permissions,
-// the QR scan page and the scenario player.
+// Top of the screen tree: Login when logged out; otherwise the tabs (Mission, Practice, Words) plus Settings,
+// Permissions, the QR scan page, the scenario player and the word review.
 package com.example.levelingup.ui.nav
 
 import androidx.compose.foundation.background
@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.RecordVoiceOver
+import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -41,7 +42,9 @@ import com.example.levelingup.ui.permissions.PermissionsScreen
 import com.example.levelingup.ui.player.PlayerScreen
 import com.example.levelingup.ui.practice.PracticeScreen
 import com.example.levelingup.ui.qr.ScanPanel
+import com.example.levelingup.ui.review.ReviewScreen
 import com.example.levelingup.ui.settings.SettingsScreen
+import com.example.levelingup.ui.words.WordsScreen
 import kotlinx.coroutines.flow.map
 
 private sealed interface Gate {
@@ -55,6 +58,7 @@ private data class Tab(val route: String, val label: String, val icon: ImageVect
 private val TABS = listOf(
     Tab("mission", "Mission", Icons.Outlined.CheckCircle),
     Tab("practice", "Practice", Icons.Outlined.RecordVoiceOver),
+    Tab("words", "Words", Icons.Outlined.Style),
 )
 
 @Composable
@@ -105,10 +109,13 @@ private fun LoggedInNav(userId: String) {
                     onOpenPermissions = { nav.navigate("permissions") },
                     onScanQr = { nav.navigate("scan") },
                     onPractice = { nav.openTab("practice") },
+                    onReview = { nav.navigate("review") },
                 )
             }
             composable("practice") { PracticeScreen(onOpen = { id -> nav.navigate("player/$id") }) }
             composable("player/{scenarioId}") { PlayerScreen(onClose = { nav.popBackStack() }) }
+            composable("words") { WordsScreen(onReview = { nav.navigate("review") }) }
+            composable("review") { ReviewScreen(onClose = { nav.popBackStack() }) }
             composable("settings") { SettingsScreen(onBack = { nav.popBackStack() }, onOpenPermissions = { nav.navigate("permissions") }) }
             composable("permissions") { PermissionsScreen(onBack = { nav.popBackStack() }) }
             composable("scan") {

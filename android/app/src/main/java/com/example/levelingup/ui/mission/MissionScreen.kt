@@ -64,6 +64,7 @@ fun MissionScreen(
     onOpenPermissions: () -> Unit,
     onScanQr: () -> Unit,
     onPractice: () -> Unit,
+    onReview: () -> Unit,
     vm: MissionViewModel = hiltViewModel(),
 ) {
     val s by vm.state.collectAsStateWithLifecycle()
@@ -114,7 +115,7 @@ fun MissionScreen(
                 }
             }
             items(m?.tasks.orEmpty(), key = { it.id }) { task ->
-                MissionTask(task, s, vm, onScanQr, onPractice)
+                MissionTask(task, s, vm, onScanQr, onPractice, onReview)
             }
             item { AddTaskField(onAdd = vm::add) }
             if (BuildConfig.DEBUG) {
@@ -151,7 +152,7 @@ private fun Progress(done: Int, total: Int, complete: Boolean, unlock: String) {
 
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-private fun MissionTask(task: TaskRow, s: MissionUi, vm: MissionViewModel, onScanQr: () -> Unit, onPractice: () -> Unit) {
+private fun MissionTask(task: TaskRow, s: MissionUi, vm: MissionViewModel, onScanQr: () -> Unit, onPractice: () -> Unit, onReview: () -> Unit) {
     val debugPress: (() -> Unit)? = if (BuildConfig.DEBUG) ({ vm.debugToggle(task) }) else null
     val pickedKind = s.mission?.day?.productiveKind
     when (task.kind) {
@@ -161,7 +162,14 @@ private fun MissionTask(task: TaskRow, s: MissionUi, vm: MissionViewModel, onSca
         TaskKinds.GERMAN -> TaskRow(task, "Ticks when you finish one Unterwegs scenario", onToggle = {}, onLongPress = debugPress) {
             Button(onClick = onPractice, modifier = Modifier.padding(top = 8.dp, start = 42.dp)) { Text("Practice now") }
         }
-        TaskKinds.VOCAB -> TaskRow(task, "Ticks when you finish today's word review (coming soon)", onToggle = {}, onLongPress = debugPress)
+        TaskKinds.VOCAB -> TaskRow(
+            task,
+            if (s.dueWords > 0) "Ticks when you finish one word review (${s.dueWords} words due)" else "No words due today, so it ticks by itself",
+            onToggle = {},
+            onLongPress = debugPress,
+        ) {
+            if (s.dueWords > 0) Button(onClick = onReview, modifier = Modifier.padding(top = 8.dp, start = 42.dp)) { Text("Review now") }
+        }
         TaskKinds.PRODUCTIVE -> TaskRow(
             task,
             if (pickedKind == null) "Pick one first:" else "Tap when it's done",

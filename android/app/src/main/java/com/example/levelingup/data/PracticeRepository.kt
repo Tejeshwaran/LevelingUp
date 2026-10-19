@@ -9,7 +9,7 @@ import com.example.levelingup.data.db.ScenarioProgressRow
 import com.example.levelingup.data.db.VocabRow
 import com.example.levelingup.di.Clock
 import com.example.levelingup.domain.Ids
-import com.example.levelingup.domain.Rules
+import com.example.levelingup.domain.Srs
 import com.example.levelingup.domain.TaskKinds
 import com.example.levelingup.sync.SyncScheduler
 import kotlinx.coroutines.flow.Flow
@@ -25,7 +25,7 @@ data class FinishResult(val correct: Int, val total: Int, val newWords: List<Str
 class PracticeRepository @Inject constructor(
     private val db: AppDatabase,
     private val ids: Ids,
-    private val rules: Rules,
+    private val srs: Srs,
     private val store: SessionStore,
     private val missions: MissionRepository,
     private val sync: SyncScheduler,
@@ -61,7 +61,7 @@ class PracticeRepository @Inject constructor(
                 val words = s.vocabulary.map { v ->
                     VocabRow(
                         id = ids.vocab(userId, v.de), german = v.de, english = v.en, example = v.example, stage = 0,
-                        dueDate = today.plusDays(rules.srs_intervals_days.first().toLong()).toString(),
+                        dueDate = srs.firstDue(today).toString(),
                         lastReviewedAt = null, sourceScenarioId = s.id, createdAt = now, updatedAt = now, deleted = false, dirty = true,
                     )
                 }

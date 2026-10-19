@@ -118,6 +118,10 @@ fun SettingsScreen(onBack: () -> Unit, onOpenPermissions: () -> Unit, vm: Settin
                         OutlinedButton(onClick = vm::debugStopLock, enabled = s.debugLockOn) { Text("Stop test lock") }
                     }
                 }
+                Section("Word review test (debug only)") {
+                    Text("Makes every word due today and unticks the word review, so you can try a review now.")
+                    OutlinedButton(onClick = vm::debugWordsDueNow) { Text("Make all words due now") }
+                }
             }
 
             Section("Unlock") {

@@ -11,6 +11,7 @@ import com.example.levelingup.domain.MissionConfig
 import com.example.levelingup.domain.MissionRules
 import com.example.levelingup.domain.Rules
 import com.example.levelingup.domain.SharedConfig
+import com.example.levelingup.domain.Srs
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -67,6 +68,9 @@ object AppModule {
 
     @Provides @Singleton
     fun missionRules(config: MissionConfig, ids: Ids): MissionRules = MissionRules(config, ids)
+
+    @Provides @Singleton
+    fun srs(rules: Rules): Srs = Srs(rules.srs_intervals_days, rules.review_session_max)
 
     @Provides @Singleton
     fun clock(): Clock = Clock { System.currentTimeMillis() }

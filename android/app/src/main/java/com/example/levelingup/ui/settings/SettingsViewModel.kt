@@ -10,6 +10,7 @@ import com.example.levelingup.alarm.AlarmActivity
 import com.example.levelingup.alarm.AlarmScheduler
 import com.example.levelingup.alarm.AlarmService
 import com.example.levelingup.alarm.AlarmState
+import com.example.levelingup.data.ReviewRepository
 import com.example.levelingup.data.auth.AuthRepository
 import com.example.levelingup.data.auth.SessionStore
 import com.example.levelingup.data.db.AppDatabase
@@ -57,6 +58,7 @@ class SettingsViewModel @Inject constructor(
     private val engine: SyncEngine,
     private val auth: AuthRepository,
     private val lock: LockController,
+    private val reviews: ReviewRepository,
 ) : ViewModel() {
     private val message = MutableStateFlow<String?>(null)
     private val nextAlarm = MutableStateFlow<ZonedDateTime?>(null)
@@ -158,5 +160,12 @@ class SettingsViewModel @Inject constructor(
         if (!BuildConfig.DEBUG) return@launch
         store.setDebugLockDate(null)
         lock.refresh()
+    }
+
+    /** Debug builds only: every word becomes due today and the word review is unticked, to try a review now. */
+    fun debugWordsDueNow() = viewModelScope.launch {
+        if (!BuildConfig.DEBUG) return@launch
+        reviews.debugMakeAllDue(reviews.today())
+        message.value = "All words are due now. Open the Words tab."
     }
 }

@@ -9,7 +9,7 @@ No AI, no ads, no feeds, nothing to buy. German practice works offline.
 
 The full plan is in [PLAN.md](PLAN.md).
 
-## What works now (milestones a to d)
+## What works now (milestones a to e)
 
 **Server**
 - Runs on your laptop. You don't need to own a server: it is just a program on your PC.
@@ -48,7 +48,7 @@ The full plan is in [PLAN.md](PLAN.md).
 - In a dialogue, the other person speaks German out loud (the phone's text-to-speech voice). Tap **Show English** to see the meaning. Tap the speaker to hear a line again.
 - On your turn, pick 1 of 3 answers. Or tap the **mic** and say the answer in German.
 - After each answer you see "Richtig!" or "Not quite.", the correct line, and a short English tip.
-- At the end you see your score and the new words. The words go to your word list for review (milestone e).
+- At the end you see your score and the new words. The words go to your deck in the **Words** tab.
 - Finishing **one** dialogue ticks the mission task **"German practice"**. The Mission screen has a **Practice now** button for it.
 - All of this works **offline**. The dialogues are inside the app.
 
@@ -57,7 +57,18 @@ The full plan is in [PLAN.md](PLAN.md).
 - The mic needs the **German offline speech pack**. If the app shows **Download German speech recognition**, tap it. Without it, just tap the answers.
 - If the mic heard you wrong, tap **I said it right**. It counts as correct.
 
-Not built yet: word review (e), the Windows app (f), XP (g), update banners (h).
+**Word review** (Android)
+- The **Words** tab shows your deck: how many words are due today, and when each word comes back.
+- A word comes back after **1 day**, then **3**, **7** and **14** days. After that, every 14 days. This is called spaced repetition: you see a word again just before you would forget it.
+- **Start review** shows one card at a time: first the German word, then tap **Show the meaning** to see the English and an example. Then tap **Knew it** or **Missed it**.
+- **Knew it**: the word moves one step further (3, 7, then 14 days). **Missed it**: the word comes back tomorrow.
+- One review has at most **10 words**. If more are due, the rest wait. You can tap **Review more**.
+- Finishing one review ticks mission task 4, **"Review due vocabulary"**. The Mission screen has a **Review now** button for it.
+- On a day with **no words due** (for example your first day), task 4 ticks by itself. Otherwise you could never finish the mission.
+- Every answer is saved at once. If you close the review early, you lose nothing, but task 4 is not ticked yet.
+- Works offline. The review dates sync to the server. The Windows app (milestone f) will use the same rules, so both compute the same dates.
+
+Not built yet: the Windows app (f), XP (g), update banners (h).
 
 ## Folders
 
@@ -93,7 +104,12 @@ Double-click **`start-server.bat`** in the main folder.
 - Open another app, for example Settings or Chrome: the lock page covers it. The phone, clock and camera apps still open.
 - To end it: finish the mission, or use the **Emergency exit**. Settings → **Stop test lock** also ends a test lock.
 
-The debug buttons ("Simulate scan", "Ring in 1 minute", "Start the lock now", long-press to tick any task) exist only in test builds. The APK you put on your phone later won't have them.
+**Try the word review in the emulator:**
+- Finish one scenario in the Practice tab. Its words go to your deck, due tomorrow.
+- So you don't have to wait a day: Settings → **Make all words due now (debug only)**. Task 4 unticks.
+- Mission → **Review now**, or the Words tab → **Start review**. Answer every card. Task 4 ticks.
+
+The debug buttons ("Simulate scan", "Ring in 1 minute", "Start the lock now", "Make all words due now", long-press to tick any task) exist only in test builds. The APK you put on your phone later won't have them.
 
 **On your real phone:**
 - Settings → Your QR code → **Share to print**. Print it, stick it in the kitchen, then use "Test the alarm now".

@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.levelingup.BuildConfig
 import com.example.levelingup.data.MissionRepository
 import com.example.levelingup.data.MissionState
+import com.example.levelingup.data.ReviewRepository
 import com.example.levelingup.data.db.TaskRow
 import com.example.levelingup.data.settings.SettingsStore
 import com.example.levelingup.domain.MissionRules
@@ -30,6 +31,8 @@ data class MissionUi(
     val lock: LockStatus = LockStatus(),
     val minUnlockTime: String = "07:00",
     val productiveKinds: List<ProductiveKind> = emptyList(),
+    /** Words due for review today (task 4). */
+    val dueWords: Int = 0,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -40,12 +43,13 @@ class MissionViewModel @Inject constructor(
     settings: SettingsStore,
     private val sync: SyncScheduler,
     lock: LockController,
+    reviews: ReviewRepository,
 ) : ViewModel() {
     private val date = MutableStateFlow(repo.today())
 
     val state: StateFlow<MissionUi> =
-        combine(date.flatMapLatest { repo.observe(it) }, settings.settings, lock.status) { m, s, l ->
-            MissionUi(m, l, s.minUnlockTime, rules.productiveKinds)
+        combine(date.flatMapLatest { repo.observe(it) }, settings.settings, lock.status, date.flatMapLatest { reviews.observeDueCount(it) }) { m, s, l, due ->
+            MissionUi(m, l, s.minUnlockTime, rules.productiveKinds, due)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MissionUi())
 
     /** Called when the screen shows. Catches a new day if the app stayed open past midnight. */

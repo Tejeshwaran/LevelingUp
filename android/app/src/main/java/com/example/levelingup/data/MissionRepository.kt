@@ -50,7 +50,16 @@ class MissionRepository @Inject constructor(
             val missing = tasks.filter { it.id !in existing }
             if (missing.isNotEmpty()) db.tasks().upsert(missing.map { it.copy(dirty = true) })
         }
+        tickReviewIfNothingDue(date)
         return true
+    }
+
+    /** Task 4 ticks itself on a day with no words due (for example day 1). Otherwise the mission could never be complete. */
+    private suspend fun tickReviewIfNothingDue(date: String) {
+        if (db.vocab().dueCount(date) > 0) return
+        val task = db.tasks().getDay(date).firstOrNull { it.kind == TaskKinds.VOCAB && !it.deleted } ?: return
+        if (task.done) return
+        change(date) { listOf(rules.setDone(task, true, clock.now())) }
     }
 
     /** Reads the task fresh from the database, so a stale copy on screen can't undo another change. */
