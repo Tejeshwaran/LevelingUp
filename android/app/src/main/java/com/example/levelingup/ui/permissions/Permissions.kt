@@ -1,17 +1,19 @@
-// Which permissions the alarm needs, whether each is granted, and how to ask (a dialog or a system settings page).
-// Milestone c adds Accessibility and battery optimisation for the lock.
+// Which permissions the alarm and the lock need, whether each is granted, and how to ask (a dialog or a system settings page).
 package com.example.levelingup.ui.permissions
 
 import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.PowerManager
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import com.example.levelingup.lock.LockAccessibilityService
 
 enum class Need(val title: String, val why: String) {
     NOTIFICATIONS(
@@ -30,6 +32,16 @@ enum class Need(val title: String, val why: String) {
         "Camera",
         "Reads your printed QR code to stop the alarm. No photo is saved and nothing leaves the phone.",
     ),
+    ACCESSIBILITY(
+        "Accessibility (for the lock)",
+        "Lets the lock see which app you open in the morning, so it can cover blocked apps. It reads no screen content " +
+            "and sends nothing anywhere. In the list, open \"Downloaded apps\" → Leveling Up → turn it on. If Android says " +
+            "\"Restricted setting\": open App info for Leveling Up → ⋮ menu → \"Allow restricted settings\", then try again.",
+    ),
+    BATTERY(
+        "No battery limits",
+        "Stops Android from pausing the lock and the alarm to save battery.",
+    ),
 }
 
 object Permissions {
@@ -39,7 +51,7 @@ object Permissions {
             Need.NOTIFICATIONS -> Build.VERSION.SDK_INT >= 33
             Need.FULL_SCREEN -> Build.VERSION.SDK_INT >= 34
             Need.EXACT_ALARM -> Build.VERSION.SDK_INT >= 31
-            Need.CAMERA -> true
+            Need.CAMERA, Need.ACCESSIBILITY, Need.BATTERY -> true
         }
     }
 
@@ -48,6 +60,15 @@ object Permissions {
         Need.FULL_SCREEN -> Build.VERSION.SDK_INT < 34 || context.getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
         Need.EXACT_ALARM -> Build.VERSION.SDK_INT < 31 || context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
         Need.CAMERA -> has(context, Manifest.permission.CAMERA)
+        Need.ACCESSIBILITY -> accessibilityOn(context)
+        Need.BATTERY -> context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName)
+    }
+
+    /** Is our lock service switched on in Android's accessibility settings? */
+    fun accessibilityOn(context: Context): Boolean {
+        val me = ComponentName(context, LockAccessibilityService::class.java).flattenToString()
+        val on = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
+        return on.split(':').any { it.equals(me, ignoreCase = true) }
     }
 
     fun missing(context: Context): List<Need> = applicable().filterNot { granted(context, it) }
@@ -65,6 +86,8 @@ object Permissions {
         return when {
             need == Need.FULL_SCREEN && Build.VERSION.SDK_INT >= 34 -> Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, pkg)
             need == Need.EXACT_ALARM && Build.VERSION.SDK_INT >= 31 -> Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, pkg)
+            need == Need.ACCESSIBILITY -> Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+            need == Need.BATTERY -> @Suppress("BatteryLife") Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg)
             else -> Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg)
         }.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }

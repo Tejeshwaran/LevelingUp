@@ -120,7 +120,7 @@ My defaults (tell me if you want different):
 
 ## 5. Lock rules (Android) — please check this section carefully
 
-**Starts:** at wake time.
+**Starts:** at wake time, on the days the alarm is on (the lock follows the alarm settings).
 **Ends:** only when BOTH are true:
 1. the time is at least the minimum unlock time (default 07:00), **and**
 2. the morning mission is complete (tasks 1–5).
@@ -139,6 +139,9 @@ My defaults (tell me if you want different):
 - 1 per day (setting, default 1).
 - You type a German sentence shown from an offline list (`/shared/content/emergency-sentences.json`). Pasting is turned off. Spaces and capital letters must match.
 - Every use is saved as a `lock_event` and shows in the Windows app ("Emergency exits this week").
+
+**Added while building (milestone c), to keep the rules from being bypassed:**
+- While the lock is on, the app's alarm, unlock time, QR code and log-out settings are frozen.
 
 **Decided with you (2026-10-18):**
 - **Mission never finished:** each day's lock ends at **midnight** at the latest. The next lock starts at the next wake time.

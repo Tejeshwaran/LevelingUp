@@ -15,6 +15,7 @@ import com.example.levelingup.data.auth.SessionStore
 import com.example.levelingup.data.db.AppDatabase
 import com.example.levelingup.data.settings.AppSettings
 import com.example.levelingup.data.settings.SettingsStore
+import com.example.levelingup.lock.LockController
 import com.example.levelingup.sync.SyncEngine
 import com.example.levelingup.sync.SyncResult
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -34,6 +35,9 @@ data class SettingsUi(
     val settings: AppSettings? = null,
     val nextAlarm: ZonedDateTime? = null,
     val ringing: Boolean = false,
+    /** While the morning lock is on, alarm, unlock and QR settings and log out are frozen. */
+    val locked: Boolean = false,
+    val debugLockOn: Boolean = false,
     val lastSyncAt: Long? = null,
     val unsynced: Int = 0,
     val message: String? = null,
@@ -52,6 +56,7 @@ class SettingsViewModel @Inject constructor(
     private val scheduler: AlarmScheduler,
     private val engine: SyncEngine,
     private val auth: AuthRepository,
+    private val lock: LockController,
 ) : ViewModel() {
     private val message = MutableStateFlow<String?>(null)
     private val nextAlarm = MutableStateFlow<ZonedDateTime?>(null)
@@ -61,6 +66,7 @@ class SettingsViewModel @Inject constructor(
     val state: StateFlow<SettingsUi> = combine(session.session, store.settings, nextAlarm, AlarmState.ringing, sync) { s, set, next, ring, sy ->
         SettingsUi(email = s?.email ?: "", settings = set, nextAlarm = next, ringing = ring, lastSyncAt = sy.last, unsynced = sy.dirty)
     }.combine(message) { ui, msg -> ui.copy(message = msg) }
+        .combine(lock.status) { ui, st -> ui.copy(locked = st.locked, debugLockOn = ui.settings?.debugLockDate == st.date) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUi())
 
     init {
@@ -70,9 +76,18 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    /** Settings that could end the lock early can't change while it is on. */
+    private fun frozen(): Boolean {
+        if (!lock.status.value.locked) return false
+        message.value = "This can't change during the morning lock. Finish your mission first."
+        return true
+    }
+
     private fun changeAlarm(block: suspend () -> Unit) = viewModelScope.launch {
+        if (frozen()) return@launch
         block()
         nextAlarm.value = scheduler.schedule()
+        lock.refresh()
     }
 
     fun setAlarmEnabled(on: Boolean) = changeAlarm { store.setAlarmEnabled(on) }
@@ -81,7 +96,11 @@ class SettingsViewModel @Inject constructor(
         val days = store.current().alarmDays
         store.setAlarmDays(if (day in days) days - day else days + day)
     }
-    fun setMinUnlockTime(hhmm: String) = viewModelScope.launch { store.setMinUnlockTime(hhmm) }
+    fun setMinUnlockTime(hhmm: String) = viewModelScope.launch {
+        if (frozen()) return@launch
+        store.setMinUnlockTime(hhmm)
+        lock.refresh()
+    }
 
     /** A new QR code means printing a new one. Not allowed while the alarm rings (no escape that way). */
     fun newQrCode() = viewModelScope.launch {
@@ -89,6 +108,7 @@ class SettingsViewModel @Inject constructor(
             message.value = "You can't change the QR code while the alarm is ringing."
             return@launch
         }
+        if (frozen()) return@launch
         store.setQrValue(SettingsStore.newQrValue())
         message.value = "New QR code made. Print it again: the old one no longer works."
     }
@@ -120,5 +140,23 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    fun logout() = viewModelScope.launch { auth.logout() }
+    fun logout() = viewModelScope.launch {
+        if (frozen()) return@launch
+        auth.logout()
+    }
+
+    /** Debug builds only: starts today's lock now, whatever the time, to test it. Finish the mission or use the exit to end it. */
+    fun debugStartLock() = viewModelScope.launch {
+        if (!BuildConfig.DEBUG) return@launch
+        store.setDebugLockDate(java.time.LocalDate.now().toString())
+        lock.refresh()
+        message.value = "Test lock is on for today. Open another app to see it."
+    }
+
+    /** Debug builds only: turns the test lock off again. */
+    fun debugStopLock() = viewModelScope.launch {
+        if (!BuildConfig.DEBUG) return@launch
+        store.setDebugLockDate(null)
+        lock.refresh()
+    }
 }

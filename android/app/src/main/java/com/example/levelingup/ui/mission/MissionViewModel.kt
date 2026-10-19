@@ -11,6 +11,8 @@ import com.example.levelingup.data.settings.SettingsStore
 import com.example.levelingup.domain.MissionRules
 import com.example.levelingup.domain.ProductiveKind
 import com.example.levelingup.domain.TaskKinds
+import com.example.levelingup.lock.LockController
+import com.example.levelingup.lock.LockStatus
 import com.example.levelingup.sync.SyncScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -25,6 +27,7 @@ import javax.inject.Inject
 
 data class MissionUi(
     val mission: MissionState? = null,
+    val lock: LockStatus = LockStatus(),
     val minUnlockTime: String = "07:00",
     val productiveKinds: List<ProductiveKind> = emptyList(),
 )
@@ -36,12 +39,13 @@ class MissionViewModel @Inject constructor(
     private val rules: MissionRules,
     settings: SettingsStore,
     private val sync: SyncScheduler,
+    lock: LockController,
 ) : ViewModel() {
     private val date = MutableStateFlow(repo.today())
 
     val state: StateFlow<MissionUi> =
-        combine(date.flatMapLatest { repo.observe(it) }, settings.settings) { m, s ->
-            MissionUi(m, s.minUnlockTime, rules.productiveKinds)
+        combine(date.flatMapLatest { repo.observe(it) }, settings.settings, lock.status) { m, s, l ->
+            MissionUi(m, l, s.minUnlockTime, rules.productiveKinds)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MissionUi())
 
     /** Called when the screen shows. Catches a new day if the app stayed open past midnight. */

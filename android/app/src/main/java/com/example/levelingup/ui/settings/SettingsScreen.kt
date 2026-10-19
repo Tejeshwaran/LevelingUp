@@ -74,6 +74,12 @@ fun SettingsScreen(onBack: () -> Unit, onOpenPermissions: () -> Unit, vm: Settin
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             s.message?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
+            if (s.locked) {
+                Text(
+                    "The morning lock is on. Alarm, unlock and QR settings are frozen until it ends.",
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
 
             Section("Wake-up alarm") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -102,6 +108,16 @@ fun SettingsScreen(onBack: () -> Unit, onOpenPermissions: () -> Unit, vm: Settin
                     OutlinedButton(onClick = vm::debugRingInOneMinute, enabled = !s.ringing) { Text("Ring in 1 minute (debug only)") }
                 }
                 Text("It rings like the real one. Scan your QR code to stop it.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+
+            if (com.example.levelingup.BuildConfig.DEBUG) {
+                Section("Lock test (debug only)") {
+                    Text("Starts today's lock now, whatever the time. It ends when the mission is done (after the unlock time) or with the emergency exit.")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = vm::debugStartLock, enabled = !s.debugLockOn) { Text("Start the lock now") }
+                        OutlinedButton(onClick = vm::debugStopLock, enabled = s.debugLockOn) { Text("Stop test lock") }
+                    }
+                }
             }
 
             Section("Unlock") {

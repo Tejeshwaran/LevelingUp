@@ -9,7 +9,7 @@ No AI, no ads, no feeds, nothing to buy. German practice works offline.
 
 The full plan is in [PLAN.md](PLAN.md).
 
-## What works now (milestones a and b)
+## What works now (milestones a, b and c)
 
 **Server**
 - Runs on your laptop. You don't need to own a server: it is just a program on your PC.
@@ -28,7 +28,21 @@ The full plan is in [PLAN.md](PLAN.md).
 - After a phone restart the alarm is booked again. If it was ringing, it rings again.
 - Works **offline**. Changes go to the server when the internet comes back.
 
-Not built yet: the lock itself (milestone c), German scenarios in the app (d), word review (e), the Windows app (f), XP (g), update banners (h).
+**Morning lock** (Android)
+- Starts at your wake time, on the days the alarm is on.
+- Ends when **both** are true: the time is at least your earliest unlock time (default 07:00) **and** all 5 mission tasks are done.
+- Ends at **midnight** at the latest. The next lock starts at the next wake time.
+- While locked, these still open: **WhatsApp, the phone app, emergency calls, the clock, the camera, and Leveling Up**.
+- Everything else gets covered by the lock page, including **Android Settings**, the home screen, the Play Store and the uninstall screen.
+- The lock page shows the unlock rule, today's mission, **Open my mission**, **Emergency call**, and **Emergency exit**.
+- **Emergency exit**: 1 per day. You type a German sentence by hand (pasting is off). It ends the lock for the rest of the day and stops the alarm if it rings. It is logged and synced (the Windows app will show it).
+- During the lock, the app's alarm, unlock, QR and log-out settings are frozen.
+- After a phone restart the lock comes back by itself.
+- Everything is decided on the phone. No internet needed.
+
+**If something ever goes wrong:** restart the phone in **Safe Mode** (hold the power-off button on your phone's screen, then tap "Safe mode"). Safe Mode turns off all downloaded apps, including this lock. Restart normally to leave Safe Mode.
+
+Not built yet: German scenarios in the app (d), word review (e), the Windows app (f), XP (g), update banners (h).
 
 ## Folders
 
@@ -57,9 +71,18 @@ Double-click **`start-server.bat`** in the main folder.
 - Tap **Simulate scan (debug only)**. The alarm stops and task 1 ticks.
 - Or Settings → **Ring in 1 minute (debug only)**, then turn the emulator screen off and wait.
 
-The debug buttons ("Simulate scan", "Ring in 1 minute", long-press to tick any task) exist only in test builds. The APK you put on your phone later won't have them.
+**Try the lock in the emulator:**
+- Allow every permission on the permissions screen. For **Accessibility**: in the list, open "Downloaded apps" → "Leveling Up morning lock" → turn it on → Allow.
+- Untick a task (for example water), so the mission is not done.
+- Settings → **Start the lock now (debug only)**.
+- Open another app, for example Settings or Chrome: the lock page covers it. The phone, clock and camera apps still open.
+- To end it: finish the mission, or use the **Emergency exit**. Settings → **Stop test lock** also ends a test lock.
 
-**On your real phone:** Settings → Your QR code → **Share to print**. Print it, stick it in the kitchen, then use "Test the alarm now".
+The debug buttons ("Simulate scan", "Ring in 1 minute", "Start the lock now", long-press to tick any task) exist only in test builds. The APK you put on your phone later won't have them.
+
+**On your real phone:**
+- Settings → Your QR code → **Share to print**. Print it, stick it in the kitchen, then use "Test the alarm now".
+- Accessibility for an app you install yourself may say **"Restricted setting"**. Then open the phone's Settings → Apps → Leveling Up → ⋮ (top right) → **Allow restricted settings**, and turn it on again.
 
 ## Run the server by hand (optional)
 

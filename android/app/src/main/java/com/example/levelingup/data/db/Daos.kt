@@ -60,6 +60,12 @@ interface LockEventDao {
     @Query("SELECT * FROM lock_events WHERE date = :date AND deleted = 0 ORDER BY at")
     suspend fun forDay(date: String): List<LockEventRow>
 
+    @Query("SELECT COUNT(*) FROM lock_events WHERE date = :date AND type = :type AND deleted = 0")
+    fun observeCount(date: String, type: String): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM lock_events WHERE date = :date AND type = :type AND deleted = 0")
+    suspend fun count(date: String, type: String): Int
+
     @Query("SELECT * FROM lock_events WHERE id IN (:ids)") suspend fun getMany(ids: List<String>): List<LockEventRow>
     @Query("SELECT * FROM lock_events WHERE dirty = 1") suspend fun dirty(): List<LockEventRow>
     @Upsert suspend fun upsert(items: List<LockEventRow>)

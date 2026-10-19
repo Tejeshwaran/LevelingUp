@@ -91,12 +91,20 @@ fun MissionScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item { Progress(m?.requiredDone ?: 0, m?.requiredTotal ?: 5, m?.complete == true, s.minUnlockTime) }
+            if (s.lock.locked) {
+                item {
+                    Text(
+                        "🔒 Morning lock is on. WhatsApp, phone, clock and camera still work.",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
             if (missingPermissions.isNotEmpty()) {
                 item {
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
                         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                "The alarm needs ${missingPermissions.size} permission(s) to work.",
+                                "The alarm and lock need ${missingPermissions.size} permission(s) to work.",
                                 color = MaterialTheme.colorScheme.onErrorContainer, modifier = Modifier.weight(1f),
                             )
                             TextButton(onClick = onOpenPermissions) { Text("Fix") }

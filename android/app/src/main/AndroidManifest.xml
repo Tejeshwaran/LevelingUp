@@ -18,6 +18,28 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Morning lock: a foreground service keeps it alive; battery exemption so Android doesn't pause it. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Find the phone, clock, camera and home-screen apps, so the lock knows which ones to allow. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SHOW_ALARMS" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <package android:name="com.whatsapp" />
+    </queries>
+
     <!-- Read the printed QR code (on the phone; no photo is saved). -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
@@ -54,6 +76,39 @@
             android:showWhenLocked="true"
             android:turnScreenOn="true"
             tools:targetApi="27" />
+
+        <!-- The lock page over blocked apps: its own task, not in the recent-apps list. -->
+        <activity
+            android:name=".lock.LockActivity"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:taskAffinity="com.example.levelingup.lock"
+            android:excludeFromRecents="true"
+            android:noHistory="false" />
+
+        <!-- Keeps the lock alive while it is on. specialUse: a self-chosen morning app lock. -->
+        <service
+            android:name=".lock.LockService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Self-chosen morning focus lock: keeps the lock active until the user's morning tasks are done." />
+        </service>
+
+        <!-- Sees which app comes to the front during the lock. Reads no screen content. -->
+        <service
+            android:name=".lock.LockAccessibilityService"
+            android:exported="false"
+            android:label="@string/accessibility_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
 
         <service
             android:name=".alarm.AlarmService"

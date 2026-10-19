@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Text shown by Android itself (launcher name). Screen text lives in the Compose code. -->
+<!-- Text shown by Android itself (launcher name, accessibility settings). Screen text lives in the Compose code. -->
 <resources>
     <string name="app_name">Leveling Up</string>
+    <string name="accessibility_label">Leveling Up morning lock</string>
+    <string name="accessibility_description">Lets the morning lock see which app you open, so it can cover blocked apps until your morning mission is done. It reads no screen content and sends nothing anywhere.</string>
 </resources>

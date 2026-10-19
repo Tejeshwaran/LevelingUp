@@ -26,6 +26,8 @@ data class AppSettings(
     val minUnlockTime: String,
     /** The text inside the printed QR code. Empty until first read. */
     val qrValue: String,
+    /** Debug builds only: the lock window counts as started on this date. */
+    val debugLockDate: String? = null,
 )
 
 @Singleton
@@ -39,6 +41,7 @@ class SettingsStore @Inject constructor(
         val alarmDays = stringSetPreferencesKey("alarm_days")
         val minUnlock = stringPreferencesKey("min_unlock_time")
         val qrValue = stringPreferencesKey("qr_value")
+        val debugLockDate = stringPreferencesKey("debug_lock_date")
     }
 
     val settings: Flow<AppSettings> = context.settingsStore.data.map { p ->
@@ -49,6 +52,7 @@ class SettingsStore @Inject constructor(
                 ?: DayOfWeek.entries.toSet(),
             minUnlockTime = p[Keys.minUnlock] ?: rules.default_min_unlock_time,
             qrValue = p[Keys.qrValue] ?: "",
+            debugLockDate = p[Keys.debugLockDate],
         )
     }
 
@@ -67,6 +71,7 @@ class SettingsStore @Inject constructor(
     suspend fun setAlarmDays(days: Set<DayOfWeek>) = context.settingsStore.edit { p -> p[Keys.alarmDays] = days.map { it.name }.toSet() }
     suspend fun setMinUnlockTime(hhmm: String) = context.settingsStore.edit { it[Keys.minUnlock] = hhmm }
     suspend fun setQrValue(v: String) = context.settingsStore.edit { it[Keys.qrValue] = v }
+    suspend fun setDebugLockDate(date: String?) = context.settingsStore.edit { if (date == null) it.remove(Keys.debugLockDate) else it[Keys.debugLockDate] = date }
 
     companion object {
         private const val LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"

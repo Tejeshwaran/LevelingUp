@@ -12,6 +12,8 @@ import androidx.work.Configuration
 import com.example.levelingup.alarm.AlarmScheduler
 import com.example.levelingup.alarm.AlarmService
 import com.example.levelingup.alarm.AlarmState
+import com.example.levelingup.lock.LockController
+import com.example.levelingup.lock.LockService
 import com.example.levelingup.sync.SyncEngine
 import com.example.levelingup.sync.SyncScheduler
 import dagger.hilt.android.HiltAndroidApp
@@ -25,11 +27,14 @@ class LevelingUpApp : Application(), Configuration.Provider {
     @Inject lateinit var syncEngine: SyncEngine
     @Inject lateinit var syncScheduler: SyncScheduler
     @Inject lateinit var alarmScheduler: AlarmScheduler
+    @Inject lateinit var lockController: LockController
 
     override fun onCreate() {
         super.onCreate()
         AlarmService.createChannel(this)
+        LockService.createChannel(this)
         AlarmState.restore(this)
+        lockController.start() // the lock is decided here, from the phone's own data
         syncScheduler.schedulePeriodic()
         val process = ProcessLifecycleOwner.get()
         process.lifecycleScope.launch { alarmScheduler.schedule() }

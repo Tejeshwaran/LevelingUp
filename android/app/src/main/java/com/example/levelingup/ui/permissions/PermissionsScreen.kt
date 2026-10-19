@@ -53,7 +53,7 @@ fun PermissionsScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                "The alarm needs these. Read why, then tap Allow. Nothing here sends data anywhere.",
+                "The alarm and the lock need these. Read why, then tap Allow. Nothing here sends data anywhere.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             refresh.let { _ -> // re-read on every change
