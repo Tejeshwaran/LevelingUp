@@ -9,17 +9,26 @@ No AI, no ads, no feeds, nothing to buy. German practice works offline.
 
 The full plan is in [PLAN.md](PLAN.md).
 
-## What works now (milestone a)
+## What works now (milestones a and b)
 
-- The **server** runs on your laptop.
+**Server**
+- Runs on your laptop. You don't need to own a server: it is just a program on your PC.
 - You can **create an account** and **log in**.
 - **Sync** works for all the data: mission days, tasks, scenario progress, words, reviews, lock events, XP.
 - If two devices change the same thing, the **newest change wins**.
-- The phone and the PC make **the same mission ids** for the same day, so their offline copies merge.
 - **German scenarios** are JSON files in `shared/content/scenarios`. A **validator** checks them.
 - On start-up the server publishes the scenarios as a **content pack** with a version number.
 
-Not built yet: the new Android app (the `android` folder still has the old GrowUp app and does not work with this server), the lock, the 30 scenarios, the Windows app, XP, update banners.
+**Android app** (`com.example.levelingup`, a placeholder name)
+- **Morning mission** screen: the 5 required tasks, your own optional tasks, progress, and the unlock rule.
+- **Wake-up alarm**: rings at your wake time, also with the screen off and over the lock screen. It keeps ringing until the camera reads **your printed QR code**. No snooze. Then task 1 ticks.
+- **Productive task**: pick job application, portfolio, project or freelance, then tick it when done.
+- **Settings**: wake time, alarm days, earliest unlock time, "Test the alarm now", your QR code (share it to print it, or make a new one), sync, log out.
+- **Permissions** screen: explains each permission before asking.
+- After a phone restart the alarm is booked again. If it was ringing, it rings again.
+- Works **offline**. Changes go to the server when the internet comes back.
+
+Not built yet: the lock itself (milestone c), German scenarios in the app (d), word review (e), the Windows app (f), XP (g), update banners (h).
 
 ## Folders
 
@@ -27,10 +36,32 @@ Not built yet: the new Android app (the `android` folder still has the old GrowU
 |---|---|
 | `server/` | The server (Node 20 + TypeScript) |
 | `shared/` | Data all apps use: mission, rules, scenarios, test vectors |
-| `android/` | Android app (rebuilt in milestone b) |
+| `android/` | Android app (Kotlin) |
 | `desktop/` | Windows app (milestone f) |
 
-## Run the server on your laptop
+## Start the server the easy way
+
+Double-click **`start-server.bat`** in the main folder.
+- The first time, it installs what the server needs and makes `server/.env` with a random secret.
+- Keep its window open while you use the app. Close the window to stop the server.
+
+## Run the Android app in the emulator
+
+1. Start the server first (see above).
+2. Double-click `android\run.bat`. It starts the emulator, builds the app, installs it, and opens it.
+3. Tap **New here? Create an account**.
+4. Tap **Fix** on the red card, and allow each permission.
+
+**Try the alarm in the emulator** (the emulator's camera can't see a real QR code):
+- Settings → **Test the alarm now**. The alarm page opens and rings.
+- Tap **Simulate scan (debug only)**. The alarm stops and task 1 ticks.
+- Or Settings → **Ring in 1 minute (debug only)**, then turn the emulator screen off and wait.
+
+The debug buttons ("Simulate scan", "Ring in 1 minute", long-press to tick any task) exist only in test builds. The APK you put on your phone later won't have them.
+
+**On your real phone:** Settings → Your QR code → **Share to print**. Print it, stick it in the kitchen, then use "Test the alarm now".
+
+## Run the server by hand (optional)
 
 You need Node 20. Check it:
 
@@ -65,9 +96,19 @@ Your data is saved in `server/levelingup.sqlite`.
 
 ## Run the tests
 
+Server:
+
 ```bash
 cd server
 npm test
+```
+
+Android (needs Java 21). In a Command Prompt:
+
+```bash
+cd android
+set JAVA_HOME=C:\Users\tejes\AppData\Local\Programs\jdk21
+gradlew.bat testDebugUnitTest
 ```
 
 ## Check the German scenarios

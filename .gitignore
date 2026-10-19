@@ -13,6 +13,9 @@ coverage/
 
 # Local databases
 *.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
 *.sqlite3
 *.db
 

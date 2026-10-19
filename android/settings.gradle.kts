@@ -21,5 +21,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "GrowUp"
+rootProject.name = "LevelingUp"
 include(":app")

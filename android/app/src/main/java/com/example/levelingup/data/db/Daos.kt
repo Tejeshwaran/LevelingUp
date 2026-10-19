@@ -1,0 +1,73 @@
+// Database queries for each table. Every table has the three queries sync needs: getMany, dirty, upsert.
+package com.example.levelingup.data.db
+
+import androidx.room.Dao
+import androidx.room.Query
+import androidx.room.Upsert
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface MissionDayDao {
+    @Query("SELECT * FROM mission_days WHERE date = :date AND deleted = 0 LIMIT 1")
+    fun observe(date: String): Flow<MissionDayRow?>
+
+    @Query("SELECT * FROM mission_days WHERE id = :id")
+    suspend fun get(id: String): MissionDayRow?
+
+    @Query("SELECT * FROM mission_days WHERE id IN (:ids)") suspend fun getMany(ids: List<String>): List<MissionDayRow>
+    @Query("SELECT * FROM mission_days WHERE dirty = 1") suspend fun dirty(): List<MissionDayRow>
+    @Query("SELECT COUNT(*) FROM mission_days WHERE dirty = 1") fun observeDirty(): Flow<Int>
+    @Upsert suspend fun upsert(items: List<MissionDayRow>)
+}
+
+@Dao
+interface TaskDao {
+    @Query("SELECT * FROM task_completions WHERE date = :date")
+    fun observeDay(date: String): Flow<List<TaskRow>>
+
+    @Query("SELECT * FROM task_completions WHERE date = :date")
+    suspend fun getDay(date: String): List<TaskRow>
+
+    @Query("SELECT * FROM task_completions WHERE id IN (:ids)") suspend fun getMany(ids: List<String>): List<TaskRow>
+    @Query("SELECT * FROM task_completions WHERE dirty = 1") suspend fun dirty(): List<TaskRow>
+    @Query("SELECT COUNT(*) FROM task_completions WHERE dirty = 1") fun observeDirty(): Flow<Int>
+    @Upsert suspend fun upsert(items: List<TaskRow>)
+}
+
+@Dao
+interface ScenarioProgressDao {
+    @Query("SELECT * FROM scenario_progress WHERE id IN (:ids)") suspend fun getMany(ids: List<String>): List<ScenarioProgressRow>
+    @Query("SELECT * FROM scenario_progress WHERE dirty = 1") suspend fun dirty(): List<ScenarioProgressRow>
+    @Upsert suspend fun upsert(items: List<ScenarioProgressRow>)
+}
+
+@Dao
+interface VocabDao {
+    @Query("SELECT * FROM vocabulary_items WHERE id IN (:ids)") suspend fun getMany(ids: List<String>): List<VocabRow>
+    @Query("SELECT * FROM vocabulary_items WHERE dirty = 1") suspend fun dirty(): List<VocabRow>
+    @Upsert suspend fun upsert(items: List<VocabRow>)
+}
+
+@Dao
+interface ReviewLogDao {
+    @Query("SELECT * FROM review_logs WHERE id IN (:ids)") suspend fun getMany(ids: List<String>): List<ReviewLogRow>
+    @Query("SELECT * FROM review_logs WHERE dirty = 1") suspend fun dirty(): List<ReviewLogRow>
+    @Upsert suspend fun upsert(items: List<ReviewLogRow>)
+}
+
+@Dao
+interface LockEventDao {
+    @Query("SELECT * FROM lock_events WHERE date = :date AND deleted = 0 ORDER BY at")
+    suspend fun forDay(date: String): List<LockEventRow>
+
+    @Query("SELECT * FROM lock_events WHERE id IN (:ids)") suspend fun getMany(ids: List<String>): List<LockEventRow>
+    @Query("SELECT * FROM lock_events WHERE dirty = 1") suspend fun dirty(): List<LockEventRow>
+    @Upsert suspend fun upsert(items: List<LockEventRow>)
+}
+
+@Dao
+interface XpEventDao {
+    @Query("SELECT * FROM xp_events WHERE id IN (:ids)") suspend fun getMany(ids: List<String>): List<XpEventRow>
+    @Query("SELECT * FROM xp_events WHERE dirty = 1") suspend fun dirty(): List<XpEventRow>
+    @Upsert suspend fun upsert(items: List<XpEventRow>)
+}

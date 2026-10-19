@@ -8,3 +8,7 @@
     *** Companion;
     kotlinx.serialization.KSerializer serializer(...);
 }
+
+# ML Kit barcode scanning loads its model through reflection.
+-keep class com.google.mlkit.** { *; }
+-dontwarn com.google.mlkit.**

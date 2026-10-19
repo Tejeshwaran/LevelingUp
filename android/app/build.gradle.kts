@@ -1,4 +1,4 @@
-// Build settings for the GrowUp Android app: SDK levels, server address, libraries.
+// Build settings for the Leveling Up Android app: SDK levels, server address, libraries.
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -8,19 +8,19 @@ plugins {
 }
 
 // Server address. Debug default reaches the laptop from the emulator (10.0.2.2 = the PC).
-// Override without editing code: gradlew assembleDebug -Pgrowup.serverUrl=https://...
-val debugServerUrl = (findProperty("growup.serverUrl") as String?) ?: "http://10.0.2.2:3000"
-val releaseServerUrl = (findProperty("growup.releaseServerUrl") as String?) ?: "https://growup-server.onrender.com"
+// Override without editing code: gradlew assembleDebug -Plevelingup.serverUrl=https://...
+val debugServerUrl = (findProperty("levelingup.serverUrl") as String?) ?: "http://10.0.2.2:3000"
+val releaseServerUrl = (findProperty("levelingup.releaseServerUrl") as String?) ?: "https://levelingup-server.onrender.com"
 
 android {
-    namespace = "com.tejesh.growup"
+    namespace = "com.example.levelingup"
 
     // Same SDK setup as MorningRoutine: AndroidX 2026.08 needs compileSdk 37.
     compileSdk = 37
     compileSdkMinor = 2
 
     defaultConfig {
-        applicationId = "com.tejesh.growup"
+        applicationId = "com.example.levelingup"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -42,7 +42,7 @@ android {
         }
     }
 
-    // The /shared folder (default to-dos, topics, ...) is packed into the app as assets.
+    // The /shared folder (mission, rules, scenarios, ...) is packed into the app as assets.
     sourceSets {
         getByName("main") {
             assets.directories += "$rootDir/../shared"
@@ -88,6 +88,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.process)
+    implementation(libs.androidx.lifecycle.service)
     implementation(libs.androidx.activity.compose)
 
     implementation(platform(libs.androidx.compose.bom))
@@ -116,6 +117,14 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.kotlinx.serialization)
     implementation(libs.kotlinx.serialization.json)
+
+    // QR: CameraX frames, ML Kit reads codes on the phone (model bundled, free, offline), ZXing draws the printable code.
+    implementation(libs.androidx.camera.core)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.view)
+    implementation(libs.mlkit.barcode.scanning)
+    implementation(libs.zxing.core)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

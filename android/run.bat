@@ -1,7 +1,7 @@
 @echo off
 setlocal
 REM ============================================================
-REM  GrowUp - one click run
+REM  Leveling Up - one click run
 REM
 REM  Double click this file. It will:
 REM    1. use your real phone if one is plugged in,
@@ -11,14 +11,14 @@ REM    3. install it,
 REM    4. open it.
 REM
 REM  Nothing here needs Android Studio.
-REM  The local server must be running (cd server, npm run dev).
+REM  The local server must be running (double-click start-server.bat).
 REM ============================================================
 
 set "JAVA_HOME=C:\Users\tejes\AppData\Local\Programs\jdk21"
 set "ANDROID_HOME=C:\Users\tejes\AppData\Local\Android\Sdk"
 set "ADB=%ANDROID_HOME%\platform-tools\adb.exe"
 set "EMU=%ANDROID_HOME%\emulator\emulator.exe"
-set "APPID=com.tejesh.growup.debug"
+set "APPID=com.example.levelingup.debug"
 
 echo.
 echo  ===========================================
@@ -80,7 +80,7 @@ if errorlevel 1 (
 
 echo.
 echo  [4 of 4]  Opening the app...
-"%ADB%" shell am start -n %APPID%/com.tejesh.growup.MainActivity >nul
+"%ADB%" shell am start -n %APPID%/com.example.levelingup.MainActivity >nul
 
 echo.
 echo  ===========================================
@@ -88,6 +88,6 @@ echo    Done. Look at the phone.
 echo  ===========================================
 echo.
 echo  Remember: the server must be running on this laptop.
-echo  (Open a terminal in the server folder and run: npm run dev)
+echo  (Double-click start-server.bat in the main folder.)
 echo.
 pause

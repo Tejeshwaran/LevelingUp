@@ -1,0 +1,75 @@
+// Mission screen state: today's tasks, progress, the unlock time, and actions (tick, pick, add, delete).
+package com.example.levelingup.ui.mission
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.levelingup.BuildConfig
+import com.example.levelingup.data.MissionRepository
+import com.example.levelingup.data.MissionState
+import com.example.levelingup.data.db.TaskRow
+import com.example.levelingup.data.settings.SettingsStore
+import com.example.levelingup.domain.MissionRules
+import com.example.levelingup.domain.ProductiveKind
+import com.example.levelingup.domain.TaskKinds
+import com.example.levelingup.sync.SyncScheduler
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+data class MissionUi(
+    val mission: MissionState? = null,
+    val minUnlockTime: String = "07:00",
+    val productiveKinds: List<ProductiveKind> = emptyList(),
+)
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@HiltViewModel
+class MissionViewModel @Inject constructor(
+    private val repo: MissionRepository,
+    private val rules: MissionRules,
+    settings: SettingsStore,
+    private val sync: SyncScheduler,
+) : ViewModel() {
+    private val date = MutableStateFlow(repo.today())
+
+    val state: StateFlow<MissionUi> =
+        combine(date.flatMapLatest { repo.observe(it) }, settings.settings) { m, s ->
+            MissionUi(m, s.minUnlockTime, rules.productiveKinds)
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MissionUi())
+
+    /** Called when the screen shows. Catches a new day if the app stayed open past midnight. */
+    fun onShown() {
+        date.value = repo.today()
+        viewModelScope.launch { repo.ensureMission(date.value) }
+        sync.syncSoon()
+    }
+
+    /** Tapping only works for tasks you tick yourself. Automatic ones tick when you do the thing. */
+    fun toggle(task: TaskRow) {
+        if (task.kind in TaskKinds.AUTOMATIC) return
+        if (task.kind == TaskKinds.PRODUCTIVE && state.value.mission?.day?.productiveKind == null) return
+        viewModelScope.launch { repo.setDone(task, !task.done) }
+    }
+
+    /** Debug builds only: tick automatic tasks by hand, to test the lock before scenarios and reviews exist. */
+    fun debugToggle(task: TaskRow) {
+        if (!BuildConfig.DEBUG) return
+        viewModelScope.launch {
+            if (task.kind == TaskKinds.PRODUCTIVE && state.value.mission?.day?.productiveKind == null) {
+                repo.chooseProductive(task.date, rules.productiveKinds.first().kind)
+            }
+            repo.setDone(task, !task.done)
+        }
+    }
+
+    fun chooseProductive(kind: String) = viewModelScope.launch { repo.chooseProductive(date.value, kind) }
+    fun add(title: String) = viewModelScope.launch { repo.addCustom(date.value, title) }
+    fun delete(task: TaskRow) = viewModelScope.launch { repo.delete(task) }
+}

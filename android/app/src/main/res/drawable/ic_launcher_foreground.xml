@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher icon foreground: a small sprout (stem and two leaves) in lantern gold. -->
+<!-- Launcher icon foreground: two stacked "level up" chevrons in lantern gold. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#F4B860" android:pathData="M52,74 L52,50 L56,50 L56,74 Z" />
-    <path android:fillColor="#F4B860" android:pathData="M54,52 C54,40 44,34 34,36 C34,46 42,54 54,52 Z" />
-    <path android:fillColor="#F4B860" android:pathData="M54,48 C54,36 64,30 76,32 C76,42 66,50 54,48 Z" />
-    <path android:fillColor="#F4B860" android:pathData="M40,74 L68,74 L66,80 L42,80 Z" />
+    <path android:fillColor="#F4B860" android:pathData="M54,30 L78,52 L70,60 L54,45 L38,60 L30,52 Z" />
+    <path android:fillColor="#F4B860" android:pathData="M54,50 L78,72 L70,80 L54,65 L38,80 L30,72 Z" />
 </vector>
