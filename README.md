@@ -9,7 +9,7 @@ No AI, no ads, no feeds, nothing to buy. German practice works offline.
 
 The full plan is in [PLAN.md](PLAN.md).
 
-## What works now (milestones a to e)
+## What works now (milestones a to f)
 
 **Server**
 - Runs on your laptop. You don't need to own a server: it is just a program on your PC.
@@ -35,7 +35,7 @@ The full plan is in [PLAN.md](PLAN.md).
 - While locked, these still open: **WhatsApp, the phone app, emergency calls, the clock, the camera, and Leveling Up**.
 - Everything else gets covered by the lock page, including **Android Settings**, the home screen, the Play Store and the uninstall screen.
 - The lock page shows the unlock rule, today's mission, **Open my mission**, **Emergency call**, and **Emergency exit**.
-- **Emergency exit**: 1 per day. You type a German sentence by hand (pasting is off). It ends the lock for the rest of the day and stops the alarm if it rings. It is logged and synced (the Windows app will show it).
+- **Emergency exit**: 1 per day. You type a German sentence by hand (pasting is off). It ends the lock for the rest of the day and stops the alarm if it rings. It is logged and synced. The Windows app shows it under Progress.
 - During the lock, the app's alarm, unlock, QR and log-out settings are frozen.
 - After a phone restart the lock comes back by itself.
 - Everything is decided on the phone. No internet needed.
@@ -66,9 +66,23 @@ The full plan is in [PLAN.md](PLAN.md).
 - Finishing one review ticks mission task 4, **"Review due vocabulary"**. The Mission screen has a **Review now** button for it.
 - On a day with **no words due** (for example your first day), task 4 ticks by itself. Otherwise you could never finish the mission.
 - Every answer is saved at once. If you close the review early, you lose nothing, but task 4 is not ticked yet.
-- Works offline. The review dates sync to the server. The Windows app (milestone f) will use the same rules, so both compute the same dates.
+- Works offline. The review dates sync to the server. The Windows app uses the same rules, so both compute the same dates.
 
-Not built yet: the Windows app (f), XP (g), update banners (h).
+**Windows app** (`desktop/`)
+- The same account and the same data as the phone. Log in with the same email and password.
+- **Mission**: today's 5 tasks. You can tick water and the productive task, and add your own tasks. The QR scan needs the phone.
+- **Practice**: the same 30 Unterwegs dialogues. Pick an answer with the mouse or the keys **1**, **2**, **3**. **Enter** goes on. Finishing one ticks "German practice".
+- **Words**: your deck and the word review. **Space** shows the meaning. **1** (or ←) = Missed it, **2** (or →) = Knew it. Finishing a review ticks task 4.
+- **Progress**: the last 7 mornings, emergency exits this week, scenarios done, words. XP and levels come in milestone g.
+- **Settings**: account, sync, "Start with Windows", the German voice, log out.
+- **Tray icon** (bottom right, near the clock): shows how many tasks are left, or a tick when the mission is done. Closing the window keeps the app there. Right-click the icon → **Quit** to close it fully.
+- **No lock on the PC.**
+- Works offline. Changes sync every 5 minutes, after each change, and with **Sync now**.
+- Your login is stored encrypted with Windows' own protection.
+
+**German voice on the PC:** the app reads German lines with a Windows voice. This PC has only English voices now. To add German: Windows Settings → Time & language → Speech → Manage voices → **Add voices** → **Deutsch (Deutschland)**. Then restart the app. Without it, everything works, just silently.
+
+Not built yet: XP (g), update banners (h).
 
 ## Folders
 
@@ -77,7 +91,7 @@ Not built yet: the Windows app (f), XP (g), update banners (h).
 | `server/` | The server (Node 20 + TypeScript) |
 | `shared/` | Data all apps use: mission, rules, scenarios, test vectors |
 | `android/` | Android app (Kotlin) |
-| `desktop/` | Windows app (milestone f) |
+| `desktop/` | Windows app (Electron + React) |
 
 ## Start the server the easy way
 
@@ -114,6 +128,23 @@ The debug buttons ("Simulate scan", "Ring in 1 minute", "Start the lock now", "M
 **On your real phone:**
 - Settings → Your QR code → **Share to print**. Print it, stick it in the kitchen, then use "Test the alarm now".
 - Accessibility for an app you install yourself may say **"Restricted setting"**. Then open the phone's Settings → Apps → Leveling Up → ⋮ (top right) → **Allow restricted settings**, and turn it on again.
+
+## Install the Windows app
+
+1. Start the server first (see above). Until milestone i, the app talks to the server on this PC.
+2. Run `desktop\release\Leveling Up Setup 0.1.0.exe`.
+3. Windows may say **"Windows protected your PC"**, because the installer is not signed (signing costs money). Click **More info** → **Run anyway**.
+4. Log in with the same email and password as on the phone. Keep the server address `http://localhost:3000`.
+
+To build the installer again after a change (needs Node 20):
+
+```bash
+cd desktop
+npm install
+npm run dist
+```
+
+The new installer lands in `desktop\release`. To try changes without installing, use `npm run dev` in the `desktop` folder.
 
 ## Run the server by hand (optional)
 
@@ -164,6 +195,15 @@ cd android
 set JAVA_HOME=C:\Users\tejes\AppData\Local\Programs\jdk21
 gradlew.bat testDebugUnitTest
 ```
+
+Windows app:
+
+```bash
+cd desktop
+npm test
+```
+
+All three check the same shared test files in `shared/test-vectors`, so the server, the phone and the PC follow the same rules.
 
 ## Check the German scenarios
 
@@ -235,3 +275,4 @@ The list of topics is in `shared/content/topics.json`.
 - Secrets live only in `server/.env`. Git ignores this file.
 - Passwords are stored as bcrypt hashes, never as plain text.
 - Login tokens last 90 days.
+- The Windows app stores its login token encrypted with Windows' own protection (DPAPI). Its screens can't reach files or the internet; only the app's main part can.

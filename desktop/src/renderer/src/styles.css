@@ -1,0 +1,81 @@
+/* The look: the dusk colours, fonts and motion from the Unterwegs design tokens, same as the phone app. */
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/instrument-sans';
+
+@theme {
+  --color-night: #0f1020;
+  --color-dusk: #1c1a2e;
+  --color-mist: #2b2a40;
+  --color-paper: #f5efe4;
+  --color-muted: #b9b4c9;
+  --color-lantern: #f4b860;
+  --color-teal: #4fb6b0;
+  --color-coral: #ef7b5b;
+  --color-ink: #1e1b2e;
+  --color-hairline: rgba(245, 239, 228, 0.14);
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-night);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lantern);
+  outline-offset: 2px;
+}
+
+/* Thin scroll bars that fit the dark look. */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-mist);
+  border-radius: 999px;
+  border: 2px solid var(--color-night);
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.animate-pop {
+  animation: pop 280ms var(--ease-out-soft);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise {
+  animation: rise 280ms var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop,
+  .animate-rise {
+    animation: none;
+  }
+}

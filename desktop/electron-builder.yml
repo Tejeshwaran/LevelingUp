@@ -1,0 +1,23 @@
+# How "npm run dist" makes the Windows installer (release/Leveling Up Setup <version>.exe).
+# Placeholder id until a real one is chosen (same as the Android package).
+appId: com.example.levelingup
+productName: Leveling Up
+directories:
+  output: release
+  buildResources: build
+# Everything is bundled into out/ by electron-vite, so no node_modules go into the app.
+files:
+  - out/**/*
+  - package.json
+npmRebuild: false
+win:
+  target: nsis
+  icon: build/icon.png
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Leveling Up
+  artifactName: Leveling Up Setup ${version}.${ext}
