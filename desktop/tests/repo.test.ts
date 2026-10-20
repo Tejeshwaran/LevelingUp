@@ -89,7 +89,7 @@ describe('scenarios and words', () => {
 
   it('finishing a scenario saves the score, adds its words due tomorrow, and ticks German practice', () => {
     const run = repo.startScenario(s)
-    const r = repo.finishScenario(run, s.id, 3)
+    const r = repo.finishScenario(run, s, 3)
     expect(r.newWords).toHaveLength(s.vocabulary.length)
     expect(repo.finishedScenarioIds()).toEqual([s.id])
     expect(task('german').done).toBe(true)
@@ -98,16 +98,16 @@ describe('scenarios and words', () => {
   })
 
   it('a word you already have keeps its schedule', () => {
-    repo.finishScenario(repo.startScenario(s), s.id, 1)
+    repo.finishScenario(repo.startScenario(s), s, 1)
     const id = vocabId(USER, s.vocabulary[0].de)
     store.put('vocabulary_items', [{ ...store.get('vocabulary_items', id)!, stage: 2, due_date: '2026-11-01' }], false)
-    const again = repo.finishScenario(repo.startScenario(s), s.id, 2)
+    const again = repo.finishScenario(repo.startScenario(s), s, 2)
     expect(again.newWords).toEqual([])
     expect(store.get('vocabulary_items', id)!.stage).toBe(2)
   })
 
   it('a review moves each word and ticks the word review when every card has an answer', () => {
-    repo.finishScenario(repo.startScenario(s), s.id, 1)
+    repo.finishScenario(repo.startScenario(s), s, 1)
     today = addDays(TODAY, 1)
     expect(task('vocab').done).toBe(false) // words are due now, so no free tick
     const words = repo.reviewSession()
@@ -121,7 +121,7 @@ describe('scenarios and words', () => {
   })
 
   it('one session has at most 10 words; the rest stay due', () => {
-    for (const sc of SCENARIOS.slice(0, 3)) repo.finishScenario(repo.startScenario(sc), sc.id, 0)
+    for (const sc of SCENARIOS.slice(0, 3)) repo.finishScenario(repo.startScenario(sc), sc, 0)
     today = addDays(TODAY, 1)
     const due = repo.dueCount()
     expect(due).toBeGreaterThan(10)

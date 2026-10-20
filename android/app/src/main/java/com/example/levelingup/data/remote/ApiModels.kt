@@ -1,6 +1,8 @@
 // JSON shapes sent to and received from the server. Field names match the server exactly.
 package com.example.levelingup.data.remote
 
+import com.example.levelingup.content.Scenario
+import com.example.levelingup.content.TopicInfo
 import com.example.levelingup.data.db.LockEventRow
 import com.example.levelingup.data.db.MissionDayRow
 import com.example.levelingup.data.db.ReviewLogRow
@@ -45,3 +47,23 @@ data class SyncRequest(val since: Long, val changes: SyncChanges)
 
 @Serializable
 data class SyncResponse(val changes: SyncChanges, val cursor: Long, @SerialName("has_more") val hasMore: Boolean)
+
+/** GET /content/latest: "up to date", or the newest pack (only version and count when asked with meta=1). */
+@Serializable
+data class ContentResponse(
+    @SerialName("up_to_date") val upToDate: Boolean,
+    val version: Int,
+    val sha256: String = "",
+    val count: Int = 0,
+    val topics: List<TopicInfo>? = null,
+    val scenarios: List<Scenario>? = null,
+)
+
+/** GET /app-version: the newest app version published for this platform. */
+@Serializable
+data class AppVersionResponse(
+    val version: String,
+    @SerialName("min_version") val minVersion: String,
+    val changelog: String = "",
+    @SerialName("download_url") val downloadUrl: String,
+)

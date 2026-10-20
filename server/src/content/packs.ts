@@ -1,8 +1,25 @@
 // Content packs: all scenarios as one versioned bundle. A new version is stored only when the content changed.
 import { createHash } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
 import type { Kysely } from 'kysely'
 import type { Database } from '../db/schema.js'
+import { sharedPath } from '../shared.js'
 import type { Scenario } from './scenario.js'
+
+/**
+ * The fingerprint of the scenarios built into the apps. The apps send it as "sha", so the server can say
+ * "up to date" when its newest pack has the very same content (no banner for content you already have).
+ */
+export const BUILTIN_FILE = fileURLToPath(sharedPath('content/builtin-pack.json'))
+
+export function builtinManifest(scenarios: Scenario[]): string {
+  const manifest = {
+    _about: 'Fingerprint of the scenarios built into the apps. Made by: cd server && npm run validate-content -- --write',
+    sha256: sha256(packJson(scenarios)),
+    scenarios: scenarios.length,
+  }
+  return JSON.stringify(manifest, null, 2) + '\n'
+}
 
 /** Sorted by id so the same content always gives the same hash. */
 export function packJson(scenarios: Scenario[]): string {

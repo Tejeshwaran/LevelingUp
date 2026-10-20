@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import request from 'supertest'
 import { setup } from './helpers.js'
 import { SCENARIO_DIR, SCHEMA_FILE, TOPICS, scenarioJsonSchema, validateScenarioDir, type Scenario } from '../src/content/scenario.js'
-import { publishIfChanged } from '../src/content/packs.js'
+import { BUILTIN_FILE, builtinManifest, publishIfChanged } from '../src/content/packs.js'
 
 const sample: Scenario = JSON.parse(readFileSync(join(SCENARIO_DIR, 'bewerbung-01.json'), 'utf8'))
 const clone = (): Scenario => structuredClone(sample)
@@ -119,7 +119,42 @@ describe('content packs', () => {
     expect(full.body.sha256).toMatch(/^[0-9a-f]{64}$/)
 
     const same = await request(app).get('/content/latest?have=1')
-    expect(same.body).toEqual({ up_to_date: true, version: 1 })
+    expect(same.body).toEqual({ up_to_date: true, version: 1, sha256: full.body.sha256 })
     expect((await request(app).get('/content/latest?have=x')).status).toBe(400)
+    expect((await request(app).get('/content/latest?sha=nothex')).status).toBe(400)
+  })
+
+  it('the full pack brings the topics; meta=1 brings only the version and count', async () => {
+    const { db, app } = await setup()
+    await publishIfChanged(db, [sample])
+    const full = await request(app).get('/content/latest')
+    expect(full.body.topics).toEqual(TOPICS)
+    expect(full.body.count).toBe(1)
+    const meta = await request(app).get('/content/latest?meta=1')
+    expect(meta.body).toMatchObject({ up_to_date: false, version: 1, count: 1 })
+    expect(meta.body.scenarios).toBeUndefined()
+  })
+
+  it('sha decides: same content is up to date even with an old number; other content is offered', async () => {
+    const { db, app } = await setup()
+    await publishIfChanged(db, [sample])
+    await publishIfChanged(db, [{ ...clone(), title: 'Neu' }])
+    const latest = (await request(app).get('/content/latest')).body
+    expect((await request(app).get(`/content/latest?have=0&sha=${latest.sha256}`)).body.up_to_date).toBe(true)
+    // An app that had pack 5 from another server, with other content, still gets this one.
+    expect((await request(app).get(`/content/latest?have=5&sha=${'0'.repeat(64)}`)).body.up_to_date).toBe(false)
+  })
+
+  it('the fingerprint of the built-in scenarios is up to date (run: npm run validate-content -- --write)', () => {
+    const { scenarios } = validateScenarioDir()
+    expect(readFileSync(BUILTIN_FILE, 'utf8')).toBe(builtinManifest(scenarios))
+  })
+
+  it('apps that send the built-in fingerprint get "up to date" from a server that published the same scenarios', async () => {
+    const { db, app } = await setup()
+    const { scenarios } = validateScenarioDir()
+    await publishIfChanged(db, scenarios)
+    const sha = JSON.parse(readFileSync(BUILTIN_FILE, 'utf8')).sha256
+    expect((await request(app).get(`/content/latest?have=0&sha=${sha}&meta=1`)).body.up_to_date).toBe(true)
   })
 })

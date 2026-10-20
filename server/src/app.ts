@@ -11,6 +11,7 @@ import { requireAuth } from './auth/requireAuth.js'
 import { authRoutes } from './routes/auth.js'
 import { syncRoutes } from './routes/sync.js'
 import { contentRoutes } from './routes/content.js'
+import { versionRoutes } from './routes/versions.js'
 
 export function createApp(db: Kysely<Database>, config: Config) {
   const app = express()
@@ -27,6 +28,7 @@ export function createApp(db: Kysely<Database>, config: Config) {
   app.use('/auth', authLimit, authRoutes(db, config))
   app.use('/sync', requireAuth(db, config.jwtSecret), syncRoutes(db))
   app.use('/content', contentRoutes(db))
+  app.use('/app-version', versionRoutes(db))
 
   app.use((_req, res) => {
     res.status(404).json({ error: 'not_found' })

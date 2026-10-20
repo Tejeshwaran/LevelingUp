@@ -71,4 +71,31 @@ export class Api {
   sync(token: string, since: number, changes: Changes) {
     return this.call<SyncResponse>('/sync', 'POST', { since, changes }, token)
   }
+
+  /** The newest content pack, or "up to date" when sha matches. meta = only version and count. No login needed. */
+  latestContent(have: number, sha: string, meta: boolean) {
+    return this.call<ContentResponse>(`/content/latest?have=${have}&sha=${sha}${meta ? '&meta=1' : ''}`, 'GET')
+  }
+
+  /** The newest app version for this platform. 404 when none was published. No login needed. */
+  appVersion(platform: 'windows' | 'android') {
+    return this.call<AppVersionResponse>(`/app-version?platform=${platform}`, 'GET')
+  }
+}
+
+export interface ContentResponse {
+  up_to_date: boolean
+  version: number
+  sha256: string
+  count?: number
+  topics?: unknown[]
+  scenarios?: unknown[]
+}
+
+export interface AppVersionResponse {
+  version: string
+  min_version: string
+  changelog: string
+  download_url: string
+  released_at: number
 }

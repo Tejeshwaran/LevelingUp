@@ -1,7 +1,7 @@
 // The scenario player: the dialogue so far (partner lines read aloud), three answers to pick from, feedback, and the result.
 // Keys: 1, 2, 3 pick an answer. Enter goes on.
 import { useEffect, useRef, useState } from 'react'
-import { scenarioById, type Turn } from '@core/content'
+import type { Scenario, Turn } from '@core/content'
 import { type Answer, finished, isCorrect, nextUserTurn, options, partnerLinesBetween, score } from '@core/player'
 import type { FinishResult } from '../../../preload/api'
 import type { Go } from '../App'
@@ -11,9 +11,9 @@ import { Button, Card, Kbd, SpeakerButton } from '../ui'
 
 type Phase = 'ask' | 'feedback' | 'done'
 
-export function Player({ scenarioId, go }: { scenarioId: string; go: Go }) {
-  // The scenario is taken once when the run starts, so it can't change half-way.
-  const [s] = useState(() => scenarioById(scenarioId))
+export function Player({ scenario, go }: { scenario: Scenario; go: Go }) {
+  // The scenario is taken once when the run starts, so a new pack can't change it half-way.
+  const [s] = useState<Scenario | undefined>(scenario)
   const [index, setIndex] = useState(() => (s ? nextUserTurn(s, 0) : 0))
   const [phase, setPhase] = useState<Phase>('ask')
   const [answers, setAnswers] = useState<Record<number, Answer>>({})

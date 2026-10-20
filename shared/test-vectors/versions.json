@@ -1,0 +1,18 @@
+{
+  "_about": "App versions are x.y.z numbers, compared part by part (a missing part counts as 0). An update is offered when the server's latest version is newer than the app's. It is required when the app is older than min_version. Every app checks these cases.",
+  "compare": [
+    { "a": "0.1.0", "b": "0.1.0", "result": 0 },
+    { "a": "0.2.0", "b": "0.1.9", "result": 1 },
+    { "a": "0.1.9", "b": "0.2.0", "result": -1 },
+    { "a": "0.10.0", "b": "0.9.0", "result": 1 },
+    { "a": "1.0.0", "b": "0.99.99", "result": 1 },
+    { "a": "1.2", "b": "1.2.0", "result": 0 },
+    { "a": "1.2.1", "b": "1.2", "result": 1 }
+  ],
+  "update": [
+    { "name": "same version: nothing to show", "current": "0.1.0", "latest": "0.1.0", "min": "0.1.0", "available": false, "required": false },
+    { "name": "newer version: offer it", "current": "0.1.0", "latest": "0.2.0", "min": "0.1.0", "available": true, "required": false },
+    { "name": "app older than the minimum: required", "current": "0.1.0", "latest": "0.3.0", "min": "0.2.0", "available": true, "required": true },
+    { "name": "app newer than the server knows (a test build): nothing", "current": "0.3.0", "latest": "0.2.0", "min": "0.1.0", "available": false, "required": false }
+  ]
+}

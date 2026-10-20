@@ -1,6 +1,6 @@
 // Everything the screens can do with your data: the mission, scenario runs, the word deck, and the progress summary.
 // Every change is saved on this PC first (marked dirty); sync sends it to the server later.
-import { PACK_VERSION, SCENARIOS, type Scenario, scenarioById, userTurns } from '@core/content'
+import { BUILTIN_PACK, type ContentPack, type Scenario, userTurns } from '@core/content'
 import { addDays, localDate, weekStart } from '@core/dates'
 import { vocabId } from '@core/ids'
 import {
@@ -48,6 +48,8 @@ export interface RepoDeps {
   now?: () => number
   today?: () => string
   newId?: () => string
+  /** The scenarios in use now (built in, or a newer pack from the server). */
+  content?: () => ContentPack
 }
 
 export class Repo {
@@ -63,7 +65,10 @@ export class Repo {
     this.now = d.now ?? Date.now
     this.today = d.today ?? (() => localDate())
     this.newId = d.newId ?? (() => crypto.randomUUID())
+    this.content = d.content ?? (() => BUILTIN_PACK)
   }
+
+  private content: () => ContentPack
 
   // ---- Mission ----
 
@@ -167,7 +172,7 @@ export class Repo {
     const now = this.now()
     const id = this.newId()
     this.store.put('scenario_progress', [{
-      id, scenario_id: s.id, pack_version: PACK_VERSION, date: this.today(), started_at: now, finished_at: null,
+      id, scenario_id: s.id, pack_version: this.content().version, date: this.today(), started_at: now, finished_at: null,
       correct: 0, total: userTurns(s), updated_at: now, deleted: false,
     }], true)
     return id
@@ -176,10 +181,9 @@ export class Repo {
   /**
    * Finishes a run: saves the score, adds the scenario's words to your deck (due tomorrow; words you already
    * have keep their review schedule) and ticks task 3, "German practice".
+   * s is the copy the run started with, so a new pack downloaded meanwhile changes nothing.
    */
-  finishScenario(progressId: string, scenarioId: string, correct: number): FinishResult {
-    const s = scenarioById(scenarioId)
-    if (!s) throw new Error(`Unknown scenario ${scenarioId}`)
+  finishScenario(progressId: string, s: Scenario, correct: number): FinishResult {
     const now = this.now()
     const today = this.today()
     const userId = this.userId()
@@ -263,7 +267,7 @@ export class Repo {
       week,
       exitsThisWeek: this.store.all('lock_events').filter((e) => !e.deleted && e.type === 'emergency_exit' && inWeek(e.date)).length,
       scenariosDone: this.finishedScenarioIds().length,
-      scenariosTotal: SCENARIOS.length,
+      scenariosTotal: this.content().scenarios.length,
       words: this.deck().length,
       reviewsThisWeek: this.store.all('review_logs').filter((r) => !r.deleted && inWeek(r.date)).length,
     }

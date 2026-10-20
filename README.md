@@ -9,7 +9,7 @@ No AI, no ads, no feeds, nothing to buy. German practice works offline.
 
 The full plan is in [PLAN.md](PLAN.md).
 
-## What works now (milestones a to g)
+## What works now (milestones a to h)
 
 **Server**
 - Runs on your laptop. You don't need to own a server: it is just a program on your PC.
@@ -93,7 +93,12 @@ The full plan is in [PLAN.md](PLAN.md).
 - XP is counted from the ticked tasks themselves. So the phone and the PC always show the same numbers once they have synced.
 - No coins, no shop, no leaderboards.
 
-Not built yet: update banners (h).
+**Update banners** (phone and PC)
+- **New app version**: a banner with the version, what changed, **Download** and **Later**. Download opens your browser; nothing installs by itself.
+- **New scenarios**: "New scenarios available" on the Practice screen. **Download** gets them and uses them right away.
+- The apps ask the server on start and once a day. How to publish: see "Publish updates" below.
+
+Not built yet: going live on Render, and the APK for your real phone (milestone i).
 
 ## Folders
 
@@ -229,17 +234,38 @@ It also counts the levels and says how many are still marked `draft`.
 All 30 scenarios are **drafts**. Please read them. When one is good, change its `"status"` to `"reviewed"`.
 
 `shared/content/scenario.schema.json` describes the file format. Code editors such as VS Code can use it to check a file while you type.
-After you change the rules in `server/src/content/scenario.ts`, make the schema file again:
+
+**After you change scenarios** (or the rules in `server/src/content/scenario.ts`), run:
 
 ```bash
-npm run validate-content -- --write-schema
+npm run validate-content -- --write
 ```
+
+It checks the files and writes two helper files: the schema, and `shared/content/builtin-pack.json` (a fingerprint of the scenarios built into the apps). The tests remind you if you forget.
 
 To publish changed scenarios without restarting the server:
 
 ```bash
 npm run publish-content
 ```
+
+The apps then show **"New scenarios available"** (see "Publish updates" below).
+
+## Publish updates
+
+**New scenarios:** change the files, run `npm run validate-content -- --write`, then `npm run publish-content` (or restart the server: it publishes changed scenarios by itself). The phone (Practice tab) and the PC (Practice) show **"New scenarios available"**. Tap **Download**. A scenario you are in keeps its old copy until you finish it. Your progress stays.
+
+**New app version:** put the new APK or installer somewhere you can download it with an `https://` link (for example a GitHub release, which is free). Then tell the server:
+
+```bash
+cd server
+npm run publish-version -- --platform android --version 0.2.0 --url https://example.com/LevelingUp.apk --changelog "What changed"
+```
+
+Use `--platform windows` for the PC. Add `--min 0.2.0` if older versions must update; their banner then says "Please update" and has no "Later".
+- The apps check on start and once a day. The PC also has **Settings → Check for updates**.
+- The banner shows the version, what changed, **Download** (opens your browser) and **Later**.
+- Nothing installs by itself. Bump `versionName` in `android/app/build.gradle.kts` or `version` in `desktop/package.json` before you build the new version.
 
 ## Try it by hand
 

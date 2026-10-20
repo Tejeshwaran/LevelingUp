@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.levelingup.BuildConfig
+import com.example.levelingup.data.AppUpdate
 import com.example.levelingup.data.db.TaskRow
 import com.example.levelingup.domain.XpSummary
 import com.example.levelingup.domain.TaskKinds
@@ -71,6 +72,7 @@ fun MissionScreen(
     vm: MissionViewModel = hiltViewModel(),
 ) {
     val s by vm.state.collectAsStateWithLifecycle()
+    val updates by vm.updates.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var permissionCheck by remember { mutableIntStateOf(0) }
     OnResume {
@@ -95,6 +97,9 @@ fun MissionScreen(
             Modifier.fillMaxSize().padding(pad).imePadding().padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            updates.app?.takeIf { updates.showApp }?.let { app ->
+                item { AppUpdateBanner(app, onDownload = { openLink(context, app.url) }, onLater = vm::dismissAppUpdate) }
+            }
             item { Progress(m?.requiredDone ?: 0, m?.requiredTotal ?: 5, m?.complete == true, s.minUnlockTime) }
             item { LevelCard(s.xp) }
             if (s.lock.locked) {
@@ -241,3 +246,38 @@ private fun AddTaskField(onAdd: (String) -> Unit) {
 
 private fun prettyDate(iso: String): String =
     LocalDate.parse(iso).format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.ENGLISH))
+
+/** "Leveling Up 0.2.0 is ready": Download opens the link in the browser. Nothing installs by itself. */
+@Composable
+private fun AppUpdateBanner(app: AppUpdate, onDownload: () -> Unit, onLater: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = (if (app.required) colors.error else colors.secondary).copy(alpha = 0.15f)),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                if (app.required) "Please update: this version is too old. Leveling Up ${app.version} is ready."
+                else "Leveling Up ${app.version} is ready.",
+                style = MaterialTheme.typography.titleMedium,
+            )
+            if (app.changelog.isNotBlank()) Text(app.changelog, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            Text(
+                "Download opens your browser. Then open the file to install it. Your data stays.",
+                style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = onDownload) { Text("Download") }
+                if (!app.required) TextButton(onClick = onLater) { Text("Later") }
+            }
+        }
+    }
+}
+
+/** Opens an https link in the browser. */
+private fun openLink(context: android.content.Context, url: String) {
+    if (!url.startsWith("https://")) return
+    runCatching {
+        context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+}

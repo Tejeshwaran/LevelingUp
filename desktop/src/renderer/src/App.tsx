@@ -1,5 +1,6 @@
 // The app frame: the login screen when logged out; otherwise a side menu, the sync status, and the current screen.
 import { useEffect, useState } from 'react'
+import type { Scenario } from '@core/content'
 import type { SyncStatus } from '../../preload/api'
 import { ago } from './lib/format'
 import { useLu } from './lib/useLu'
@@ -11,6 +12,7 @@ import { Progress } from './screens/Progress'
 import { Review } from './screens/Review'
 import { Settings } from './screens/Settings'
 import { Words } from './screens/Words'
+import { AppUpdateBanner } from './screens/UpdateBanners'
 
 export type Route =
   | { name: 'mission' }
@@ -18,7 +20,7 @@ export type Route =
   | { name: 'words' }
   | { name: 'progress' }
   | { name: 'settings' }
-  | { name: 'player'; id: string }
+  | { name: 'player'; scenario: Scenario }
   | { name: 'review' }
 
 export type Go = (r: Route) => void
@@ -72,6 +74,7 @@ function Shell() {
       </aside>
       <main className="flex-1 overflow-y-auto">
         <div className="mx-auto max-w-3xl px-8 py-8">
+          <AppUpdateBanner />
           <Screen route={route} go={setRoute} />
         </div>
       </main>
@@ -83,7 +86,7 @@ function Screen({ route, go }: { route: Route; go: Go }) {
   switch (route.name) {
     case 'mission': return <Mission go={go} />
     case 'practice': return <Practice go={go} />
-    case 'player': return <Player key={route.id} scenarioId={route.id} go={go} />
+    case 'player': return <Player key={route.scenario.id} scenario={route.scenario} go={go} />
     case 'words': return <Words go={go} />
     case 'review': return <Review go={go} />
     case 'progress': return <Progress />

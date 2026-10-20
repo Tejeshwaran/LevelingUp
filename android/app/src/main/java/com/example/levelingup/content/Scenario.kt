@@ -48,3 +48,16 @@ data class TopicInfo(val id: String, val de: String, val en: String)
 
 @Serializable
 data class TopicsFile(val topics: List<TopicInfo>)
+
+/** A whole set of scenarios. version 0 = the one built into the app. sha256 = its fingerprint (same as the server's). */
+@Serializable
+data class ContentPack(val version: Int, val sha256: String, val scenarios: List<Scenario>, val topics: List<TopicInfo>)
+
+/** shared/content/builtin-pack.json: the fingerprint of the built-in scenarios, made by the server's validator. */
+@Serializable
+data class BuiltinManifest(val sha256: String, val scenarios: Int)
+
+/** A light shape check for scenarios from the server (the server checked them fully when publishing). */
+fun Scenario.looksValid(): Boolean =
+    id.isNotBlank() && title.isNotBlank() && topic.isNotBlank() && (level == "B2" || level == "C1") && turns.isNotEmpty() &&
+        turns.all { (it.isPartner && !it.de.isNullOrBlank()) || (it.isUser && !it.correct.isNullOrBlank() && it.wrong.size == 2) }

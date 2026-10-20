@@ -1,25 +1,29 @@
 // Unterwegs list: "Suggested for you", a B2/C1 filter, and every scenario grouped by topic. Finished ones get a tick.
 import { useMemo, useState } from 'react'
-import { type Scenario, SCENARIOS, TOPICS } from '@core/content'
+import { type Scenario, topicsFor } from '@core/content'
 import { suggest } from '@core/player'
 import type { Go } from '../App'
 import { useLu } from '../lib/useLu'
 import { Button, Card, Chip, PageTitle } from '../ui'
+import { ContentUpdateBanner } from './UpdateBanners'
 
 export function Practice({ go }: { go: Go }) {
   const { data: finishedList } = useLu(() => window.lu.finishedScenarios())
   const { data: today } = useLu(() => window.lu.today())
+  const { data: pack } = useLu(() => window.lu.content())
   const [level, setLevel] = useState<'B2' | 'C1' | null>(null)
   const finished = useMemo(() => new Set(finishedList ?? []), [finishedList])
-  if (!finishedList || !today) return null
+  if (!finishedList || !today || !pack) return null
 
-  const shown = SCENARIOS.filter((s) => level === null || s.level === level)
-  const tip = suggest(SCENARIOS, finished, level, today)
-  const open = (s: Scenario) => go({ name: 'player', id: s.id })
+  const all = pack.scenarios
+  const shown = all.filter((s) => level === null || s.level === level)
+  const tip = suggest(all, finished, level, today)
+  const open = (s: Scenario) => go({ name: 'player', scenario: s })
 
   return (
     <div className="animate-rise">
-      <PageTitle title="Unterwegs" sub={`${finished.size} of ${SCENARIOS.length} scenarios done`} />
+      <PageTitle title="Unterwegs" sub={`${all.filter((s) => finished.has(s.id)).length} of ${all.length} scenarios done${pack.version > 0 ? ` · pack v${pack.version}` : ''}`} />
+      <ContentUpdateBanner />
 
       <div className="mb-5 flex gap-2">
         {([null, 'B2', 'C1'] as const).map((l) => (
@@ -36,7 +40,7 @@ export function Practice({ go }: { go: Go }) {
         </Card>
       )}
 
-      {TOPICS.map((topic) => {
+      {topicsFor(pack).map((topic) => {
         const list = shown.filter((s) => s.topic === topic.id)
         if (!list.length) return null
         return (

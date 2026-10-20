@@ -7,6 +7,7 @@ import com.example.levelingup.BuildConfig
 import com.example.levelingup.data.MissionRepository
 import com.example.levelingup.data.MissionState
 import com.example.levelingup.data.ReviewRepository
+import com.example.levelingup.data.UpdateChecker
 import com.example.levelingup.data.db.TaskRow
 import com.example.levelingup.data.settings.SettingsStore
 import com.example.levelingup.domain.MissionRules
@@ -46,7 +47,11 @@ class MissionViewModel @Inject constructor(
     private val sync: SyncScheduler,
     lock: LockController,
     reviews: ReviewRepository,
+    private val checker: UpdateChecker,
 ) : ViewModel() {
+    /** The app update banner (and the content one, shown on Practice). */
+    val updates = checker.state
+
     private val date = MutableStateFlow(repo.today())
 
     val state: StateFlow<MissionUi> =
@@ -61,6 +66,7 @@ class MissionViewModel @Inject constructor(
     fun onShown() {
         date.value = repo.today()
         viewModelScope.launch { repo.ensureMission(date.value) }
+        viewModelScope.launch { checker.checkIfDue() } // on start, then once a day
         sync.syncSoon()
     }
 
@@ -81,6 +87,9 @@ class MissionViewModel @Inject constructor(
             repo.setDone(task, !task.done)
         }
     }
+
+    /** "Later" on the app update banner. */
+    fun dismissAppUpdate() = checker.dismissApp()
 
     fun chooseProductive(kind: String) = viewModelScope.launch { repo.chooseProductive(date.value, kind) }
     fun add(title: String) = viewModelScope.launch { repo.addCustom(date.value, title) }

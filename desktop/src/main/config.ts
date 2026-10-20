@@ -13,10 +13,13 @@ interface ConfigData {
   cursor: number
   lastSyncAt: number | null
   trayHintShown: boolean
+  /** "Later" on the app update banner: hide it for this version. */
+  dismissedAppVersion: string | null
 }
 
 const EMPTY: ConfigData = {
   serverUrl: DEFAULT_SERVER_URL, userId: null, email: null, tokenEnc: null, cursor: 0, lastSyncAt: null, trayHintShown: false,
+  dismissedAppVersion: null,
 }
 
 export class Config {

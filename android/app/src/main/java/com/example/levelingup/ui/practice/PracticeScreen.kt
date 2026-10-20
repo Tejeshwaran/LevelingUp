@@ -37,12 +37,13 @@ import com.example.levelingup.content.Scenario
 @Composable
 fun PracticeScreen(onOpen: (String) -> Unit, vm: PracticeViewModel = hiltViewModel()) {
     val s by vm.state.collectAsStateWithLifecycle()
+    val download by vm.download.collectAsStateWithLifecycle()
     Scaffold(topBar = {
         TopAppBar(title = {
             Column {
                 Text("Unterwegs")
                 Text(
-                    "${s.finished.size} of ${s.total} scenarios done",
+                    "${s.doneInPack} of ${s.total} scenarios done" + if (s.packVersion > 0) " · pack v${s.packVersion}" else "",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -52,6 +53,14 @@ fun PracticeScreen(onOpen: (String) -> Unit, vm: PracticeViewModel = hiltViewMod
             Modifier.fillMaxSize().padding(pad).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            download.message?.let { msg ->
+                item {
+                    Text(msg, color = if (download.ok) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error)
+                }
+            }
+            s.contentUpdate?.let { c ->
+                if (download.message == null) item { ContentUpdateBanner(c.version, c.count, download.busy, vm::downloadContent) }
+            }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(null to "All", "B2" to "B2", "C1" to "C1").forEach { (lvl, label) ->
@@ -100,6 +109,26 @@ private fun ScenarioRow(s: Scenario, done: Boolean, onClick: () -> Unit) {
                 )
             }
             if (done) Icon(Icons.Filled.CheckCircle, contentDescription = "Done", tint = MaterialTheme.colorScheme.secondary)
+        }
+    }
+}
+
+/** "New scenarios available": tapping Download gets the pack and uses it right away. Your progress stays. */
+@Composable
+private fun ContentUpdateBanner(version: Int, count: Int, busy: Boolean, onDownload: () -> Unit) {
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.15f)),
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("New scenarios available", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Pack v$version with $count scenarios. Your progress stays.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Button(onClick = onDownload, enabled = !busy) { Text(if (busy) "Downloading…" else "Download") }
         }
     }
 }

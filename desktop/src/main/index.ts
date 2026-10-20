@@ -2,14 +2,16 @@
 // There is no lock on the PC. The PC shows the same mission as the phone and can tick tasks 2 to 5.
 import { join } from 'node:path'
 import { app, BrowserWindow, ipcMain, Menu, nativeImage, powerMonitor, shell, Tray } from 'electron'
-import { scenarioById } from '@core/content'
+import { type Scenario, scenarioById } from '@core/content'
 import { localDate } from '@core/dates'
 import { PRODUCTIVE_KINDS } from '@core/mission'
 import type { ProductiveKind } from '@core/types'
 import { Api, ApiError } from '@data/api'
+import { ContentStore } from '@data/content-store'
 import { Repo } from '@data/repo'
 import { SqliteStore } from '@data/sqlite-store'
 import { SyncEngine } from '@data/sync'
+import { Updater } from '@data/updates'
 import type { CallName, LoginResult, LuApi, SyncStatus } from '../preload/api'
 import { CALLS } from '../preload/api'
 import appIcon from '../../build/icon.png?asset'
@@ -17,6 +19,7 @@ import { Config } from './config'
 import { badge } from './png'
 
 const SYNC_EVERY_MS = 5 * 60 * 1000
+const CHECK_UPDATES_EVERY_MS = 24 * 60 * 60 * 1000
 const startHidden = process.argv.includes('--hidden')
 
 // Dev only: a separate data folder for test runs, so they never touch your real data.
@@ -32,8 +35,12 @@ app.whenReady().then(() => {
   const dir = app.getPath('userData')
   const config = new Config(join(dir, 'config.json'))
   const store = new SqliteStore(join(dir, 'levelingup.sqlite'))
-  const repo = new Repo({ store, userId: () => config.data.userId })
+  const content = new ContentStore(join(dir, 'content-pack.json'))
+  const repo = new Repo({ store, userId: () => config.data.userId, content: () => content.current })
   const api = new Api(() => config.data.serverUrl)
+  const updater = new Updater(api, app.getVersion(), () => content.current)
+  /** Each running scenario keeps the copy it started with, even if a new pack arrives meanwhile. */
+  const runs = new Map<string, Scenario>()
   const engine = new SyncEngine(store, api, {
     token: () => config.token(),
     cursor: () => config.data.cursor,
@@ -55,6 +62,7 @@ app.whenReady().then(() => {
     sendSync()
     const wasLoggedIn = !!config.token()
     syncState = await engine.run()
+    if (syncState === 'offline') syncSoon(60_000) // try again in a minute, not only at the next 5-minute round
     if (engine.changedLocal || (wasLoggedIn && !config.token())) changed(false)
     sendSync()
     return status()
@@ -131,14 +139,42 @@ app.whenReady().then(() => {
 
     finishedScenarios: () => repo.finishedScenarioIds(),
     startScenario: (id) => mutate(() => {
-      const s = scenarioById(str(id, 64))
+      const s = scenarioById(str(id, 64), content.current.scenarios)
       if (!s) throw new Error('Unknown scenario')
-      return repo.startScenario(s)
+      const run = repo.startScenario(s)
+      runs.set(run, s)
+      return run
     }),
     finishScenario: (run, id, correct) => mutate(() => {
       if (typeof correct !== 'number' || correct < 0 || correct > 100) throw new Error('Bad score')
-      return repo.finishScenario(str(run), str(id, 64), Math.floor(correct))
+      const s = runs.get(str(run)) ?? scenarioById(str(id, 64), content.current.scenarios) ?? scenarioById(str(id, 64))
+      if (!s) throw new Error('Unknown scenario')
+      runs.delete(str(run))
+      return repo.finishScenario(str(run), s, Math.floor(correct))
     }),
+
+    content: () => content.current,
+    updates: () => ({ ...updater.info, dismissedAppVersion: config.data.dismissedAppVersion }),
+    checkUpdates: () => checkUpdates(),
+    downloadContent: async () => {
+      try {
+        const pack = await updater.downloadContent()
+        content.save(pack)
+        changed(false)
+        return { ok: true, version: pack.version, count: pack.scenarios.length }
+      } catch (e) {
+        return { ok: false, error: e instanceof Error ? e.message : 'Something went wrong. Try again.' }
+      }
+    },
+    openAppDownload: () => {
+      const url = updater.info.app?.url
+      if (url?.startsWith('https://')) void shell.openExternal(url) // the browser downloads it; nothing installs by itself
+    },
+    dismissAppUpdate: () => {
+      config.data.dismissedAppVersion = updater.info.app?.version ?? null
+      config.save()
+      changed(false)
+    },
 
     deck: () => repo.deck(),
     reviewSession: (d) => repo.reviewSession(date(d)),
@@ -153,6 +189,12 @@ app.whenReady().then(() => {
     setOpenAtLogin: (on) => {
       if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: on === true, args: ['--hidden'] })
     },
+  }
+
+  async function checkUpdates() {
+    await updater.check()
+    changed(false)
+    return { ...updater.info, dismissedAppVersion: config.data.dismissedAppVersion }
   }
 
   function mutate<R>(fn: () => R): R {
@@ -251,6 +293,8 @@ app.whenReady().then(() => {
   void runSync()
   setInterval(() => void runSync(), SYNC_EVERY_MS)
   setInterval(updateTray, 60 * 1000) // catches a new day and keeps the count right
+  setTimeout(() => void checkUpdates(), 5000) // on start, then once a day
+  setInterval(() => void checkUpdates(), CHECK_UPDATES_EVERY_MS)
   powerMonitor.on('resume', () => syncSoon(5000))
   app.on('will-quit', () => store.close())
 })

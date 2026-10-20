@@ -1,0 +1,5 @@
+{
+  "_about": "Fingerprint of the scenarios built into the apps. Made by: cd server && npm run validate-content -- --write",
+  "sha256": "5e14fe9c5b03e6f498b9e489b95cb8e197f87fa5db36b5e5aeeaf70324b32224",
+  "scenarios": 30
+}

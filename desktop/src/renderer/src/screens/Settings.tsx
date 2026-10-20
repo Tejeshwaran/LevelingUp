@@ -10,6 +10,9 @@ import { Button, Card, PageTitle } from '../ui'
 export function Settings() {
   const { data: session } = useLu(() => window.lu.session())
   const { data: info, reload: reloadInfo } = useLu(() => window.lu.appInfo())
+  const { data: pack } = useLu(() => window.lu.content())
+  const { data: updates } = useLu(() => window.lu.updates())
+  const [checking, setChecking] = useState(false)
   const [sync, setSync] = useState<SyncStatus>()
   const [confirmLogout, setConfirmLogout] = useState(false)
   const voice = useGermanVoice()
@@ -71,8 +74,17 @@ export function Settings() {
         )}
       </Section>
 
+      <Section title="Updates">
+        <Row label="App version" value={info.version} />
+        {pack && <Row label="Scenarios" value={`${pack.scenarios.length} (${pack.version === 0 ? 'built in' : `pack v${pack.version}`})`} />}
+        <Row label="Last check" value={updates?.checkedAt ? ago(updates.checkedAt) : 'not yet'} />
+        <p className="text-sm text-muted">The app checks on start and once a day. A banner shows when something new is ready. Nothing installs by itself.</p>
+        <Button kind="outline" className="self-start" disabled={checking} onClick={async () => { setChecking(true); await window.lu.checkUpdates(); setChecking(false) }}>
+          {checking ? 'Checking…' : 'Check for updates'}
+        </Button>
+      </Section>
+
       <Section title="About">
-        <Row label="Version" value={info.version} />
         <p className="text-sm text-muted">Closing the window keeps the app in the tray. The tray icon shows how many tasks are left. Right-click it to quit.</p>
       </Section>
 

@@ -1,6 +1,8 @@
 // What the screens can ask the app for. The preload script offers this as window.lu; the main process answers.
 import type { FinishResult, MissionView, ProgressView } from '../data/repo'
+import type { ContentPack } from '../core/content'
 import type { ProductiveKind, Vocab } from '../core/types'
+import type { UpdateInfo } from '../core/updates'
 
 export type { FinishResult, MissionView, ProgressView }
 
@@ -27,6 +29,10 @@ export interface AppInfo {
 
 export type LoginResult = { ok: true } | { ok: false; error: string }
 
+export type Updates = UpdateInfo & { dismissedAppVersion: string | null }
+
+export type DownloadResult = { ok: true; version: number; count: number } | { ok: false; error: string }
+
 export interface LuApi {
   session(): Promise<SessionInfo | null>
   lastServerUrl(): Promise<string>
@@ -51,6 +57,16 @@ export interface LuApi {
 
   progress(): Promise<ProgressView>
 
+  /** The scenarios in use now: built in, or a newer pack you downloaded. */
+  content(): Promise<ContentPack>
+  updates(): Promise<Updates>
+  checkUpdates(): Promise<Updates>
+  downloadContent(): Promise<DownloadResult>
+  /** Opens the new version's download link in your browser. Nothing installs by itself. */
+  openAppDownload(): Promise<void>
+  /** "Later": hide the banner for this version. */
+  dismissAppUpdate(): Promise<void>
+
   syncNow(): Promise<SyncStatus>
   syncStatus(): Promise<SyncStatus>
   appInfo(): Promise<AppInfo>
@@ -67,7 +83,8 @@ export const CALLS = [
   'mission', 'toggleTask', 'chooseProductive', 'addTask', 'deleteTask',
   'finishedScenarios', 'startScenario', 'finishScenario',
   'deck', 'reviewSession', 'answerWord', 'finishReview',
-  'progress', 'syncNow', 'syncStatus', 'appInfo', 'setOpenAtLogin',
+  'progress', 'content', 'updates', 'checkUpdates', 'downloadContent', 'openAppDownload', 'dismissAppUpdate',
+  'syncNow', 'syncStatus', 'appInfo', 'setOpenAtLogin',
 ] as const satisfies readonly Exclude<keyof LuApi, 'onChanged' | 'onSync'>[]
 
 export type CallName = (typeof CALLS)[number]
