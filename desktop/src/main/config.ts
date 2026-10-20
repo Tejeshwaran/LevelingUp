@@ -1,9 +1,11 @@
 // The app's own small settings file (in %APPDATA%\Leveling Up): server address, login, sync position.
 // The login token is encrypted with Windows' own protection (safeStorage = DPAPI) and never stored as plain text.
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
-import { safeStorage } from 'electron'
+import { app, safeStorage } from 'electron'
+import server from '@shared/server.json'
 
-export const DEFAULT_SERVER_URL = 'http://localhost:3000'
+/** The installed app talks to the live server; a dev run talks to the server on this PC. */
+export const DEFAULT_SERVER_URL = app.isPackaged ? server.production_url : 'http://localhost:3000'
 
 interface ConfigData {
   serverUrl: string

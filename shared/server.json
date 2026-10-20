@@ -1,0 +1,4 @@
+{
+  "_about": "Address of the live server on Render. The phone's release APK and the installed Windows app use it. Not a secret.",
+  "production_url": "https://levelingup-server.onrender.com"
+}

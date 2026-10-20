@@ -51,6 +51,7 @@ export function Login() {
             <input className={`${field} mt-1`} type="password" autoComplete={create ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
           </label>
           {error && <p className="text-sm text-coral" role="alert">{error}</p>}
+          {busy && <p className="text-xs text-muted">The free server sleeps when nobody uses it. Waking up can take up to a minute.</p>}
           <Button type="submit" disabled={busy || !email || password.length < 1} className="mt-2 w-full py-3">
             {busy ? 'One moment…' : create ? 'Create account' : 'Log in'}
           </Button>

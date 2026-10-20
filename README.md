@@ -98,7 +98,7 @@ The full plan is in [PLAN.md](PLAN.md).
 - **New scenarios**: "New scenarios available" on the Practice screen. **Download** gets them and uses them right away.
 - The apps ask the server on start and once a day. How to publish: see "Publish updates" below.
 
-Not built yet: going live on Render, and the APK for your real phone (milestone i).
+**Live setup** (milestone i): `render.yaml` runs the server on Render's free plan with a free Neon database. The phone's release APK and the installed Windows app use the live address in `shared/server.json`. See "Put the server online" and "Install on your phone" below.
 
 ## Folders
 
@@ -145,12 +145,49 @@ The debug buttons ("Simulate scan", "Ring in 1 minute", "Start the lock now", "M
 - Settings → Your QR code → **Share to print**. Print it, stick it in the kitchen, then use "Test the alarm now".
 - Accessibility for an app you install yourself may say **"Restricted setting"**. Then open the phone's Settings → Apps → Leveling Up → ⋮ (top right) → **Allow restricted settings**, and turn it on again.
 
+## Put the server online (Render + Neon, both free)
+
+You do this once. The server then runs on the internet, so the phone works anywhere.
+
+1. **Code on GitHub.** The code is in your private GitHub repository. Render reads it from there.
+2. **Database (Neon).** On neon.tech: make a free account → **New project** → region **AWS Europe Central (Frankfurt)**. Then **Connect** → copy the **connection string** (it starts with `postgresql://`). It is a password: don't share it, don't put it in any file in this project.
+3. **Server (Render).** On render.com: make a free account and connect your GitHub → **New** → **Blueprint** → choose this repository. Render reads `render.yaml`.
+   - When it asks for **DATABASE_URL**, paste the Neon connection string.
+   - Render makes **JWT_SECRET** by itself.
+   - Click **Apply**. The first build takes a few minutes.
+4. **Check it.** Open `https://<your-service>.onrender.com/health` in a browser. It must say `{"ok":true}`.
+5. **Your account.** Create your account once, in the phone or the PC app (step "Install on your phone" below).
+6. **Close sign-ups.** In Render → your service → **Environment** → set `ALLOW_REGISTRATION` to `false` → **Save**. Now nobody else can sign up.
+
+Good to know:
+- The free server **sleeps** after 15 minutes without use. The first request then takes up to a minute. The phone never waits for it: alarm, lock and mission work offline and sync later.
+- Every push to GitHub makes Render update the server by itself (`autoDeploy`).
+- If the address Render gives you differs from `shared/server.json`, change it there and build the APK and the installer again.
+
+## Install on your phone
+
+1. Build the APK (needs Java 21). In a Command Prompt:
+
+   ```bash
+   cd android
+   set JAVA_HOME=C:\Users\tejes\AppData\Local\Programs\jdk21
+   gradlew.bat assembleRelease
+   ```
+
+   The file is `android\app\build\outputs\apk\release\app-release.apk`. This version has no debug buttons and talks to the live server.
+2. Copy the APK to your phone (USB cable, or upload it to your Google Drive and download it on the phone).
+3. On the phone, open the file. Android asks to **allow installing from this source**: allow it for that app (Files or Drive), then tap **Install**. Google Play Protect may warn about an unknown app: tap **More details** → **Install anyway**.
+4. Open Leveling Up, **create your account** (or log in), then tap **Fix** on the red card and allow each permission (see "On your real phone" above for Accessibility).
+5. Settings → Your QR code → **Share to print**. Print it and stick it where you have to walk to.
+
+**The signing key:** Android only installs updates signed with the same key. Yours is in `C:\Users\tejes\.levelingup\` (`levelingup-release.jks` and `keystore.properties`). It is not in the project and not on GitHub. **Back up that folder** (for example on a USB stick). If it is lost, you can still install a new APK, but only after uninstalling the old one.
+
 ## Install the Windows app
 
-1. Start the server first (see above). Until milestone i, the app talks to the server on this PC.
+1. The installed app talks to the live server (address in `shared/server.json`). To use the server on this PC instead, type `http://localhost:3000` as the server address when you log in.
 2. Run `desktop\release\Leveling Up Setup 0.1.0.exe`.
 3. Windows may say **"Windows protected your PC"**, because the installer is not signed (signing costs money). Click **More info** → **Run anyway**.
-4. Log in with the same email and password as on the phone. Keep the server address `http://localhost:3000`.
+4. Log in with the same email and password as on the phone.
 
 To build the installer again after a change (needs Node 20):
 
@@ -220,6 +257,14 @@ npm test
 ```
 
 All three check the same shared test files in `shared/test-vectors`, so the server, the phone and the PC follow the same rules.
+
+The server tests use SQLite. To run them on a real Postgres too (like on Render), point them at an **empty throwaway** database: it gets wiped for every test. Never use your Neon database for this.
+
+```bash
+cd server
+set TEST_DATABASE_URL=postgres://user:password@localhost:5432/throwaway
+npm run test:pg
+```
 
 ## Check the German scenarios
 

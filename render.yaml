@@ -1,0 +1,23 @@
+# Render "Blueprint": tells Render how to run the server (free plan). See README → "Put the server online".
+# Secrets are NOT in this file: Render makes JWT_SECRET itself, and you paste DATABASE_URL (from Neon) in Render.
+services:
+  - type: web
+    name: levelingup-server
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --prefix server && npm run build --prefix server
+    startCommand: npm start --prefix server
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: DATABASE_URL
+        sync: false # you paste the Neon connection string when Render asks
+      - key: JWT_SECRET
+        generateValue: true # Render makes a long random secret
+      - key: ALLOW_REGISTRATION
+        value: "true" # set to "false" after you made your account
+      - key: AUTO_PUBLISH_CONTENT
+        value: "true"

@@ -10,9 +10,11 @@ pg.types.setTypeParser(20, (v) => Number(v))
 
 export function connect(opts: { databaseUrl: string | null; sqliteFile: string }): Kysely<Database> {
   if (opts.databaseUrl) {
+    // Hosted databases (Neon) need an encrypted connection, and we check their certificate.
+    const local = /@(localhost|127\.0\.0\.1)[:/]/.test(opts.databaseUrl)
     const pool = new pg.Pool({
       connectionString: opts.databaseUrl,
-      ssl: opts.databaseUrl.includes('localhost') ? false : { rejectUnauthorized: false },
+      ssl: local ? false : { rejectUnauthorized: true },
     })
     return new Kysely<Database>({ dialect: new PostgresDialect({ pool }) })
   }

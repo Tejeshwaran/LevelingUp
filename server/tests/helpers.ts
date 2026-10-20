@@ -1,6 +1,11 @@
 // Test helpers: a fresh in-memory database and app for each test, plus record makers.
+// With TEST_DATABASE_URL set (see "npm run test:pg"), every test gets an empty Postgres instead, to check
+// that everything also works on the live database. Use a throwaway database: it is wiped for each test.
+import { type Kysely, sql } from 'kysely'
 import request from 'supertest'
+import { afterEach } from 'vitest'
 import { connect } from '../src/db/connect.js'
+import type { Database } from '../src/db/schema.js'
 import { migrate } from '../src/db/migrations.js'
 import { createApp } from '../src/app.js'
 import type { Config } from '../src/config.js'
@@ -16,9 +21,17 @@ export const testConfig: Config = {
   autoPublishContent: false,
 }
 
+const pgUrl = process.env.TEST_DATABASE_URL || null
+const open: Kysely<Database>[] = []
+afterEach(async () => {
+  await Promise.all(open.splice(0).map((db) => db.destroy()))
+})
+
 export async function setup(overrides: Partial<Config> = {}) {
-  const config = { ...testConfig, ...overrides }
+  const config = { ...testConfig, databaseUrl: pgUrl, ...overrides }
   const db = connect(config)
+  open.push(db)
+  if (pgUrl) await sql`drop schema public cascade; create schema public`.execute(db)
   await migrate(db)
   const app = createApp(db, config)
   return { db, app, config }

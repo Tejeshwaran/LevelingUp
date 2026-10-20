@@ -62,6 +62,13 @@ fun LoginScreen(vm: LoginViewModel = hiltViewModel()) {
             if (s.busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
             else Text(if (s.creating) "Create account" else "Log in")
         }
+        if (s.busy) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "The free server sleeps when nobody uses it. Waking up can take up to a minute.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         TextButton(onClick = vm::toggleMode) {
             Text(if (s.creating) "I already have an account" else "New here? Create an account")
         }

@@ -1,4 +1,6 @@
 // Build settings for the Leveling Up Android app: SDK levels, server address, libraries.
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -10,7 +12,16 @@ plugins {
 // Server address. Debug default reaches the laptop from the emulator (10.0.2.2 = the PC).
 // Override without editing code: gradlew assembleDebug -Plevelingup.serverUrl=https://...
 val debugServerUrl = (findProperty("levelingup.serverUrl") as String?) ?: "http://10.0.2.2:3000"
-val releaseServerUrl = (findProperty("levelingup.releaseServerUrl") as String?) ?: "https://levelingup-server.onrender.com"
+// The release APK talks to the live server named in shared/server.json (same file the Windows app reads).
+val releaseServerUrl = (findProperty("levelingup.releaseServerUrl") as String?)
+    ?: Regex("\"production_url\"\\s*:\\s*\"([^\"]+)\"").find(file("$rootDir/../shared/server.json").readText())!!.groupValues[1]
+
+// Signing key for the release APK. It lives outside the project (never in git):
+// %USERPROFILE%\.levelingup\keystore.properties with storeFile, storePassword, keyAlias, keyPassword.
+val keystoreProps = Properties().apply {
+    val f = file("${System.getProperty("user.home")}/.levelingup/keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
 
 android {
     namespace = "com.example.levelingup"
@@ -28,6 +39,17 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (keystoreProps.getProperty("storeFile") != null) {
+            create("release") {
+                storeFile = file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -35,10 +57,12 @@ android {
             buildConfigField("String", "SERVER_URL", "\"$debugServerUrl\"")
         }
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            // No shrinking: the APK is only sideloaded, and shrinking can break JSON and Retrofit at run time.
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             buildConfigField("String", "SERVER_URL", "\"$releaseServerUrl\"")
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
 
