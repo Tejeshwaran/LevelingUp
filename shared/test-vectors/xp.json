@@ -1,0 +1,44 @@
+{
+  "_about": "XP, levels and streaks. Uses xp_per_required_task 10, xp_mission_bonus 50 and xp_level_step 100 from rules.json. XP is counted from the ticked tasks (each required kind once, custom tasks give nothing), plus the bonus when all 5 are done. Level L to L+1 costs 100 x L XP. A streak is days in a row with a complete mission; today counts once it is complete, until then yesterday's streak shows. Days after today are ignored. Every app checks these cases. Each task is [kind, required, done, deleted (optional, default false)].",
+  "day_xp": [
+    { "name": "full morning", "tasks": [["qr", true, true], ["water", true, true], ["german", true, true], ["vocab", true, true], ["productive", true, true]], "xp": 100 },
+    { "name": "nothing ticked", "tasks": [["qr", true, false], ["water", true, false], ["german", true, false], ["vocab", true, false], ["productive", true, false]], "xp": 0 },
+    { "name": "three of five, no bonus", "tasks": [["qr", true, true], ["water", true, true], ["german", true, false], ["vocab", true, true], ["productive", true, false]], "xp": 30 },
+    { "name": "your own tasks give no XP", "tasks": [["qr", true, true], ["water", true, true], ["german", true, true], ["vocab", true, true], ["productive", true, true], ["custom", false, true]], "xp": 100 },
+    { "name": "deleted rows give nothing", "tasks": [["qr", true, true], ["water", true, true, true]], "xp": 10 },
+    { "name": "the same kind twice counts once", "tasks": [["qr", true, true], ["qr", true, true]], "xp": 10 }
+  ],
+  "levels": [
+    { "total": 0, "level": 1, "into": 0, "next": 100 },
+    { "total": 99, "level": 1, "into": 99, "next": 100 },
+    { "total": 100, "level": 2, "into": 0, "next": 200 },
+    { "total": 299, "level": 2, "into": 199, "next": 200 },
+    { "total": 300, "level": 3, "into": 0, "next": 300 },
+    { "total": 600, "level": 4, "into": 0, "next": 400 },
+    { "total": 1000, "level": 5, "into": 0, "next": 500 },
+    { "total": 4950, "level": 10, "into": 450, "next": 1000 }
+  ],
+  "streaks": [
+    { "name": "no complete days", "today": "2026-10-20", "complete": [], "current": 0, "best": 0 },
+    { "name": "only today", "today": "2026-10-20", "complete": ["2026-10-20"], "current": 1, "best": 1 },
+    { "name": "today not done yet: yesterday's streak still shows", "today": "2026-10-20", "complete": ["2026-10-18", "2026-10-19"], "current": 2, "best": 2 },
+    { "name": "three in a row including today", "today": "2026-10-20", "complete": ["2026-10-18", "2026-10-19", "2026-10-20"], "current": 3, "best": 3 },
+    { "name": "a gap breaks the streak; best keeps the longer run", "today": "2026-10-20", "complete": ["2026-10-15", "2026-10-16", "2026-10-17", "2026-10-19"], "current": 1, "best": 3 },
+    { "name": "yesterday missed: streak is 0", "today": "2026-10-20", "complete": ["2026-10-18"], "current": 0, "best": 1 },
+    { "name": "across a month end", "today": "2026-11-01", "complete": ["2026-10-30", "2026-10-31", "2026-11-01"], "current": 3, "best": 3 },
+    { "name": "days after today are ignored", "today": "2026-10-20", "complete": ["2026-10-21"], "current": 0, "best": 0 },
+    { "name": "an old long run is the best streak", "today": "2026-10-20",
+      "complete": ["2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-10-19", "2026-10-20"],
+      "current": 2, "best": 10 }
+  ],
+  "summary": [
+    { "name": "three days of tasks",
+      "today": "2026-10-20",
+      "days": {
+        "2026-10-18": [["qr", true, true], ["water", true, true], ["german", true, true], ["vocab", true, true], ["productive", true, true]],
+        "2026-10-19": [["qr", true, true], ["water", true, true], ["german", true, true], ["vocab", true, true], ["productive", true, true], ["custom", false, true]],
+        "2026-10-20": [["qr", true, true], ["water", true, true], ["german", true, false], ["vocab", true, false], ["productive", true, false]]
+      },
+      "total": 220, "today_xp": 20, "level": 2, "into": 120, "next": 200, "current": 2, "best": 2 }
+  ]
+}

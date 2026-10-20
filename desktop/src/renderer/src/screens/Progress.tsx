@@ -1,7 +1,7 @@
-// Progress: the last 7 mornings, emergency exits this week, scenarios done, and your word deck. XP and levels come in milestone g.
+// Progress: level, XP and streaks, the last 7 mornings, emergency exits this week, scenarios done, and your word deck.
 import { weekday } from '../lib/format'
 import { useLu } from '../lib/useLu'
-import { Card, PageTitle } from '../ui'
+import { Card, LevelCard, PageTitle } from '../ui'
 
 export function Progress() {
   const { data: p } = useLu(() => window.lu.progress())
@@ -10,7 +10,11 @@ export function Progress() {
 
   return (
     <div className="animate-rise">
-      <PageTitle title="Progress" sub="XP, levels and streaks come in the next update." />
+      <PageTitle title="Progress" sub="10 XP per task, +50 for a complete mission. Same numbers as on your phone." />
+
+      <div className="mb-4">
+        <LevelCard xp={p.xp} big />
+      </div>
 
       <Card className="mb-4">
         <p className="text-sm text-muted">The last 7 mornings</p>

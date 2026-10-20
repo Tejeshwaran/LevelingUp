@@ -8,6 +8,7 @@ import { finished, isCorrect, nextUserTurn, options, score, suggest, type Answer
 import { firstDue, pickSession, review } from '@core/srs'
 import type { TaskKind } from '@core/types'
 import { addDays, weekStart } from '@core/dates'
+import { dayXp, levelFor, streaks, xpSummary } from '@core/xp'
 
 const vector = (name: string) => JSON.parse(readFileSync(new URL(`../../shared/test-vectors/${name}`, import.meta.url), 'utf8'))
 /** One list of named cases from a vector file. */
@@ -44,6 +45,19 @@ describe('spaced repetition (shared vectors)', () => {
   it.each(cases(v, 'session'))('$name', (c) => {
     const words = c.words.map(([id, due_date, created_at, deleted]: [string, string, number, boolean]) => ({ id, due_date, created_at, deleted }))
     expect(pickSession(words, c.today, c.max).map((w) => w.id)).toEqual(c.picked)
+  })
+})
+
+describe('XP, levels and streaks (shared vectors)', () => {
+  const v = vector('xp.json')
+  type Raw = [TaskKind, boolean, boolean, boolean?]
+  const tasks = (rows: Raw[], date = '2026-10-20') => rows.map(([kind, required, done, deleted]) => ({ kind, required, done, deleted: deleted ?? false, date }))
+  it.each(cases(v, 'day_xp'))('$name', (c) => expect(dayXp(tasks(c.tasks))).toBe(c.xp))
+  it.each(cases(v, 'levels').map((c): Case => ({ ...c, name: `${c.total} XP` })))('$name', (c) => expect(levelFor(c.total)).toEqual({ level: c.level, into: c.into, next: c.next }))
+  it.each(cases(v, 'streaks'))('$name', (c) => expect(streaks(c.complete, c.today)).toEqual({ current: c.current, best: c.best }))
+  it.each(cases(v, 'summary'))('$name', (c) => {
+    const all = Object.entries(c.days as Record<string, Raw[]>).flatMap(([date, rows]) => tasks(rows, date))
+    expect(xpSummary(all, c.today)).toEqual({ total: c.total, todayXp: c.today_xp, level: c.level, into: c.into, next: c.next, current: c.current, best: c.best })
   })
 })
 

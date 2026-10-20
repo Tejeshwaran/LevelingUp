@@ -1,5 +1,6 @@
 // Small building blocks used by every screen: buttons, cards, chips, page titles.
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { XpSummary } from '@core/xp'
 
 type Kind = 'primary' | 'outline' | 'ghost' | 'danger'
 
@@ -83,4 +84,28 @@ export function SpeakerButton({ onClick, label = 'Say it' }: { onClick: () => vo
 export function Kbd({ children }: { children: ReactNode }) {
   // Takes the colour of the text around it, so it reads on dark rows and on yellow buttons alike.
   return <kbd className="rounded-md border border-current/35 px-1.5 py-0.5 font-sans text-[11px] opacity-70">{children}</kbd>
+}
+
+/** Level with its XP bar, today's XP and the streaks. Counted from the ticked tasks, so the phone shows the same. */
+export function LevelCard({ xp, big = false }: { xp: XpSummary; big?: boolean }) {
+  return (
+    <Card>
+      <div className="flex items-baseline justify-between gap-4">
+        <p className={`font-display ${big ? 'text-4xl' : 'text-2xl'}`}>Level {xp.level}</p>
+        <p className="text-sm text-muted">{xp.into} / {xp.next} XP to level {xp.level + 1}</p>
+      </div>
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-mist">
+        <div className="h-full rounded-full bg-teal transition-[width] duration-500" style={{ width: `${(xp.into / xp.next) * 100}%` }} />
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <span>+{xp.todayXp} XP today</span>
+        <span className="flex items-center gap-1.5" title="Days in a row with a complete mission">
+          <svg viewBox="0 0 24 24" className="size-4 text-lantern" fill="currentColor"><path d="M12 2c1 3.5 5 5.8 5 10.5A5 5 0 0 1 7 12.6c0-1.9 1-3.4 2.2-4.4-.1 1.6.6 2.8 1.8 3.3C10.6 8 11.5 4.7 12 2z" /></svg>
+          {xp.current === 1 ? '1-day streak' : `${xp.current}-day streak`}
+        </span>
+        <span className="text-muted">Best streak: {xp.best}</span>
+        {big && <span className="text-muted">Total: {xp.total} XP</span>}
+      </div>
+    </Card>
+  )
 }

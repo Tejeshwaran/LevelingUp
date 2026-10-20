@@ -28,6 +28,10 @@ interface TaskDao {
     @Query("SELECT * FROM task_completions WHERE date = :date")
     suspend fun getDay(date: String): List<TaskRow>
 
+    /** Every task of every day: XP and streaks are counted from these. */
+    @Query("SELECT * FROM task_completions")
+    fun observeAll(): Flow<List<TaskRow>>
+
     @Query("SELECT * FROM task_completions WHERE id IN (:ids)") suspend fun getMany(ids: List<String>): List<TaskRow>
     @Query("SELECT * FROM task_completions WHERE dirty = 1") suspend fun dirty(): List<TaskRow>
     @Query("SELECT COUNT(*) FROM task_completions WHERE dirty = 1") fun observeDirty(): Flow<Int>

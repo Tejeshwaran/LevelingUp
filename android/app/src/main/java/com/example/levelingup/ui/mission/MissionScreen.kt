@@ -18,6 +18,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.outlined.EmojiEvents
+import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -50,6 +52,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.levelingup.BuildConfig
 import com.example.levelingup.data.db.TaskRow
+import com.example.levelingup.domain.XpSummary
 import com.example.levelingup.domain.TaskKinds
 import com.example.levelingup.ui.permissions.Permissions
 import com.example.levelingup.ui.util.OnResume
@@ -93,6 +96,7 @@ fun MissionScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item { Progress(m?.requiredDone ?: 0, m?.requiredTotal ?: 5, m?.complete == true, s.minUnlockTime) }
+            item { LevelCard(s.xp) }
             if (s.lock.locked) {
                 item {
                     Text(
@@ -127,6 +131,35 @@ fun MissionScreen(
                 }
             }
             item { Spacer(Modifier.height(24.dp)) }
+        }
+    }
+}
+
+/** Level with its XP bar, today's XP, and the streaks. Counted from the ticked tasks, so the PC shows the same. */
+@Composable
+private fun LevelCard(xp: XpSummary) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text("Level ${xp.level}", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                Text("${xp.into} / ${xp.next} XP", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            LinearProgressIndicator(
+                progress = { xp.into.toFloat() / xp.next },
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("+${xp.todayXp} XP today", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Outlined.LocalFireDepartment, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Text(if (xp.current == 1) " 1 day" else " ${xp.current} days", style = MaterialTheme.typography.bodyMedium)
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Outlined.EmojiEvents, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(" best ${xp.best}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
         }
     }
 }

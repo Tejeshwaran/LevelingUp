@@ -9,12 +9,12 @@ No AI, no ads, no feeds, nothing to buy. German practice works offline.
 
 The full plan is in [PLAN.md](PLAN.md).
 
-## What works now (milestones a to f)
+## What works now (milestones a to g)
 
 **Server**
 - Runs on your laptop. You don't need to own a server: it is just a program on your PC.
 - You can **create an account** and **log in**.
-- **Sync** works for all the data: mission days, tasks, scenario progress, words, reviews, lock events, XP.
+- **Sync** works for all the data: mission days, tasks, scenario progress, words, reviews, lock events.
 - If two devices change the same thing, the **newest change wins**.
 - **German scenarios** are JSON files in `shared/content/scenarios`. A **validator** checks them.
 - On start-up the server publishes the scenarios as a **content pack** with a version number.
@@ -73,7 +73,7 @@ The full plan is in [PLAN.md](PLAN.md).
 - **Mission**: today's 5 tasks. You can tick water and the productive task, and add your own tasks. The QR scan needs the phone.
 - **Practice**: the same 30 Unterwegs dialogues. Pick an answer with the mouse or the keys **1**, **2**, **3**. **Enter** goes on. Finishing one ticks "German practice".
 - **Words**: your deck and the word review. **Space** shows the meaning. **1** (or ←) = Missed it, **2** (or →) = Knew it. Finishing a review ticks task 4.
-- **Progress**: the last 7 mornings, emergency exits this week, scenarios done, words. XP and levels come in milestone g.
+- **Progress**: your level, XP and streaks, the last 7 mornings, emergency exits this week, scenarios done, words.
 - **Settings**: account, sync, "Start with Windows", the German voice, log out.
 - **Tray icon** (bottom right, near the clock): shows how many tasks are left, or a tick when the mission is done. Closing the window keeps the app there. Right-click the icon → **Quit** to close it fully.
 - **No lock on the PC.**
@@ -82,7 +82,18 @@ The full plan is in [PLAN.md](PLAN.md).
 
 **German voice on the PC:** the app reads German lines with a Windows voice. This PC has only English voices now. To add German: Windows Settings → Time & language → Speech → Manage voices → **Add voices** → **Deutsch (Deutschland)**. Then restart the app. Without it, everything works, just silently.
 
-Not built yet: XP (g), update banners (h).
+**Leveling up: XP, levels, streaks** (phone and PC)
+- **10 XP** for each of the 5 mission tasks you tick, plus **50 XP** when all 5 are done. A full morning = **100 XP**.
+- Your own tasks give no XP. Unticking a task takes its XP away again.
+- **Levels**: level 1 → 2 costs 100 XP, 2 → 3 costs 200 XP, 3 → 4 costs 300 XP, and so on. At first that is about one level per full morning, later slower.
+- **Streak**: days in a row with a complete mission. Today counts once your mission is complete. Until then, yesterday's streak still shows.
+- **Best streak**: your longest streak ever. So one missed day doesn't erase what you did.
+- Every calendar day counts for the streak, also days when the alarm is off.
+- The phone shows it on the Mission screen. The PC shows it on Mission and Progress, and the tray icon tooltip shows the streak.
+- XP is counted from the ticked tasks themselves. So the phone and the PC always show the same numbers once they have synced.
+- No coins, no shop, no leaderboards.
+
+Not built yet: update banners (h).
 
 ## Folders
 
@@ -258,7 +269,7 @@ After you made your account, set `ALLOW_REGISTRATION=false` in `server/.env`. Th
 - A device sends its changes and the number it got last time (`since`).
 - The server keeps the newest version of each record. It sends back everything new since that number, plus a new number (`cursor`).
 - Deleting only marks a record as deleted. So the delete reaches the other device too.
-- The mission day, its 5 tasks, XP and words get fixed IDs. They are made from your user, the day, and the task, reason or word. So two devices that work offline still create the same records.
+- The mission day, its 5 tasks and words get fixed IDs. They are made from your user, the day, and the task or word. So two devices that work offline still create the same records.
 - New mission tasks get the oldest possible "last changed" time. So a device that makes the list late can never undo a tick from the other device.
 
 ## Scenario files (short)

@@ -10,9 +10,12 @@ import com.example.levelingup.data.db.TaskRow
 import com.example.levelingup.di.Clock
 import com.example.levelingup.domain.MissionRules
 import com.example.levelingup.domain.TaskKinds
+import com.example.levelingup.domain.XpRules
+import com.example.levelingup.domain.XpSummary
 import com.example.levelingup.sync.SyncScheduler
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import java.time.LocalDate
 import java.util.UUID
 import javax.inject.Inject
@@ -28,6 +31,7 @@ data class MissionState(val date: String, val day: MissionDayRow?, val tasks: Li
 class MissionRepository @Inject constructor(
     private val db: AppDatabase,
     private val rules: MissionRules,
+    private val xp: XpRules,
     private val store: SessionStore,
     private val sync: SyncScheduler,
     private val clock: Clock,
@@ -39,6 +43,9 @@ class MissionRepository @Inject constructor(
             val visible = rules.visible(tasks)
             MissionState(date, day, visible, rules.missingRequired(tasks))
         }
+
+    /** Level, XP and streaks, counted from all ticked tasks. Same numbers as on the PC. */
+    fun observeXp(date: String): Flow<XpSummary> = db.tasks().observeAll().map { xp.summary(it, LocalDate.parse(date)) }
 
     /** Makes sure the day and its 5 tasks exist. Safe to call often. Returns false when logged out. */
     suspend fun ensureMission(date: String): Boolean {

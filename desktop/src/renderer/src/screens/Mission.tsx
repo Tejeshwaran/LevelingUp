@@ -5,7 +5,7 @@ import type { Task } from '@core/types'
 import type { Go } from '../App'
 import { longDate } from '../lib/format'
 import { useLu } from '../lib/useLu'
-import { Button, Card, Chip, PageTitle, Tick } from '../ui'
+import { Button, Card, Chip, LevelCard, PageTitle, Tick } from '../ui'
 
 export function Mission({ go }: { go: Go }) {
   const { data: m } = useLu(() => window.lu.mission())
@@ -42,6 +42,10 @@ export function Mission({ go }: { go: Go }) {
             : 'Your phone unlocks when all 5 tasks are done and its earliest unlock time has passed. There is no lock on this PC.'}
         </p>
       </Card>
+
+      <div className="mb-5">
+        <LevelCard xp={m.xp} />
+      </div>
 
       <div className="flex flex-col gap-2.5">
         {m.tasks.map((t) => (

@@ -8,6 +8,7 @@ import {
 } from '@core/mission'
 import { firstDue, isDue, pickSession, review } from '@core/srs'
 import type { MissionDay, ProductiveKind, Task, TaskKind, Vocab } from '@core/types'
+import { type XpSummary, xpSummary } from '@core/xp'
 import type { Store } from './store'
 
 export interface MissionView {
@@ -16,6 +17,7 @@ export interface MissionView {
   tasks: Task[]
   missing: TaskKind[]
   dueWords: number
+  xp: XpSummary
 }
 
 export interface FinishResult {
@@ -31,6 +33,7 @@ export interface DayResult {
 }
 
 export interface ProgressView {
+  xp: XpSummary
   week: DayResult[]
   exitsThisWeek: number
   scenariosDone: number
@@ -88,7 +91,7 @@ export class Repo {
   mission(date = this.today()): MissionView {
     this.ensureMission(date)
     const tasks = this.store.byDate('task_completions', date)
-    return { date, day: this.dayOf(date) ?? null, tasks: visible(tasks), missing: missingRequired(tasks), dueWords: this.dueCount(date) }
+    return { date, day: this.dayOf(date) ?? null, tasks: visible(tasks), missing: missingRequired(tasks), dueWords: this.dueCount(date), xp: this.xp(date) }
   }
 
   /** Clicking only works for tasks you tick yourself. Automatic ones tick when you do the thing. */
@@ -240,6 +243,11 @@ export class Repo {
 
   // ---- Progress ----
 
+  /** Level, XP and streaks, counted from all ticked tasks. Same numbers as on the phone. */
+  xp(today = this.today()): XpSummary {
+    return xpSummary(this.store.all('task_completions'), today)
+  }
+
   progress(today = this.today()): ProgressView {
     const week: DayResult[] = []
     for (let i = 6; i >= 0; i--) {
@@ -251,6 +259,7 @@ export class Repo {
     const monday = weekStart(today)
     const inWeek = (d: string) => d >= monday && d <= today
     return {
+      xp: this.xp(today),
       week,
       exitsThisWeek: this.store.all('lock_events').filter((e) => !e.deleted && e.type === 'emergency_exit' && inWeek(e.date)).length,
       scenariosDone: this.finishedScenarioIds().length,

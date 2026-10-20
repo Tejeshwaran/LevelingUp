@@ -182,7 +182,9 @@ app.whenReady().then(() => {
   function updateTray() {
     if (!tray) return
     const loggedIn = !!config.token() && !!config.data.userId
-    const left = loggedIn ? repo.mission().missing.length : null
+    const m = loggedIn ? repo.mission() : null
+    const left = m ? m.missing.length : null
+    const streak = m && m.xp.current > 0 ? ` · ${m.xp.current}-day streak` : ''
     const AMBER: [number, number, number] = [244, 184, 96]
     const TEAL: [number, number, number] = [79, 182, 176]
     const GREY: [number, number, number] = [120, 116, 140]
@@ -194,8 +196,8 @@ app.whenReady().then(() => {
     tray.setImage(img)
     tray.setToolTip(
       left === null ? 'Leveling Up: log in to see your mission'
-        : left === 0 ? 'Leveling Up: mission complete'
-          : `Leveling Up: ${left} of 5 tasks left`,
+        : left === 0 ? `Leveling Up: mission complete${streak}`
+          : `Leveling Up: ${left} of 5 tasks left${streak}`,
     )
   }
 

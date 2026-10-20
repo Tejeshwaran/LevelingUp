@@ -77,7 +77,7 @@ Multi-user ready: every row has `user_id`. Sign-up is on/off with `ALLOW_REGISTR
 | `vocabulary_items` | german, english, example, stage (0–3), due_date, last_reviewed_at, source_scenario_id | v5(user, normalized German) → no duplicates across devices |
 | `review_logs` | vocab_id, reviewed_at, correct (append-only) | random |
 | `lock_events` | date, type (`lock_on` / `alarm_stopped` / `unlocked` / `emergency_exit`), at, detail | random |
-| `xp_events` | date, reason (`task:<kind>` / `mission_bonus`), xp | v5(user, date, reason) → XP never counted twice |
+| `xp_events` | date, reason, xp | v5(user, date, reason). **Not used since milestone g:** XP is counted from the ticked tasks instead, so devices can never disagree. Kept for later bonuses. |
 | `app_versions` | platform, version, min_version, changelog, download_url, released_at | server only |
 | `content_packs` | version, created_at, sha256, scenarios (JSON) | server only |
 
