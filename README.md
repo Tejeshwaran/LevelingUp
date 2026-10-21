@@ -155,7 +155,7 @@ You do this once. The server then runs on the internet, so the phone works anywh
    - When it asks for **DATABASE_URL**, paste the Neon connection string.
    - Render makes **JWT_SECRET** by itself.
    - Click **Apply**. The first build takes a few minutes.
-4. **Check it.** Open `https://<your-service>.onrender.com/health` in a browser. It must say `{"ok":true}`.
+4. **Check it.** Open `https://levelingup-server-iuqf.onrender.com/health` in a browser. It must say `{"ok":true}`.
 5. **Your account.** Create your account once, in the phone or the PC app (step "Install on your phone" below).
 6. **Close sign-ups.** In Render → your service → **Environment** → set `ALLOW_REGISTRATION` to `false` → **Save**. Now nobody else can sign up.
 
@@ -175,7 +175,7 @@ Good to know:
    ```
 
    The file is `android\app\build\outputs\apk\release\app-release.apk`. This version has no debug buttons and talks to the live server.
-2. Copy the APK to your phone (USB cable, or upload it to your Google Drive and download it on the phone).
+2. Copy the APK to your phone. Easiest: the built files are also copied to the `release` folder of this project (`release\LevelingUp.apk`). That folder is in your OneDrive, so open the **OneDrive app** on the phone, find `PROJECTS\GrowUp\release\LevelingUp.apk`, and tap it. (A USB cable or Google Drive work too. The `release` folder is never uploaded to GitHub.)
 3. On the phone, open the file. Android asks to **allow installing from this source**: allow it for that app (Files or Drive), then tap **Install**. Google Play Protect may warn about an unknown app: tap **More details** → **Install anyway**.
 4. Open Leveling Up, **create your account** (or log in), then tap **Fix** on the red card and allow each permission (see "On your real phone" above for Accessibility).
 5. Settings → Your QR code → **Share to print**. Print it and stick it where you have to walk to.
